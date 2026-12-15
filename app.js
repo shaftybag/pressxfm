@@ -256,8 +256,8 @@ function show(t, a){
   $('npArt').innerHTML = g ? badge(g, 'n') : '';
   $('sb').hidden = !g;
   $('dkN').textContent = g ? g.name : 'FIFA Radio';
-  { const yr = g && ABOUT[g.id] ? (ABOUT[g.id].y.match(/\d{4}/)||[''])[0] : ''; $('dkM').innerHTML = g ? (yr ? yr+' · ' : '') + esc(srcLabel(g.id)) : '34 stations · FIFA 96 to FC 27'; }
-  $('dkS').textContent = g ? g.name : 'Off air'; $('dkT').textContent = (a && a.trim() && g) ? a + ' — ' + t : t;
+  $('dkM').innerHTML = g ? '<button class="dk-songs" id="dkSongs" aria-haspopup="dialog">'+esc(srcLabel(g.id))+'</button>' : '34 stations · FIFA 96 to FC 27';
+  $('dkS').textContent = g ? g.name : 'Off air'; $('dkT').textContent = (a && a.trim() && g) ? a + ' - ' + t : t;
   $('hcap').hidden = !!g;
   if(g){ $('sbSt').innerHTML = badge(g,'s')+'<span>'+g.name+'</span>'; $('sbT').textContent = t; $('sbA').textContent = a || ''; }
   const line = g && a && playing ? 'Now playing on '+g.name+': '+t+' by '+a : g ? g.name+': '+t : 'FIFA Radio · every FIFA soundtrack from 96 to FC 27 · pick a game from the bar below';
@@ -698,7 +698,7 @@ function renderList(){
       $('listC').textContent = vl.length+' songs · YouTube';
       $('tracks').innerHTML = vl.map((s,i)=>{
         const on = live && i===ytIdx;
-        return '<li class="'+(on?'cur':'')+'"><span class="i">'+(on?'▶':(i+1))+'</span><span class="s">'+esc(s.title)+(s.artist?' <span>· '+esc(s.artist)+'</span>':'')+'</span>'+svc(s.title,s.artist)+'<span class="d">'+fmt(s.dur)+'</span></li>';
+        return '<li class="'+(on?'cur':'')+'"><span class="i">'+(on?'▶':(i+1))+'</span><span class="s">'+(s.artist?esc(s.artist)+' - ':'')+'<span>'+esc(s.title)+'</span></span>'+svc(s.title,s.artist)+'<span class="d">'+fmt(s.dur)+'</span></li>';
       }).join('');
       return;
     }
@@ -708,7 +708,7 @@ function renderList(){
       $('listC').textContent = l.length+' songs · YouTube';
       $('tracks').innerHTML = l.map((s,i)=>{
         const on = live && i===ytIdx, len = l[i+1] ? l[i+1].t - s.t : (ytDur ? ytDur - s.t : 0);
-        return '<li class="'+(on?'cur':'')+'"><span class="i">'+(on?'▶':(i+1))+'</span><span class="s">'+esc(s.title)+(s.artist?' <span>· '+esc(s.artist)+'</span>':'')+'</span>'+svc(s.title,s.artist)+'<span class="d">'+(len>0?fmt(len):'')+'</span></li>';
+        return '<li class="'+(on?'cur':'')+'"><span class="i">'+(on?'▶':(i+1))+'</span><span class="s">'+(s.artist?esc(s.artist)+' - ':'')+'<span>'+esc(s.title)+'</span></span>'+svc(s.title,s.artist)+'<span class="d">'+(len>0?fmt(len):'')+'</span></li>';
       }).join('');
       return;
     }
@@ -723,7 +723,7 @@ function renderList(){
   $('listC').textContent = list.length ? list.length+' songs'+(secs?' · '+Math.round(secs/60)+' min loop':'') : '';
   $('listEmpty').hidden = !!list.length;
   $('listEmpty').textContent = 'No songs loaded for '+byId[cur].name+' yet.';
-  $('tracks').innerHTML = list.map((t,i)=>'<li class="'+(order.length && i===idx?'cur':'')+'"><span class="i">'+(order.length && i===idx?'▶':(i+1))+'</span><span class="s">'+esc(label(t))+(artistOf(t)?' <span>· '+esc(artistOf(t))+'</span>':'')+'</span>'+svc(label(t),artistOf(t))+'<span class="d">'+(t.dur?fmt(t.dur):'')+'</span></li>').join('');
+  $('tracks').innerHTML = list.map((t,i)=>'<li class="'+(order.length && i===idx?'cur':'')+'"><span class="i">'+(order.length && i===idx?'▶':(i+1))+'</span><span class="s">'+(artistOf(t)?esc(artistOf(t))+' - ':'')+'<span>'+esc(label(t))+'</span></span>'+svc(label(t),artistOf(t))+'<span class="d">'+(t.dur?fmt(t.dur):'')+'</span></li>').join('');
 }
 $('tiles').addEventListener('click', e => { const t = e.target.closest('.tile'); if(t) tune(t.dataset.g) });
 
@@ -903,4 +903,22 @@ fetch('/api/covers').then(r => r.ok ? r.json() : null).then(j => {
 dbDo('readonly', st => st.getAll()).then(recs => {
   if(recs && recs.length){ recs.forEach(r=>{ if(r.file) LIB.set(r.id, r) }); render(); }
 });
+
+/* ---------- song list popup (tap "17 songs" in the bottom bar) ---------- */
+function openSongs(){
+  if(!cur) return;
+  $('modT').textContent = byId[cur].name;
+  $('modN').textContent = srcLabel(cur);
+  $('modL').innerHTML = $('tracks').innerHTML;
+  $('songsMod').hidden = false;
+  const on = $('modL').querySelector('li.cur'); if(on) on.scrollIntoView({block:'center'});
+  $('modX').focus();
+}
+function closeSongs(){ $('songsMod').hidden = true }
+document.addEventListener('click', e=>{
+  if(e.target.closest('#dkSongs')){ openSongs(); return }
+  if(e.target.id === 'songsMod' || e.target.closest('#modX')) closeSongs();
+});
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('songsMod').hidden){ closeSongs(); e.stopPropagation() } }, true);
+
 }

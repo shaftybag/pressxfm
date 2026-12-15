@@ -192,9 +192,13 @@
 </div>
 
 <div class="own" id="own" hidden>
-  <span class="ownk">Edit mode</span><span id="ownG">—</span>
+  <span class="ownk">Edit mode</span><span id="ownG">-</span>
   <button id="ownAdd">Add picture</button><button id="ownDel">Remove picture</button>
   <input type="file" id="ownIn" accept="image/*" hidden>
+</div>
+<div class="mod" id="songsMod" hidden role="dialog" aria-modal="true" aria-labelledby="modT">
+  <div class="modb"><div class="modh"><div><h3 id="modT"></h3><div class="modn" id="modN"></div></div><button id="modX" aria-label="Close">&times;</button></div>
+  <ol class="tracks" id="modL"></ol></div>
 </div>
 <div class="dock" id="dock">
   <div class="dk-l"><div class="dk-n" id="dkN">FIFA Radio</div><div class="dk-m" id="dkM">34 stations · FIFA 96 to FC 27</div><div class="dk-p"><span class="bars" id="dkBars"><i></i><i></i><i></i></span><b id="dkS">Off air</b><span class="dk-sep">|</span><span id="dkT">Pick a game to tune in</span></div><div class="dk-w" id="dkW"></div></div>
@@ -211,6 +215,7 @@
 <audio id="au" preload="auto"></audio>
 
 <script src="data.js"></script>
+<script src="tracks.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
