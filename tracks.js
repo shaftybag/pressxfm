@@ -1,6 +1,20 @@
 /* Station song lists rebuilt from the official soundtracks, one upload per song.
    Loaded after data.js and before app.js; anything here replaces that station's old source. */
 const TRACK_UPDATES = {
+  f98: `E_ZLarXzN5o|1:25|FIFA 98 Original Score - Intro Theme
+Bz4l9_bzfZM|2:02|Blur - Song 2
+LZi4qE6Ll6E|6:13|The Crystal Method - Keep Hope Alive
+WiYNXJZjxB4|6:00|The Crystal Method - More
+8zSz4Mz5BNQ|5:51|The Crystal Method - Now Is the Time (iCloud Remix)
+t6twhXA1Gyw|4:16|The Crystal Method - Busy Child
+VCCZo2WcWcU|3:58|Electric Skychurch - Hugga Bear`,
+  f99: `x8_orZ5HHdk|1:22|FIFA 99 Original Score - Intro Theme
+8M2lytJ1iO4|3:57|Fatboy Slim - The Rockafeller Skank
+ragrbOVnbv4|4:49|Lionrock - Rude Boy Rock
+NvxTdtkcsxE|5:50|God Within - Raincry (Spiritual Thirst)
+LpSjlsEoTz4|6:25|Gearwhore - Passion
+a6RHIDAqOso|4:34|Dylan Rhymes - Naked and Ashamed
+zm1tpVh-WjI|5:21|Danmass - Gotta Learn (Dub Pistols Sick Junkie Remix)`,
   f05: `0y3s38pZWY0|3:44|Air - Surfing on a Rocket
 RyecZ3TKUG4|3:47|Brothers - Dieci Cento Mille
 knlhM5A4CYw|3:41|Debi Nova - One Rhythm (Da Yard Riddim Mix)
