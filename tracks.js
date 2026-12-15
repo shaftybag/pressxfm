@@ -1,6 +1,381 @@
 /* Station song lists rebuilt from the official soundtracks, one upload per song.
    Loaded after data.js and before app.js; anything here replaces that station's old source. */
 const TRACK_UPDATES = {
+  f21: `T393m6cKxos|4:01|Park Hye Jin - Like This
+06CBdX0F_io|3:07|Zaia - SHADE
+JyIt1Fls6cs|4:54|Trooko & Diogo Piçarra - No Es Mi Culpa
+Nm0PM_rIf04|2:25|The Snuts - That's All It Is
+6No2tsYMJmk|2:57|tha Supreme feat. Dani Faiv - no14
+qLGwIHjhboA|3:59|Tame Impala - Is It True
+6Jye54M6wpg|2:44|Still Woozy - Window
+WL6mMhkkyL4|4:41|Steam Down feat. Afronaut Zu - Etcetera
+nuYSarZXzrE|3:49|Royal Blood - Trouble's Coming
+wHZ2nuvIGdA|4:08|Priya Ragu - Good Love 2.0
+70An_OFvKrY|3:20|Peel - Citizen X
+9-KHG6KVpD0|3:19|Oscar Lang - Apple Juice
+eA9YO1doBIU|2:29|Oliver Malcolm - Switched Up
+TO16QldVkOo|2:38|Nnena - Work It Out
+M9lI5v0tAiw|3:48|Nia Wyn - Who Asked You
+UBC4I8NyCgk|1:53|Naïka - Water
+f3530w9FGE4|3:51|Mike Sabath - Good Energy
+YD7bWWP6Hvs|4:24|La Vida Bohème - Manos Arriba
+LSh2Ew81nKU|3:55|Madame Gandhi - Bad Habits
+k5wC88XlB50|2:49|Louis The Child feat. EARTHGANG - Big Love
+ISQHhNJkuhs|3:49|Larry Pink The Human - Might Delete Later
+GZefdoETt9s|4:34|LA Priest - Beginning
+QnqGxpf5eNg|3:07|Kawala - Ticket To Ride
+1a999uVXvHs|3:03|Joesef - Does It Make You Feel Good?
+8KaJnmD0u3c|2:28|ICEKIID - ErruDumEllaHvad
+mRD0-GxqHVo|3:56|Glass Animals - Heat Waves
+-UrvE5tBRqM|2:45|Fireboy DML - Scatter
+xRuAxlpiPuM|3:28|Everything Is Recorded feat. Infinite Coles - Walk Alone
+AmvCzver9-c|3:19|Dylan Fraser - Vipers
+tixwDHy4U78|3:41|Dua Lipa - Love Is Religion (The Blessed Madonna Remix)
+v0-ebDGWHbw|3:04|Domino Saints - Buya
+71CBem5fafQ|4:59|De Lux - Cool Up
+NnJCcBBR9_8|2:56|Chloë Black - Sacrifice
+UE3sTF3oj6w|4:51|Celeste - Stop This Flame
+YPvkdZgcDqo|3:22|Carlos Sadness & Bomba Estéreo - Aloha
+pVr8MQ4x-8U|3:46|Buju Banton - Unity
+qJlforz7BU8|3:02|Biig Piig - Don't Turn Around
+YCpQyUcXQ4E|2:26|Leyma - Been A Minute
+kIbjHtE4fd8|3:07|Anitta feat. Cardi B & Myke Towers - Me Gusta
+V6AZhc7U2fs|2:08|Alfie Templeman - Wish I Was Younger
+EVCyTpxIO4c|3:00|Aitch - MICE
+JTEHO1W7Z2k|4:08|070 Shake - Morrow`,
+  f22: `xVXWUOv9EIg|3:16|Area21 - Followers
+HC7p5PjrC1E|3:04|ArrDee - Oliver Twist
+oPYwOrz52R0|2:58|Baby Queen - You Shaped Hole
+zAK3gGXckWU|3:23|Bakar - The Mission
+mKEvy4FvVjo|2:41|Binki - Landline
+8NHzQ2VRFbE|4:17|Bloodmoon - Disarm
+UHe8mKml4nU|4:25|Caio Prado - Baobá
+1LPKTkxLAKc|4:19|Casper Caan - Last Chance
+neoFxF97cKQ|3:31|Che Lingo feat. Tamaraebi - Eyes On The Prize
+du4kNAyjVCg|3:22|CHVRCHES - Good Girls
+87U_l3AvyX0|3:01|Easy Life - Skeletons
+4DPCHufDWJQ|4:21|Elderbrook & Bob Moses - Inner Light
+qUX_jE2pzJk|3:30|Enny - I Want
+zTdf33q-ok4|5:01|Feiertag feat. Msafiri Zawose - Trepidation
+CKMLBzXI21w|3:37|Garden City Movement & Lola Marsh - Summer Night
+eIdD-fq7BGE|3:26|girl in red - Apartment 402
+UgzAH-NmrD4|3:16|Glass Animals - I Don't Wanna Talk (I Just Wanna Dance)
+Ye7uV87oRc4|3:46|Greentea Peng - Free My People
+bxUPQ1LmMNI|3:47|Harvey Causon - Tenfold
+ZfapW_xfmYo|2:42|Hendrix Harris - The Hill
+-7e-JISpOIM|3:44|Hope Tala - Mad
+wQndBQRLnIg|3:57|Inhaler - Totally
+RUcHxuRvT6A|3:45|Island - Do You Remember The Times
+xLFCcnYSCyE|3:20|Joy Crookes - Feet Don't Fail Me Now
+gC4t39f0URI|3:30|Jungle - Talk About It
+0SJ76fOXaPg|2:33|Karol Conká & RDD - Subida
+txd7-2AGI2E|7:11|Kero Kero Bonito - Well Rested
+EUjHt1lBNko|3:57|Kojey Radical feat. Lex Amor - War Outside
+JsdLE_fE1kM|4:24|KOKOKO! - Donne Moi
+W63MHRst2w8|4:04|Little Simz - Fear No Man
+QyTEZ6z81DY|3:04|Loyle Carner - Yesterday
+EhQDjTztFU0|3:35|Luke Hemmings - Motion
+8TldeFJpLKg|3:12|Moodoïd & Melody's Echo Chamber - Only One Man
+Z5wcg8bvBGA|5:04|Morad - Seguimos
+4IHIPeQ5ShY|2:45|Musti & Jelassi feat. Gabifuego - Fuego
+c-8hD7N2AOE|3:44|My Morning Jacket - Love Love Love
+o6Jg1jw9X7g|3:19|Pa Salieu feat. slowthai - Glidin'
+qNS4dTMcDSU|5:11|Polo & Pan feat. Channel Tres - Tunnel
+qArx4vMO_1o|4:36|Polyamory - Hallelujah
+bNTnmOC5Fso|3:02|Public Order - Feels Like Summer
+CVHvlNlbb7E|3:47|Sam Fender - Get You Down
+G9Wg4mtcXmc|2:12|Seb - Seaside_Demo
+ivKtQYnz7_c|2:51|Shango SK - High Way
+RZZp9u1FAN4|3:33|Sir Was - Before The Morning Comes
+t0RwGmzFCdA|3:35|Swedish House Mafia feat. Ty Dolla $ign & 070 Shake - Lifetime
+Cjmks1LP6tg|3:13|Terry Presume - Act Up
+b-mGA4V2LK0|3:57|The Chemical Brothers - The Darkness That You Fear
+_JK8ogWbmXI|5:12|TSHA feat. Trio Da Kali - Demba
+ba3RRvqbVyY|3:22|V.I.C - A Teen
+RBW6ZKO78fk|2:28|Willow Kayne - Two Seater
+tQ2ANR_vF2E|3:16|Yard Act - The Overload
+ftSxzvEqn-8|2:05|Young Franco feat. Denzel Curry & Pell - Fallin' Apart`,
+  f23: `sOjOHx3yqzs|3:06|Willow Kayne - White City
+b3f_G9Rn8MA|3:38|The Knocks feat. TEED - Walking On Water
+ijxJHawndsU|3:31|Badshah, J Balvin, Tainy - Voodoo
+LcJIsrZ7xaw|4:08|Phoenix feat. Ezra Koenig - Tonight
+XlBrAK9w9NA|3:57|Trueno & Victor Heredia - TIERRA ZANTA
+msKEEQHUzCQ|2:56|Daniela Lalita - Tenía Razón
+cNFAowShvls|2:48|Greentea Peng - Stuck in The Middle
+xk90rpO_yl8|4:22|Yeah Yeah Yeahs - Spitting Off the Edge of the World
+swrpcNjkeKY|2:50|Haich Ber Na - So Sick Of Me
+8hVsjc_mDPE|2:50|Muddy Monk - Smthng
+0C-QAAawjzc|3:58|Flume feat. Caroline Polachek - Sirens
+5mkKnNCuJ98|2:19|ROSALÍA - SAOKO
+yXcGr3BVhpc|3:35|Bru-C - Playground
+6zB9P5vOnVo|4:00|George Fitzgerald - Passed Tense
+1vFY1Vagpa8|3:35|FKA twigs feat. Shygirl - papi bones
+BTMKxlt_CJI|3:42|Cassian & Hayden James - On Your Own
+YfhXxLikc-k|4:22|Bad Bunny feat. Bomba Estéreo - Ojitos Lindos
+L6LaI3m6Tq0|4:32|Tseba - Must Be Love
+orOn1H68kGA|3:25|Disco Closure - MILKBLOOD
+cF5fdA1Vn3M|3:31|Ibeyi & Pa Salieu - Made of Gold
+K0hVPVr4IpE|3:07|Bakermat - Madan
+m5Gs5GQWaMY|3:18|M.I.A. - SOHN
+mFbaNLUaOC8|3:07|Labrinth - Lift Off
+_K94T58rq18|3:55|Sampa The Great feat. Angélique Kidjo - Let Me Be Great
+-MAtp_ibYzU|3:55|PONGO - Kuzola
+asNMBkNaKlc|5:13|Alewya - Jagna
+fXMInZXwAxg|3:26|Cryalot - Hurt Me
+ytKp9w5tqNQ|2:42|James BKS feat. The Big Hash - High Level
+HkX-CEjBoYA|3:26|Nathan Day - Hello Alien
+oPJsF5ELSVs|2:35|Biig Piig - FUN
+WnkhLEMsILQ|4:15|Chappaqua Wrestling - Full Round Table
+OJR5PeHeYlA|2:56|ROLE MODEL - forever&more
+e2yXrK3Fb6M|2:45|Nia Archives - Forbidden Feelingz
+4bw_MGztSLQ|4:04|Phantoms feat. Big Wild - Firepit
+xzRzECvsJV8|2:51|Pheelz feat. BNXN - Finesse
+DJWLEF0QOKs|3:59|Stromae - Fils de joie
+g00-_f0c4RQ|3:53|Crooked Colours - Feel It
+ElJwYFg7NJo|3:21|Sea Girls - Falling Apart
+Txr0WYzuH40|3:29|moa moa - Drive
+ZPdf1LTUNEA|3:47|VENICE - Can't Sleep
+QtRRGnLP1Wc|3:27|Harry Stone - Daydreaming
+yoUVuNtoozI|3:27|Wings of Desire - Choose a Life
+04xb2OwVKcw|3:58|Hak Baker - Bricks in the Wall
+wS_qMhLiwIs|3:19|SOFY - Big Talk
+rXjen82v1j4|4:10|ODESZA - Behind the Sun
+Bp9-QfNHc-0|2:00|M.I.A. - Beep
+iThFIUVfJLg|3:26|San Holo - All The Highs
+IaNy35OirrI|4:01|Lane 8 feat. Arctic Lake - All I Want
+n-mpaBxXKCw|3:16|Ark Woods - First Flight To Mars
+kqQ-ZdKsHDw|2:32|Bianca Costa - Ounana
+BTj0xIYKQt0|3:38|blackwave. feat. Abhi The Nomad - a-okay
+MHvNapx5PFo|3:59|Danger Mouse & Black Thought feat. Michael Kiwanuka - Aquamarine
+RmTeRzOtRsw|2:44|Niko B - Rips in Jeans
+8PKJ9ISslyE|3:23|Rose Gray - Prettier Than You
+AlgcqWf6evk|2:40|Young Fathers - Rice`,
+  f16: `x0N9gIm1wQg|3:48|All Tvvins - Darkest Ocean
+FX09Svd9pNY|3:49|April Towers - A Little Bit Of Fear
+CilbB5CQ5jM|3:13|Atlas Genius - Stockholm
+dmVAmlpbnD4|3:33|AURORA - Conqueror
+ne7E5geBMWE|4:14|BaianaSystem - Playsom
+xzMmep2KFYE|4:15|Baio - Sister Of Pearl
+-LwyWm6HiT4|3:45|BANNERS - Shine A Light
+wanL28-jK9g|3:30|Bastille - Hangin'
+oTM3YPTYNo0|5:15|Beck - Dreams
+bxWxXncl53U|2:56|Bomba Estéreo - Soy Yo
+ySYvHHUb5qw|3:38|BØRNS - Fool
+KwlMGgOVzj0|4:08|Coasts - Tonight
+fB63ztKnGvo|4:00|Disclosure feat. Sam Smith - Omen
+d8p4oQcftqo|5:30|Durante feat. Chuck Ellis - Slow Burn
+TOUuWZ8-hBg|3:44|Everything Everything - Distant Past
+l_EIE5f2t6M|4:12|Foals - Mountain At My Gates
+jDNSQ7ccTGA|3:49|Gin Wigmore - New Rush
+9EnSqnccMyY|2:57|Icona Pop - Emergency
+_eaIurlPB7w|3:44|Jax Jones - Yeah Yeah Yeah
+DI7k3GX8KIg|3:44|John Newman feat. Charlie Wilson - Tiring Game
+0-7IHOXkiV8|3:35|Kaleo - Way Down We Go
+QArZcQITuus|4:50|Kygo - ID
+JNVXi3QpaMo|4:08|Louis The Child feat. K.Flay - It's Strange
+5WXB-Awr6ow|5:43|Miami Horror - All It Ever Was
+kGIgqwv7dxQ|4:13|No Wyld - Let Me Know
+w1Qxxx2SQoo|3:34|Nothing But Thieves - Trip Switch
+_-PgPZ3F9P4|4:03|Of Monsters And Men - Crystals
+C_tnDY-_oxs|4:31|Parade Of Lights - Feeling Electric
+lzYQRx8iBrg|4:23|RAC feat. Nate Henricks - Back Of The Car
+PhmD9cuRcdU|3:58|Raury - Crystal Express
+6xbX5hCk9FE|3:28|Seinabo Sey - Pretend
+JMOlo590IAU|3:56|Skylar Grey feat. X Ambassadors - Cannonball
+N6A7WiNXrz8|3:59|Slaptop - Walls
+vxC3l7XZRfM|3:30|Speelburg - Lay It Right
+4I_-QvrKwS0|4:04|Swim Deep - One Great Song And I Could Change The World
+VuMY5TtUtE0|3:15|The Royal Concept - Smile
+_Dbv6opHCKs|4:09|The Very Best feat. Jutty Taylor - Makes A King
+hjbHvOolgKo|3:17|Tiggs Da Author - Run
+OpD_74Vc3mA|4:22|Unknown Mortal Orchestra - Can't Keep Checking My Phone
+Qp2OPHV--x4|3:42|X-Wife - Movin' Up
+KCog-KpzwgY|4:01|Years & Years - Gold
+TI53XETLwno|2:57|Zibra - Goodbye Mondays`,
+  f17: `IUwM5d3qvUY|3:34|Balkan Beat Box - I Trusted U
+iMct9474w7g|3:08|Barns Courtney - Hobo Rocket
+WZ6xl6CKITE|4:29|Bayonne - Appeals
+j_1x8DWamw0|3:47|Beaty Heart - Slide To The Side
+Tj08Ni3tklw|4:25|Beck - Up All Night
+oBoQ7TG5BMw|3:15|Bishop Briggs - Be Your Love
+znDLdXzT2rQ|5:26|Bob Moses - Tearing Me Up (RAC Mix)
+_2DkJjBiCWY|3:09|Capital Cities - Vowels
+r0OUl79KiDw|3:03|Ceci Bastida feat. Aloe Blacc - Un Sueño
+jWfzjFDaxVs|3:53|Compass: Mexican Institute of Sound + Toy Selectah - Explotar
+HS0q76zkcKU|4:06|Catfish and the Bottlemen - Postpone
+B2Dcgq9ri-c|3:44|Declan McKenna - Isombard
+a-y0uLJjLxk|3:43|Digitalism - Shangri La
+TWkSSk5uyqg|3:25|DMA's - Play It Out
+vn-6fiVkAcA|3:45|Bastille - Send Them Off!
+ntlpTad3PLM|3:44|Empire Of The Sun - High And Low
+BRxQWpvqp8g|3:30|Formation - Pleasure
+_ZdsmLgCVdU|3:54|Glass Animals - Youth
+d3rBJw0HdEA|3:02|Grouplove - Don't Stop Making It Happen
+NNimUS6uYCM|3:22|HUNTAR - Anyway
+QqhvAM7vRlw|4:37|Jack Garratt - Surprise Yourself
+N1i06Aog2MQ|5:19|Jagwar Ma - O B 1
+Mz5iPSi3-mo|3:29|KAMAU feat. No Wyld - Jusfayu
+QUl2NUJipu8|4:21|Kasabian - Comeback Kid
+ZWyktWYW3ZM|3:51|Kygo feat. Kodaline - Raging
+Sa_Hj3EObcY|4:04|Lemaitre feat. The Knocks - We Got U
+NMvzY05i-q8|4:36|Lewis Del Mar - Painting (Masterpiece)
+S5I74QeXnhQ|3:41|Lola Coca - Love Songs
+H0qEQQ8s3ss|3:36|Lucius - Almighty Gosh
+weaDc5refD8|5:27|LOYAL - Moving As One
+sFDDXSbfrMg|3:23|NGOD - Blue
+9wzcBCPLGv0|3:37|Oliver feat. Scott Mellis - Electrify
+ZdwFGmEijKQ|4:39|Paper Route - Chariots
+L_aaRh96OWE|3:48|Paul Kalkbrenner - (Let Me Hear You) Scream
+WcS6MA9fu-I|3:33|Phantogram - Same Old Blues
+HQnC1UHBvWA|3:38|Porter Robinson & Madeon - Shelter
+5o1QrgjGMZQ|3:28|RAT BOY - Get Over It
+0XgA5yLalnM|3:17|Rocco Hunt - Sto bene così
+U9DZkj8Rq6g|3:27|Saint Motel - Move
+09Ok1DY7shs|3:13|SAFIA - Bye Bye
+MOqNV-PMq78|4:02|Skott - Porcelain
+uoVMc7mzMxA|4:05|Society - Protocol
+BGDXzhGQtZ4|3:05|Sofi Tukker - Johny
+4rH7deXjQVE|3:04|Souls - Satisfied
+yLWitmmt0JA|3:16|Spring King - Who Are You
+Erj2XRd3MNU|3:21|ST feat. Marta Kot - Vera i Nadezhda (WIN)
+U6IruOVspSY|3:33|Systema Solar - Rumbera
+ihHMKli6bcM|6:00|Tourist - Run
+RrJZJtY6u7o|3:51|Two Door Cinema Club - Are We Ready? (Wreck)
+hbMk7_c6nAE|2:48|Zedd & Grey - Adrenaline
+rqG47mETbwM|5:09|ZHU - Money`,
+  f18: `i70WksXw3Eg|3:52|alt-J - Deadcrush
+89w_BaoRAmc|3:15|Avelino feat. Stormzy & Skepta - Energy
+UflLeJs5yjg|2:56|Bad Sounds - Wages (PHRESSSH Mix)
+r4nmHYnLzns|3:55|Baloji - L'hiver indien
+eF2hDcFIfqs|3:35|BØRNS - Faded Heart
+na-EeYRVGTc|2:55|Karol Conká - Caxambu
+n6ZFt5ma8Do|3:45|ChocQuibTown - Move
+Pu5SNyN2nj4|5:33|Cut Copy - Standing In The Middle Of The Field
+T9lGlbTMOXg|4:01|Django Django - Tic Tac Toe
+5iIwl4jqVOw|3:17|Bomba Estéreo - Fuego
+Ayir2cVQxRI|3:41|IDER - King Ruby
+e4FApt6z55c|3:25|Kimbra - Top of The World
+dYdkHkbPvak|3:17|Kovic - Drown
+hix_xyn_BMI|3:17|Leo Justi - Deela Ding
+xguIYNjYU1A|4:38|Lorde - Supercut
+Jb3f6nlhk7g|3:18|Mondo Cozmo - 11 Acre
+IG9uFC_Zd4E|3:36|Mondo Cozmo - Automatic
+qO7a-Q1HY1I|3:27|Mura Masa feat. Tom Tripp - Helpline
+ZUn64eKKQg0|4:32|ODESZA - La Ciudad
+pEEaoII2_Cw|3:56|Off Bloom - Falcon Eye
+5vOf4Lc11KY|3:49|Oliver feat. De La Soul - Heart Attack
+vFqHyydPcKc|3:52|Outsider - Miol Mor Mara
+-EVhFTw4igw|3:02|Perfume Genius - Slip Away
+Jt505n9iRus|5:22|Phantoms - Throw It In The Fire
+53hW7oxYVKI|4:07|Portugal. The Man - Live In The Moment
+q_-Rr2Q9QlY|4:33|RAC feat. St. Lucia - Beautiful Game
+y7HWRnSrNfE|3:58|Residente - Dagombas en Tamale
+6LRN7qUmmYY|4:59|Rex Orange County - Never Enough
+Lg0TFQhHtUg|3:02|Run The Jewels - Mean Demeanor
+jdoR7E7b4Mo|3:53|Sir Sly - &Run
+sLzuiGElcaA|5:39|Slowdive - Star Roving
+5ZUQnr8p1V4|3:50|Sneakbo feat. Giggs - Active
+grQDRC6aYFM|3:04|Sofi Tukker feat. NERVO, The Knocks & Alisa Ueno - Best Friend
+RPS-Cq4uMFs|2:46|Superorganism - Something For Your M.I.N.D.
+I9t4XTOwtEo|5:08|Systema Solar - Yo Voy Ganao
+CZvP7PwUAwM|5:17|Tash Sultana - Jungle
+r9asrM2_iAc|3:00|Témé Tan - Ça Va Pas La Tête?
+5DikyYfYC58|3:17|The Amazons - Stay With Me
+2O6duDDkhis|3:57|The National - The System Only Dreams In Total Darkness
+6-oHBkikDBg|6:30|The War On Drugs - Holding On
+PZCCey_22ws|4:10|The xx - Dangerous
+VDvX1hzGZN4|3:14|Tom Grennan - Found What I've Been Looking For
+Z8b2mekAWWI|3:39|Toothless - Sisyphus
+t6kI2OinJck|4:10|Vessels feat. The Flaming Lips - Deflect the Light
+xTjQHfP1KOo|4:07|Washed Out - Get Lost
+efPWrIvzGgc|3:16|Weezer - Feels Like Summer`,
+  f19: `dEsOTfcT3H8|2:30|Andreya Triana - Beautiful People
+6DbbP698Bd0|3:26|Atomic Drum Assembly - Island Life
+2TasEMbkFHY|2:38|Bakar - Big Dreams
+OEb7Rh-yknQ|3:53|Bantu & Dr. Chaii - Jackie Chan
+OA8aw07dpg0|3:59|Bas feat. J. Cole - Tribe
+8TTCe9Abppk|3:20|BC Unidos feat. U.S. Girls & Ledinsky - Take It Easy
+UlOxYLHBT7A|3:08|Bearson feat. Lemaitre & Josh Pan - It's Not This
+Ah0Ys50CqO8|3:01|Billie Eilish - you should see me in a crown
+xjt6tZmuoWM|4:23|Bob Moses - Heaven Only Knows
+Eiht451O8fM|5:01|Broods - Peach
+7gKgb_Hhmao|4:31|Bugzy Malone feat. JP Cooper - Ordinary People
+ieL7BHjiyd8|4:59|Childish Gambino - Feels Like Summer
+XQGwjhDANVA|4:24|Confidence Man - Out the Window
+42XXZvrnHbM|4:43|Courtney Barnett - City Looks Pretty
+7yuEXTAPljw|3:08|Crystal Fighters - Another Level
+XTPZWG5eLf8|3:47|Death Cab for Cutie - Gold Rush
+oeFq3Sta6bY|4:21|Easy Life - Pockets
+fgt6luBwzz0|3:24|Ghali - Habibi
+05mMkQo5K14|5:36|Gizmo Varillas - Losing You (Baio Remix)
+40xG4bMr9F4|3:01|Gorillaz - Sorcererz
+Y6SZavbldVI|2:35|Hans Zimmer feat. Vince Staples - Champions League Remix
+F9piSuhGjFc|2:34|Husky Loops feat. MEI & Count Counsellor - Everytime I Run
+57YOevCrFrQ|2:55|Jacob Banks - Love Ain't Enough
+SetClFl10cQ|4:07|Jungle - Beat 54 (All Good Now)
+J_lY8z2l_8E|3:28|Kojey Radical feat. Mahalia & Swindle - Water
+dC0qfgJJ8mY|3:02|LADAMA - Porro Maracatu (Toy Selectah Remix)
+FGzIAaR0V_s|3:07|Lao Ra - Pa'lante
+jBnXPwvr0u4|4:01|Logic feat. Young Sinatra - Warm It Up
+HhoATZ1Imtw|3:43|LSD - Genius
+miC82O_a5GI|3:29|Mansionair - Violet City
+L1u6DViEx48|3:03|No/Me - Consistent
+eFxz-pyXT8E|3:21|NoMBe feat. Big Data - Drama
+tiZxDEXwxUA|3:44|Ocean Wisdom - Tom & Jerry
+02tN3Ts3Pw4|3:56|Octavian - Lightning
+SlbVgjFvE3I|6:36|Peggy Gou - It Makes You Forget (Itgehane)
+L12ORqw6R7A|4:32|Sam Fender - Play God
+VPLBrVt3RW8|3:09|Stealth - Truth Is
+APy3tpO7XJQ|4:02|Stereo Honey - Where No One Knows Your Name
+GWPJs0tur-0|3:43|SUN SILVA - Blue Light
+_a4wx5GsVXk|4:24|Tom Misch feat. Loyle Carner & Barney Artist - Good To Be Home
+xIHzIofQ_IM|3:33|Tove Styrke - Sway
+fPROPYav1dQ|3:27|Wovoka Gentle - 1000 Opera Singers Working In Starbucks
+rixlQd0lbFc|3:31|Yolanda Be Cool feat. Kwanzaa Posse - Musika
+6FDE09tjdFU|3:36|Young Fathers - Border Girl`,
+  f20: `ZBBS4imv1qo|2:56|Major Lazer feat. J Balvin & El Alfa - Que Calor
+2j3x0VYnehg|3:28|ROSALÍA & Ozuna - Yo x Ti, Tu x Mi
+YmOFafc0Z6o|3:48|Another Sky - The Cracks
+2x5Qpk3ZNYU|2:42|half•alive - Runaway
+S6sHuJg3py8|3:19|JyellowL - Ozone
+9pewGVdnjV8|3:17|Obongjayar - Frens
+KWMtY5bSSeg|3:20|Suzi Wu - Highway
+qLZAcn9MscE|4:09|APRE - Come Down
+BEXlezLx30I|4:02|BJ The Chicago Kid - Feel The Vibe
+weIwiyBWeWI|4:07|Buscabulla - Vámono
+gdRiKko89Ds|2:25|Cautious Clay - Erase
+qLmr3OLOqK0|4:02|Child of the Parish - Before the Moment's Gone
+89h5hIt6H0g|3:33|Colouring - Oh My God!
+DgeGTu9zkaA|3:48|Danay Suárez - La razón del equilibrio
+51xOqgDUu9U|2:45|Dennis Lloyd - Wild West
+ETxuFyAL1RU|2:27|Dominic Fike - Phone Numbers
+ITg14gb3ofo|4:00|Everyone You Know - She Don't Dance
+BNOtVSfdQEE|3:57|Fieh - Glu
+VnxYrNRSxQM|3:54|Flume feat. Vera Blue - Rushing Back
+h8xZje1jbI0|4:32|Foals - The Runner
+e8vbkV7FX10|3:18|Friedberg - Go Wild
+tP3YqHqDVVY|3:15|GoldLink feat. Maleek Berry & Bibi Bourelly - Zulu Screams
+cjirvFpuLBM|5:49|Hot Chip - Positive
+_Rkk5O0xW6M|4:28|Jai Paul - He
+2eVlHXwLnAE|2:56|Janice - Hearts Will Bleed
+Cd_msPNeItU|3:06|JB Scofield - Stretch It
+6Ka7T9A6Nyo|2:41|Jevon - Lil Ze
+pVLAe6A9bI8|3:57|Judah & the Lion - Why Did You Run
+P8kOM7J1E_M|3:44|Kamakaze & Massappeals feat. Morgan Munroe - Last Night
+7ogJwZYlcKI|2:00|Kojey Radical - Where Do I Begin
+1GmuDka6pbk|4:45|Loyle Carner feat. Tom Misch - Angel
+EBbKVc6KLkM|3:09|Masego - Big Girls
+81FeO35TYqQ|4:11|Milky Chance - Fado
+QNhhdmDWcJ0|3:21|MNDR - Save Me
+ZO5yDOW0e0I|3:31|P Money feat. Giggs - Where & When
+lMPz56NjENE|3:59|Pixx - Funsize
+XdF2wXc3LuM|2:55|Sampa the Great - OMG
+glhwnZeAQts|4:06|Skepta - Same Old Story
+9TY_9BImp3Y|3:03|Sofi Tukker - Swing
+SPb306rz4AM|3:43|The Knocks & Kah-Lo - Awa Ni
+BZu7wgVPw8g|3:56|The S.L.P. feat. Little Simz - Favourites
+9T51n3tvZ3M|2:56|Tierra Whack - Unemployed
+hwCYZRSLRL0|3:49|Ttrruuces - I'm Alive`,
   f11: `yjepy5ZJRnY|3:15|Adrian Lux - Can't Sleep
 yiQ7S38nKog|3:34|Ana Tijoux - 1977
 VxPPbPYMPn8|5:16|Caribou - Odessa

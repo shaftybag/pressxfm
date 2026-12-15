@@ -35,7 +35,10 @@ let mode = 'file';          // 'file' or 'yt'
 
 const LIB = new Map();
 const has = gid => tracksOf(gid).length > 0 || !!YTL[gid] || !!YTV[gid];
-const multi = gid => !YTL[gid] && YTV[gid] ? YTV[gid] : null;   // song-by-song YouTube station
+const SHUF = {};   // this play-through's shuffled order for each song-by-song station
+function shuffled(a, avoid){ const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]] } if(avoid && b.length>1 && b[0].id===avoid){ const j = 1+Math.floor(Math.random()*(b.length-1)); [b[0],b[j]] = [b[j],b[0]] } return b }
+const multi = gid => !YTL[gid] && YTV[gid] ? (SHUF[gid] || YTV[gid]) : null;   // song-by-song YouTube station
+function ytNext(){ let vl = multi(cur), n = ytIdx + 1; if(n >= vl.length){ SHUF[cur] = shuffled(YTV[cur], vl[vl.length-1].id); vl = SHUF[cur]; n = 0 } ytIdx = n; player.loadVideoById({videoId:vl[n].id}) }
 let cur = null, playing = false, started = false, order = [], idx = -1, url = null, tuneSeq = 0;
 const au = $('au');
 
@@ -779,14 +782,12 @@ async function ytTune(gid, seq){
     return;
   }
   if(seq !== tuneSeq) return;
+  if(multi(gid)) SHUF[gid] = shuffled(YTV[gid]);   // fresh random order every time the station is tuned
   const vl = multi(gid);
   if(vl){
-    const total = vl.reduce((s,v)=>s+v.dur,0);
-    let t = livePos(gid, total), i = 0;
-    while(i < vl.length-1 && t >= vl[i].dur){ t -= vl[i].dur; i++ }
-    ytTitle = ''; ytDur = 0; ytSeek = false; ytIdx = i;
+    ytTitle = ''; ytDur = 0; ytSeek = false; ytIdx = 0;
     $('vidBox').hidden = false;
-    player.loadVideoById({videoId:vl[i].id, startSeconds:t});
+    player.loadVideoById({videoId:vl[0].id, startSeconds:0});
     renderList();
     return;
   }
@@ -811,7 +812,7 @@ function ytState(e){
   } else if(e.data === YT.PlayerState.PAUSED){ playing = false; setPlay(false); renderList() }
   else if(e.data === YT.PlayerState.ENDED){
     const vl = multi(cur);
-    if(vl){ ytIdx = (ytIdx + 1) % vl.length; player.loadVideoById({videoId:vl[ytIdx].id}) }
+    if(vl){ ytNext() }
     else { player.seekTo(0, true); player.playVideo() }
   }
   else if(e.data === YT.PlayerState.CUED || e.data === -1){ setTimeout(()=>{ if(mode==='yt' && !playing) say('Press play to start the station') }, 2500) }
@@ -819,7 +820,7 @@ function ytState(e){
 function ytErr(){
   if(mode !== 'yt') return;
   const vl = multi(cur);
-  if(vl && player){ ytIdx = (ytIdx + 1) % vl.length; player.loadVideoById({videoId:vl[ytIdx].id}); return }   // skip a song video that won't play
+  if(vl && player){ ytNext(); return }   // skip a song video that won't play
   playing = false; setPlay(false);
   show('That video won\'t play here', 'Its owner may have turned off embedding. Try another link.');
 }
