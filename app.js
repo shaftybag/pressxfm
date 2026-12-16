@@ -35,10 +35,29 @@ let mode = 'file';          // 'file' or 'yt'
 
 const LIB = new Map();
 const has = gid => tracksOf(gid).length > 0 || !!YTL[gid] || !!YTV[gid];
-const SHUF = {};   // this play-through's shuffled order for each song-by-song station
-function shuffled(a, avoid){ const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]] } if(avoid && b.length>1 && b[0].id===avoid){ const j = 1+Math.floor(Math.random()*(b.length-1)); [b[0],b[j]] = [b[j],b[0]] } return b }
+const SHUF = {}, CYC = {};   // each station's shuffled order for its current pass, and which pass it's on
+// Each pass through a soundtrack gets its own random order. The order comes from a seed, so a station
+// keeps "playing" while you're on other stations: tune back in and it's further along, like real radio.
+function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 } }
+let SEED = null;
+function seed(){ if(SEED) return SEED; SEED = ls('fifa-radio-seed'); if(!SEED){ SEED = String(Math.floor(Math.random()*1e9)); ls('fifa-radio-seed', SEED) } return SEED }
+function passOrder(gid, k){
+  const r = rng(hash(gid+':'+k+':'+seed())), b = YTV[gid].slice();
+  for(let i=b.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); [b[i],b[j]] = [b[j],b[i]] }
+  if(k > 0 && b.length > 1){ const prev = passOrder.last && passOrder.last[gid+':'+(k-1)]; if(prev && b[0].id === prev){ const j = 1 + Math.floor(r()*(b.length-1)); [b[0],b[j]] = [b[j],b[0]] } }
+  (passOrder.last = passOrder.last || {})[gid+':'+k] = b[b.length-1].id;
+  return b;
+}
+function stationNow(gid){   // where this station is right now: [order, song index, seconds into that song]
+  const total = YTV[gid].reduce((s,v)=>s+v.dur,0) || 1;
+  const pos = Date.now()/1000 + hash(gid) % 100000, k = Math.floor(pos / total);
+  if(k > 0) passOrder(gid, k-1);   // so a new pass never opens with the song that just ended
+  const vl = passOrder(gid, k); let t = pos - k*total, i = 0;
+  while(i < vl.length-1 && t >= vl[i].dur){ t -= vl[i].dur; i++ }
+  CYC[gid] = k; SHUF[gid] = vl; return [vl, i, Math.floor(t)];
+}
 const multi = gid => !YTL[gid] && YTV[gid] ? (SHUF[gid] || YTV[gid]) : null;   // song-by-song YouTube station
-function ytNext(){ let vl = multi(cur), n = ytIdx + 1; if(n >= vl.length){ SHUF[cur] = shuffled(YTV[cur], vl[vl.length-1].id); vl = SHUF[cur]; n = 0 } ytIdx = n; player.loadVideoById({videoId:vl[n].id}) }
+function ytNext(){ let vl = multi(cur), n = ytIdx + 1; if(n >= vl.length){ CYC[cur] = (CYC[cur]||0) + 1; SHUF[cur] = passOrder(cur, CYC[cur]); vl = SHUF[cur]; n = 0 } ytIdx = n; player.loadVideoById({videoId:vl[n].id}) }
 let cur = null, playing = false, started = false, order = [], idx = -1, url = null, tuneSeq = 0;
 const au = $('au');
 
@@ -782,12 +801,11 @@ async function ytTune(gid, seq){
     return;
   }
   if(seq !== tuneSeq) return;
-  if(multi(gid)) SHUF[gid] = shuffled(YTV[gid]);   // fresh random order every time the station is tuned
-  const vl = multi(gid);
-  if(vl){
-    ytTitle = ''; ytDur = 0; ytSeek = false; ytIdx = 0;
+  if(multi(gid)){
+    const [vl, i, t] = stationNow(gid);   // pick up wherever the station is now
+    ytTitle = ''; ytDur = 0; ytSeek = false; ytIdx = i;
     $('vidBox').hidden = false;
-    player.loadVideoById({videoId:vl[0].id, startSeconds:0});
+    player.loadVideoById({videoId:vl[i].id, startSeconds:t});
     renderList();
     return;
   }
