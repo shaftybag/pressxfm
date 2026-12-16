@@ -109,7 +109,9 @@ kbd{font:700 12px Barlow,sans-serif;border:1px solid rgba(255,255,255,.25);borde
 .msg{margin-top:12px;font-size:14px;color:var(--hot);min-height:1.4em}
 .vid{margin-top:16px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .vid[hidden]{display:none}
-.vid iframe,.vid>div{width:100%;height:100%;display:block;border:0}
+.vid{position:relative}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;transition:opacity .25s}
+.vid .yt-off{opacity:0;pointer-events:none}
 
 .legacy{display:none!important}
 .picsec h2{font-size:40px}

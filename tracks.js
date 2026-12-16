@@ -1,6 +1,298 @@
 /* Station song lists rebuilt from the official soundtracks, one upload per song.
    Loaded after data.js and before app.js; anything here replaces that station's old source. */
 const TRACK_UPDATES = {
+  f20v: `rp5iX7MOH0I|2:13|24kGoldn - Workin'
+-UP-abs75RU|3:36|Aaron Aye - Roots
+rAJoIVtVjE0|2:46|Alison Wonderland x BLESSUS - Here 4 U
+7PmUtmfTmbg|3:57|Anderson .Paak - Bubblin
+jMlOo3RquKo|3:00|Baauer - 3am
+n7dZVwrFwJk|3:54|Bearson - Pink Medicine
+6artlh3I7mE|3:52|Benny Benassi - Back to the Pump
+HYOJihGcBR0|3:16|Birdman & Juvenile - Broke
+n5yZNu0ATjk|3:10|Cheat Codes & Kaskade - Be the One
+GBSJIVr2KmY|3:34|Chris Lake x Lunoe - Stomper
+NIc2Mkui08Q|2:08|CMD/CTRL - Machinist
+wSRJcrI3tIE|3:49|D Double E - Dem Man Dere
+jxtZz3HwvL8|3:24|Daddy's Groove & Cryogenix - Blackout
+lXKjkLYtjTc|3:14|Deorro - Bomba
+k0g0dtTFFew|4:11|Disclosure feat. Jessie Ware - Confess to Me
+SS0ebmCqHxs|3:09|Don Diablo - People Say
+EVrHlY3R98o|3:00|Don Elektron - Break the Discoteka
+ITg14gb3ofo|4:00|Everyone You Know - She Don't Dance
+Vf4VW5f2wLU|3:24|Flume & HWLS - High Beams
+1Tw3qiEyR5A|3:32|Footsie - Music Money
+tiDDa-mYJsE|3:27|Footsie x Takjacob - Running Man
+OQogCstvGjs|2:33|Heavy Baile & Ruxell - Calorzao
+jXjwRPHZr90|3:43|Hoodboi - Tunnel Vision
+8QInSEN_E2I|3:54|Hoodboi - Glide
+bA-2KjXqK3w|3:05|Ivan Ooze - Way Past Them
+Cd_msPNeItU|3:06|JB Scofield - Stretch It
+6Ka7T9A6Nyo|2:41|Jevon - Lil Ze
+PA5uuBCtZ5k|3:10|Jorja Smith x Preditah - On My Mind
+S6sHuJg3py8|3:19|JyellowL - Ozone
+P8kOM7J1E_M|3:44|Kamakaze x Massappeals - Last Night
+t8j3mBPg_vk|3:32|Kaskade - MIA to LAS
+GO7mZbygnes|3:23|Leo Justi - Pros Amigos
+KTRCSGL_KW4|2:48|Leo Justi - Diam Riddim
+eTDQb9DpO2w|3:42|Leo Justi - Vira a Cara
+4YgVHRo_ACc|2:26|Leo Justi & Brazzabelle - Proximo Riddim
+S8yVlcKrh0k|2:22|LightSkinKeisha - Hey Lightskin
+-NB2VOwljec|3:51|Louis The Child - Interstellar
+X7nSNAn1lI0|3:34|Louis The Child & RAYE - Breaking News
+Eq3LndGPGO8|3:07|Louis The Child - Space Jam
+DGMsFtqPyyQ|3:39|Luna Shadows - Waves (Hex Cougar Remix)
+ZBBS4imv1qo|2:56|Major Lazer feat. J Balvin & El Alfa - Que Calor
+ob37Z2qDFGs|3:19|Megan Thee Stallion - Money Good
+Tbz6xQkewo4|3:31|Mura Masa & Octavian - Move Me
+pLuQ0MGLBXU|3:07|Mura Masa & Bonzai - What If I Go?
+EEyUF_QHyXY|3:24|Myles Parrish - Drop It (Donde Quieras)
+9lIoSHRqvkg|3:55|NSG feat. NOT3S - Pushing Up
+pHuEZq8jb9E|3:12|Ohana Bam - Make Way For the King
+ZO5yDOW0e0I|3:31|P Money feat. Giggs - Where & When
+yI0D0lmiYd8|2:20|P-Lo - Type Beat
+n_mu8hfDrAI|2:28|Ruxell - Yo Quiero Beber
+JMnY0s01JrQ|3:37|Ruxell - Zona Oeste
+CaqOjoOdrfY|3:29|Sam Spiegel & Tropkillaz - Perfect
+_qx6dZf76N0|3:46|San Holo - Raw
+glhwnZeAQts|4:06|Skepta - Same Old Story
+s98Ax1G4ulw|2:38|Skizzy Mars - No Advice
+wEmh32pQBDU|3:03|slowthai & Mura Masa - Doorman
+KWMtY5bSSeg|3:20|Suzi Wu - Highway
+ZPF6GhYBfVQ|3:16|Swizz Beatz feat. Giggs - Come Again
+euIL1zKqzek|3:20|Tagua Tagua - Peixe Voador
+NZ44ljwS48w|3:35|TOKiMONSTA - The Force
+rP-Mf6ztUHg|2:33|Travis Thompson - I Wish
+MQolM0LmOF0|2:22|Trillary Banks - Get the Strap
+aE7qBB9uqNQ|3:01|Whethan - Love Gang
+GPBUNMnf9tI|4:00|Wolfgang Gartner - Anaconda
+UaiG7WVJk2o|2:59|Wost - Toma
+Qff03_MSfpY|3:12|Yizzy - Hustle Hard
+a86CZlhmxkk|3:02|Zdot feat. Wiley - Coasting
+MDpelrjY224|4:48|Zeds Dead x Jauz - Lights Go Down`,
+  f21v: `EVCyTpxIO4c|3:00|Aitch - MICE
+n46ifZGwaAA|3:34|Alison Wonderland x QUIX - TIME
+Gx1lcaoWL_E|4:34|Apollo Brown & Ro Spit - 365
+iaGjz4dtr3o|3:21|Bakermat - Baiana
+HVi7ZBKLols|3:06|BEAM - 2X2
+1gIVTeZkE-M|3:41|Big Gigantic feat. Felly - St. Lucia
+afOksBKBx6w|2:35|Big Zuu feat. Eyez, Kamakaze & Capo Lee - On Fire
+r7BPVFnyLOw|2:36|BLESSUS - ELEPHANT
+Is9HMlI1xC0|3:35|Caleborate - Only 4 Tha Real
+BMav4fjIYkg|2:45|CHAII - Lightswitch
+E6oq5HCzG4c|2:51|Charli XCX - anthems
+R1eWteO5z34|4:20|Che Lingo - My Block
+cR2NJEqdUb8|2:38|CLIPZ feat. Ms Banks, Ms Dynamite & Jaykae - Again
+ifU7HE8zFYE|4:24|Daddy's Groove - Borracho
+JpGKWUdRnXE|4:13|Dave feat. Burna Boy - Location
+sjfXp6BPk4c|3:02|Dai Burger - The Function
+yoZ5opH51lA|4:32|Disclosure - ENERGY
+MCRiUi28UpA|2:20|Flume & Toro y Moi - The Difference
+TpP9rz_ihZQ|3:03|Hippie Sabotage - Wrong Time
+C8vugpEB9nY|4:31|Idris Elba feat. Kah-Lo - Ballie
+qJeM3rNocts|2:44|Jaewynn - 24
+ENROfrmDtI8|3:28|JAY1 feat. JB Scofield - Flex
+Gw8uvyfXMoQ|3:28|Kah-Lo - Exit Sign
+YEB_ZrpGO_s|3:36|Kanine & P Money - Point Em Up
+RTgdw-DPqc0|3:10|Koder - Win
+9cm8duEzi3A|3:05|Koffee feat. Govana - Rapture (Remix)
+lk_OmIUdwnM|2:03|Lil Mosey - Live This Wild
+iOjyGr01VZ4|2:50|Little Simz - Offence
+4FROoRqZD10|3:14|Love Regenerator & Calvin Harris - Hypnagogic (I Can't Wait)
+wyEFXx7IzDE|2:53|LP Giobbi & TT The Artist - Jungle Queen
+_GC2wFTCAGY|3:30|Mac Miller - Blue World
+LSh2Ew81nKU|3:55|Madame Gandhi - Bad Habits
+UhLOTPYlPFA|2:46|Manga Saint Hilare - Fools Gold
+zX9_zf1TnRo|2:55|NAYANA IZ - How We Do
+84MEURgx5iw|3:00|Niko The Kid - Dance Du Sol (Badapa)
+TO16QldVkOo|2:38|Nnena - Work It Out
+Xs4Z_4nQV2Y|3:03|Oliver Heldens & Firebeatz feat. Carla Monroe - Lift Me Up
+ZtH0WpQmvOo|2:45|Oliver Tree - Bury Me Alive
+fnJ2Q_VCFbY|5:10|Onipa - Fire
+ah-JquUf5GA|6:43|The Prodigy - Poison
+S1dTW19Gd2k|2:43|Quarantino - Broken Love
+cLha1-NuPzA|3:23|Rema & Rvssian - Beamer (Bad Boys)
+SzkpeJtMt4E|2:22|Reo Cragun - Cuss You Out
+jUIrolORx6M|2:31|Saweetie - Tap In
+EzrOdNk3Bxk|5:04|Sia - Little Man (Exemen Works)
+TIh3fkT5kx0|3:09|Soaky Siren - M.I.A.
+f5OOYm0zYJ0|3:32|Stay Flee Get Lizzy feat. Fredo, Young T & Bugsey - Ay Caramba
+RPOliorHlOs|2:32|Stormzy feat. Aitch - Pop Boy
+ZrXMdVMqyf8|3:03|Tkay Maidza - Grasshopper
+OVfQtUG8ndU|3:21|TrueMendous - Hmmm
+dFXVQJb_Bpg|5:55|Underworld - Listen To Their No
+8I8QO5LYaek|3:38|Yves V, Afrojack & Icona Pop - We Got That Cool
+06CBdX0F_io|3:07|Zaia - SHADE`,
+  f22v: `Ku7hmOCJHLg|3:45|84 Controller feat. Caitlyn Scarlett - U & Me
+O9F7jBMWdUA|3:28|AC Slater, Darkzy & P Money - Vibes On Tap
+KmMugNy-rg8|3:53|Aitch feat. Avelino - Party Round My Place
+Oc3IXko6Ups|3:38|AJ Tracey & Mabel - West Ten
+2XyG2PWGONY|4:24|Aluna - Body Pump (Sammy Virji Remix)
+9_HhabaCiFI|4:14|Amber Mark - Mixer (Preditah Remix)
+Zky4UqpxW5Y|2:47|Ares Carter feat. Charlotte Haining - Out of Lives
+MoWUOmu3T5U|5:57|Armand van Helden & Riva Starr feat. Sharlene Hector - Step It Up (Zach Witness Remix)
+DXGelmwqfm4|3:17|Ashnikko feat. Kelis - Deal With It
+9uhb83oo9_I|3:17|Baauer - Gogo!
+N8ovqOXnAt4|3:06|badmómzjay - Tu nicht so
+NyYjuE-nKY0|3:29|Big Zuu feat. D Double E - Variation
+XrlQSvYE7ws|2:54|Bklava - Thinkin' of You
+GEkCDIaOhe0|6:35|Bluey - Wine It
+fsQhOCkczHQ|3:32|BROCKHAMPTON feat. Danny Brown - BUZZCUT
+I3hDvOL7E7Y|5:06|Caribou - Never Come Back
+7O8Efo9g4_g|3:16|CHIKA - Hickory Dickory
+Jol16U0oWgs|3:06|Choomba feat. LP Giobbi & Blush'ko - Say It
+DmHBQDOLvoc|2:55|Cobrah - U Know Me
+zpJhjgOBMpA|2:49|Cole LC feat. ADZ - Westbrook
+-6CFt5kuCS8|3:12|Crush Club - Believer
+pMRgaFDGYDk|3:05|Dan D'Lion - Good Times to Come
+Ybmlcjys1pY|4:35|DJ Snake & Malaa - Pondicherry
+787R-FuXOOU|5:37|DRS & Mozey - Dance The Night Away
+Fr1H4F9zKQA|1:57|EARTHGANG feat. Future - Billi
+RTSVEo7_h6g|3:20|Firebeatz - Let's Get Down
+R9q2mtE5BWU|2:54|Flohio - Whiplash
+_Px5l4mQ0H4|3:40|Headie One feat. Young T & Bugsey - Princess Cuts
+dIyKy4A4kBU|4:29|Hermitude - Hyperparadise (Flume Remix)
+FUQhul0BJRM|3:14|Holy Fuck - Deleters
+-ByTZDOpnKg|4:12|Hybrid Minds feat. Grace Grundy - Bad To Me
+3QWCjiZSdGQ|4:23|JAE5 feat. Skepta & Rema - Dimension
+LypY9K1xQVU|3:32|Jay Prince - In The Morning
+QiKXs6cFI-Y|2:48|Jimothy Lacoste - Describe a Vibe
+CfihYWRWRTQ|3:56|John Newman - Love Me Again (Vice Remix)
+22z7Y4GQQ7Q|3:14|Kah-Lo - Commandments
+qtztJf48iuc|4:01|Kent Jones feat. Rick Ross - Bout That
+hnSgPxkCr5o|2:51|Keys N Krates - Brazilian Love Song
+sWZI1sdaEIs|2:47|Kream - Take Control
+x3WRs-86u8g|3:27|LICE - Ask Anyone
+8HhMvtKtD_g|3:34|Lorde feat. Run The Jewels - Supercut (El-P Remix)
+1qVMTb9gIzE|2:10|Loveleo feat. Rico Nasty - Tung Tied
+ytCLHXGmuHY|3:41|Machinedrum feat. Dawn Richard - Do It 4 U
+Z23VvoUctq0|3:12|Major Lazer feat. Sia & Labrinth - Titans (VIP Remix)
+dVw73Kvioug|2:06|Manga Saint Hilare & Lewi B - Don't Just Sit There. Do Something.
+cqHb4NRpNPY|2:08|MK xyz - Geaux
+vL8YGLdasIg|2:40|Mr. Jukes & Barney Artist feat. Kofi Stone - Check The Pulse
+G4jilFVNmoQ|2:29|Neon Nights feat. Outlaw The Artist - Shining
+xOxuYDgor-U|3:00|NOISY - 24/7
+uZVo0VwOUA0|2:54|Nutty P & PAV4N - Moves
+edS2zE6VEVM|2:26|NVDES - Out With A Bang
+8r7CzkW6HSo|2:56|Odeal - More Life
+CgX-6a16qkw|2:52|Orang Utan - Who's Your Love?
+VkwILzHLzq0|6:03|P Money & Silencer - Doing Well
+4PGQbMb0OpY|2:44|PAV4N & Kromestar - Stasis
+H5lyLdb7uaE|2:34|Reve - CTRL+ALT+DELETE
+va0UKScWd0c|3:51|RL Grime & ISOxo - Stinger
+uvkpscugs6k|2:43|Saint Bodhi - Blessed
+_Hya7yvlJjY|3:04|seeyousoon - Ben Affleck
+1m25qVg4Dxg|3:40|Shay D - Talk of the Town
+3z6v9STA5f4|3:01|Shygirl - Siren
+bQ0Ztgd8YUA|2:49|Statik Selektah feat. Joey Bada$$ - Watch Me
+xKmsb8ayoMY|3:28|Stylo Live, Los Rakas & Happy Colors - Uno Dos Tres
+r3tFXsrS40k|2:36|Terrell Hines - Otherside
+b-mGA4V2LK0|3:57|The Chemical Brothers - The Darkness That You Fear
+lx-2G69gc5w|3:24|The Dirty 33 & Bobbie Johnson - Glowed Up
+8kbaud6bHmE|3:05|Verb T & Illinformed - Low Notes
+tq5fBH_NWbk|2:57|Wacotron - Toothpaste
+YSvRsUwG_CI|4:17|XVOTO - Brainfreeze
+3xf2qqRXv08|2:46|Yeboyah - Just Se`,
+  wc06: `ZbtFavsGot8|3:33|Lady Sovereign - 9 To 5
+IXWQad3rbeY|7:52|Depeche Mode - A Pain That I'm Used To (Jacques Lu Cont Remix)
+hXqtKefoZXY|3:02|Polinesia - Aloha (Wari Boom)
+J7EMTyMWSEU|5:40|Howard Jones - And Do You Feel Scared (Eric Prydz Mix)
+4mtfnfQoAco|4:03|Mattafix - Big City Life
+xLMEh6iiCxk|2:53|Stefy Rae - Chelsea
+lGscUhEWTZA|3:23|Ivy Queen - Cuentale
+b46SEaTUwJw|4:19|Men, Women & Children - Dance In My Blood
+UT-QhbrCu5U|3:45|Resin Dogs feat. Mystro & Hau - Definition
+vvnISgZ6D8c|3:48|Swami - DesiRock
+qCCW5u1Ys2c|4:37|Ladytron - Destroy Everything You Touch
+qheDYM0K9kU|3:49|Calanit - Do-Dee-Dee-Deem-Dum
+Qjmt8o-lNrY|6:04|Mando Diao - Down In The Past (Moonbootica Remix)
+uU_Tl9HY57s|4:45|Maximus Dan - Fighter
+sNmpn2VI3Co|6:55|Sneaky Sound System - Hip Hip Hooray (Dub Mix)
+VJRDfyHH78o|3:48|DuSouto - Ie Mae Jah
+eWmPTIrSVKM|3:55|F4 - La Prima Volta
+xdgyrghup3Y|3:16|Frank Popp Ensemble - Love Is On Our Side
+2GZwbKnjRyE|4:24|Sergio Mendes feat. The Black Eyed Peas - Mas Que Nada
+f7TX3ExMWv0|3:23|DT8 Project feat. Mory Kante - Namara
+Uhq8lDmUmqo|3:22|Fischerspooner - Never Win
+BWu5cCxbhOY|3:31|Furius K & Lou Valentino - People Shining
+niLTupTbI-8|3:07|Van Ness Wu - Poker Face
+bEk0DESx9BE|5:03|Mashron - Sobremesa
+GgPPFvbSqtk|3:24|Urban Puppets - Sweat
+x2I-27JozB8|3:36|KES - The Calling
+82zMe6vYY6g|4:10|Gabin feat. China Moses - The Other Way Round
+f3DCMNNQvzg|3:15|The Go! Team - The Power Is On
+Iw49yH34VVY|3:55|Ojos De Brujo - Tiempo De Drumba (DJ Panko Remix)
+Tix3egCTJDk|3:12|Nortec Collective - Tijuana Makes Me Happy
+EJcxV6XOzSw|2:55|Tiptop - TipTop
+gtiWYccrUYI|3:46|Die Raketen - Tokyo, Tokyo
+WAo6tywFM-4|7:38|Damien J. Carter - What World
+3BrkJm7JcJw|2:53|Voicst - Whatever You Want From Life
+A0LQiXqgB7M|4:21|Zola feat. Maduvha - X Girlfriend`,
+  wc10: `No0UdcXUg10|4:30|Baaba Maal - International
+FB7gArgI0gM|4:14|Babatunde Olatunji - Kiyakiya
+NE_R-fVYa3Q|2:42|Basement Jaxx feat. Santigold - Saga
+cm9DHFXdmxc|3:17|Buraka Som Sistema - Restless
+rpnmLl-byBs|3:12|Buscemi feat. Lady Cath - Dipso Calypso
+Bn35IiSHqJo|2:18|Fedde Le Grand feat. Stereo MCs - Wild & Raw
+axds6hg1DlM|3:44|Florence + The Machine - Drumming Song
+ZzkERkyQ1fQ|4:43|Fool's Gold - The World Is All There Is
+6QCXpHdW9ak|6:46|The Future Sound Of London - Papua New Guinea
+kLxxe-OoBSw|3:47|Gang Of Instrumentals - Oh Yeah
+jIZSs2IkhNk|4:21|John Forté - Your Side
+bEkB5BWGzzs|3:33|Jonathan Boulet - Ones Who Fly Twos Who Die
+ggyouIEG6I4|3:19|Kid British - Winner
+WTJSt4wP2ME|3:45|K'naan - Wavin' Flag (Coca-Cola Celebration Mix)
+2MtUXW4_0BY|6:20|Last Rhythm - Last Rhythm
+zezFFOc92bI|3:07|Latin Bitman - The Instrumento
+D05vdXdvJIk|3:19|Marisa Monte - Não É Proibido
+LYTBok8Ol7k|3:49|Michael Franti & Spearhead feat. Cherine Anderson - Say Hey (I Love You)
+1Ajglf-myFI|6:14|MIDIval PunditZ - Atomizer (Pathaan's Dhol Mix)
+yfLVJH9kDyI|5:16|Miike Snow - In Search Of
+dHlplVJ3cms|6:02|Nas & Damian Marley - Strong Will Continue
+1F_8j0Q6t1A|4:02|Rocky Dawuni - Africa Soccer Fever
+QZYdHKtge-s|3:31|Rox - Rocksteady
+Z0XwRmhrEos|2:58|Sia - Bring Night
+-B6gy4T0M3g|3:50|Sergio Mendes - Emorio
+N7KlatrPk7M|4:48|The Kenneth Bager Experience - Fragment Eight (The Sound Of Swing)
+cUgwZSBcZ90|4:32|The Very Best feat. Ezra Koenig - Warm Heart Of Africa (So Shifty Remix)
+IClBpch9vmM|3:09|White Rabbits - Percussion Gun`,
+  wc14: `LpnmDDq2o0M|2:51|1985 feat. Blake Healy - Let's Go
+Xl3Y0SWXO2s|2:51|Adrian Lux & Marcus Schossow feat. JJ - Wild Child
+bC-SaQS__4I|3:23|Alafia - Mais Tarde
+gWPiSgyONk8|4:50|Bear Mountain - Two Step
+JWpWfL2RlgI|3:35|Bleachers - Like A River Runs
+iC27D0heLkE|3:09|Charles William - We Are The Ones (Own The World)
+240THRFkCd4|3:05|David Correy feat. Monobloco - The World Is Ours
+9ypMHZFq4H0|3:56|DJ Bitman - Blackbossa
+uwGNKOS6Yk4|3:00|Dom Um & Jadir de Castro - Ozônio
+vxP_slKy284|3:13|Emicida feat. Quinteto Em Branco E Preto - Hino Vira Lata
+c_QFQCvdtyw|4:00|Ester Rada - Life Happens
+2dCkWDcrq7s|3:58|Felipe Cordeiro - Lambada Alucinada
+cSdLjQmO7Fg|1:46|Felix Weber - JJ's Energy
+mNwWQw18jNk|3:51|HAERTS - Animal
+ZOdQbp86RwM|3:08|Holger - Beaver
+d4I9snkzZjo|3:23|João Nabuco - Bundalelê Da Verdade
+CBZx3DZ9xVQ|4:02|Kevin Rudolf - Here's To Us
+YWF4cdz0Zhk|3:48|La Yegros - El Bendito
+vpaO61yHZf4|2:14|Los Macuanos - Las Memorias Del Faro
+mAAPcDx81vI|2:35|Luciana Oliveira - Samba Em Pliet
+gxfKw3a93n8|2:04|Max & Simon - Everyone Tonight
+AHnNFqDD804|4:06|Mayaeni feat. ROMANS - Uh Huh
+WkzLt42-o_I|2:08|Nave - Raiou
+3j4I0PqNzKE|3:38|NONONO - Pumpin Blood
+9W3sWiZ-iO8|3:46|Pitbull feat. Jennifer Lopez & Claudia Leitte - We Are One (Ole Ola)
+abP5eAr4iB8|4:14|Rael - Caminho
+P4jI9zbF7K8|3:17|Ritmo Machine - Brazil
+x_5myZ2PO0k|4:37|Rocky Dawuni - African Thriller
+_jZ8I749KxA|4:11|Saints of Valory - Kids
+KV2q09FzBAc|3:25|Switchfoot - Who We Are
+4-pN7cumZ2Y|4:00|Tim Myers - Hills To Climb
+aQQ_dipczlY|5:20|Tinie Tempah feat. John Martin - Children Of The Sun
+61kXP9FleqA|4:54|Trio Mocotó - Beleza Beleza Beleza
+QJFCIWxfoao|4:07|We The Kings - Just Keep Breathing`,
+  wc98: `2H5uWRjFsGc|3:34|Chumbawamba - Tubthumping
+VAzM-JFID6E|23:19|EA Sports - World Cup 98 Original Score (Full)`,
+  wc02: `lenULOKSRzQ|4:31|Vangelis - Anthem (Official 2002 FIFA World Cup Anthem)
+CdZOPIeJwFE|23:32|Vancouver Symphony Orchestra - 2002 FIFA World Cup Original Score (Full)`,
   f23v: `LHPytHxK5ls|3:11|AC Slater & Bleu Clair feat. Kate Wild - Green Light (Moksi Remix)
 3cQEHLDi3Vo|2:36|Baby Tate - Pedi
 808d7cJtp4Q|3:25|Bad Boy Timz feat. Olamide - Skelele
@@ -964,3 +1256,6 @@ for (const [gid, list] of Object.entries(TRACK_UPDATES)) {
   delete PRESET[gid];
   delete YTL[gid];
 }
+
+// History boxes for the World Cup and extra VOLTA stations
+Object.assign(ABOUT, {"wc98": {"y": "May 19, 1998 (North America)", "p": "PC, PlayStation, Nintendo 64, Game Boy", "c": ["The FIFA World Cup Trophy (all versions)"], "n": ["EA's first officially licensed FIFA World Cup game", "Built on the Road to World Cup 98 engine"], "m": "Chumbawamba's \"Tubthumping\" plays in the menus, plus EA's original score."}, "wc02": {"y": "April 30, 2002", "p": "PC, PlayStation, PlayStation 2, GameCube, Xbox", "c": [], "n": ["All 32 qualified teams plus 9 that didn't qualify", "Played in the same order as the real 2002 tournament"], "m": "An original orchestral score performed by the Vancouver Symphony Orchestra, with Vangelis' official tournament anthem."}, "wc06": {"y": "April 2006", "p": "PlayStation 2, Xbox, Xbox 360, GameCube, PC, PSP, Nintendo DS, Game Boy Advance", "c": [], "n": ["127 national teams", "All 12 official stadiums from Germany 2006"], "m": "35 songs from around the world, including Sergio Mendes and The Black Eyed Peas' \"Mas Que Nada\"."}, "wc10": {"y": "April 27, 2010 (North America), April 30, 2010 (Europe)", "p": "PlayStation 3, Xbox 360, Wii, PSP, iOS", "c": [], "n": ["All 10 venues from South Africa 2010", "Often called the best of EA's World Cup games"], "m": "28 tracks by artists from 21 countries, headlined by K'naan's \"Wavin' Flag\"."}, "wc14": {"y": "April 15, 2014 (North America), April 17, 2014 (Europe)", "p": "PlayStation 3, Xbox 360", "c": [], "n": ["All 204 teams from 2014 World Cup qualifying", "All 12 Brazil 2014 venues"], "m": "34 tracks from artists around the world, including the official song \"We Are One (Ole Ola)\"."}, "f20v": {"y": "September 27, 2019", "p": "PC, PS4, Xbox One, Switch", "c": [], "n": ["VOLTA Football's debut: street football, 3v3 to 5v5 and futsal"], "m": "VOLTA got its own soundtrack of grime, hip-hop and electronic music."}, "f21v": {"y": "October 9, 2020", "p": "PC, PS4, Xbox One, Switch, PS5, Xbox Series X|S", "c": [], "n": ["The VOLTA street football mode inside FIFA 21"], "m": ""}, "f22v": {"y": "October 1, 2021", "p": "PC, PS4, Xbox One, Switch, PS5, Xbox Series X|S", "c": [], "n": ["The VOLTA street football mode inside FIFA 22"], "m": ""}});

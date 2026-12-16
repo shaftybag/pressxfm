@@ -1,19 +1,24 @@
 
 {
 const $ = s => document.getElementById(s);
-const ERAS = {chrome:'The early 2000s', gloss:'The late 2000s', stripe:'The early 2010s', flat:'The late 2010s', volta:'VOLTA street football', retro:'The 90s', fc:'The FC era'};
+const ERAS = {chrome:'The early 2000s', gloss:'The late 2000s', stripe:'The early 2010s', flat:'The late 2010s', volta:'VOLTA street football', retro:'The 90s', fc:'The FC era', wc:'FIFA World Cup'};
 const GAMES = [
-  ['f96','FIFA 96','96'],['f97','FIFA 97','97'],['f98','Road to World Cup 98','98'],['f99','FIFA 99','99'],
-  ['f00','FIFA 2000','00'],['f01','FIFA 2001','01'],['f02','FIFA 2002','02'],
-  ['f03','FIFA 2003','03'],['f04','FIFA 2004','04'],['f05','FIFA 2005','05'],
-  ...Array.from({length:18},(_, i)=>{const n=String(i+6).padStart(2,'0');return ['f'+n,'FIFA '+n,n]}),
-  ['f23v','FIFA 23 VOLTA','VOLTA'],
+  ['f96','FIFA 96','96'],['f97','FIFA 97','97'],['f98','Road to World Cup 98','98'],['wc98','World Cup 98','WC98'],['f99','FIFA 99','99'],
+  ['f00','FIFA 2000','00'],['f01','FIFA 2001','01'],['f02','FIFA 2002','02'],['wc02','2002 FIFA World Cup','WC02'],
+  ['f03','FIFA 2003','03'],['f04','FIFA 2004','04'],['f05','FIFA 2005','05'],['f06','FIFA 06','06'],['wc06','2006 FIFA World Cup','WC06'],
+  ['f07','FIFA 07','07'],['f08','FIFA 08','08'],['f09','FIFA 09','09'],['f10','FIFA 10','10'],['wc10','2010 FIFA World Cup','WC10'],
+  ['f11','FIFA 11','11'],['f12','FIFA 12','12'],['f13','FIFA 13','13'],['f14','FIFA 14','14'],['wc14','2014 FIFA World Cup','WC14'],
+  ['f15','FIFA 15','15'],['f16','FIFA 16','16'],['f17','FIFA 17','17'],['f18','FIFA 18','18'],['f19','FIFA 19','19'],
+  ['f20','FIFA 20','20'],['f20v','FIFA 20 VOLTA','VOLTA'],['f21','FIFA 21','21'],['f21v','FIFA 21 VOLTA','VOLTA'],['f22','FIFA 22','22'],['f22v','FIFA 22 VOLTA','VOLTA'],
+  ['f23','FIFA 23','23'],['f23v','FIFA 23 VOLTA','VOLTA'],
   ['fc24','FC 24','FC24'],['f24v','FC 24 VOLTA','VOLTA'],['fc25','FC 25','FC25'],['fc26','FC 26','FC26'],['fc27','FC 27','FC27']
 ].map(([id,name,short],i)=>{
   const n = +id.replace(/\D/g,'');
-  const era = id.endsWith('v') ? 'volta' : n>=96 ? 'retro' : id.startsWith('fc') ? 'fc' : n<=5 ? 'chrome' : n<=10 ? 'gloss' : n<=16 ? 'stripe' : 'flat';
-  return {id, name, short, era, col: ({f97:'#f2f2f2',f98:'#2f6fe0',f99:'#d1123f',f00:'#1c3a8c',f01:'#8a96a3',f02:'#d01f2e'})[id] || (id==='f23v' ? '#e8235f' : id==='f24v' ? '#19d36b' : 'hsl('+((((i-7)*137+200)%360+360)%360)+' 68% 46%)')};
+  const era = id.startsWith('wc') ? 'wc' : id.endsWith('v') ? 'volta' : n>=96 ? 'retro' : id.startsWith('fc') ? 'fc' : n<=5 ? 'chrome' : n<=10 ? 'gloss' : n<=16 ? 'stripe' : 'flat';
+  const fixed = {f97:'#f2f2f2',f98:'#2f6fe0',f99:'#d1123f',f00:'#1c3a8c',f01:'#8a96a3',f02:'#d01f2e',f23v:'#e8235f',f24v:'#19d36b',f20v:'#ff6a1f',f21v:'#8b3dff',f22v:'#00b8ff',wc98:'#2a5fd0',wc02:'#d01f2e',wc06:'#e8b100',wc10:'#1f9d4a',wc14:'#f2c200'};
+  return {id, name, short, era, col: fixed[id] || 'hsl('+((((i-7)*137+200)%360+360)%360)+' 68% 46%)'};
 });
+const VOLTA2 = {f20v:'#ffd23f', f21v:'#ff4fd8', f22v:'#7cff6b', f23v:'#20e3d2', f24v:'#c6ff3d'};
 const SLOGANS = {f96:'Next Generation Soccer', f97:'FIFA 97, it will blow you away', f98:'For the good of the game', f99:"EA Sports: It's In The Game", f00:"EA Sports: It's In The Game", f01:'Get Out Of The Stands And Into The Action - 90 Minutes Of Pure Adrenaline.', f02:'Dreams Come True', f03:'Be the 12th man.', f04:'Create Brilliance', f05:'A great player needs a great first touch', f06:'You Play, They Obey', f07:'This Is the Season', f08:'Can you FIFA 08?', f09:"Let's FIFA 09", f10:'How big can football get?', f11:'We Are 11', f12:'Love Football. Play Football.', f13:'Join the Clu13', f14:'We are FIFA 14', f15:'Feel the Game', f16:'Play Beautiful', f17:'Football Has Changed', f18:'More Than A Game', f19:'Champions Rise', f20:'The stadium is anywhere', f21:'Win As One', f22:'Powered by Football', f23:"The World's Game", f23v:"The World's Game", fc24:'Football Is Yours', f24v:'Football Is Yours', fc25:'Welcome to the Club', fc26:"The World's Game", fc27:"Welcome to The World's Game"};
 const ART = new Map();
 const REMOTE = {};  /* covers from IGDB, loaded by /api/covers */
@@ -57,7 +62,7 @@ function stationNow(gid){   // where this station is right now: [order, song ind
   CYC[gid] = k; SHUF[gid] = vl; return [vl, i, Math.floor(t)];
 }
 const multi = gid => !YTL[gid] && YTV[gid] ? (SHUF[gid] || YTV[gid]) : null;   // song-by-song YouTube station
-function ytNext(){ let vl = multi(cur), n = ytIdx + 1; if(n >= vl.length){ CYC[cur] = (CYC[cur]||0) + 1; SHUF[cur] = passOrder(cur, CYC[cur]); vl = SHUF[cur]; n = 0 } ytIdx = n; player.loadVideoById({videoId:vl[n].id}) }
+function ytNext(p){ p = p || player; let vl = multi(cur), n = ytIdx + 1; if(n >= vl.length){ CYC[cur] = (CYC[cur]||0) + 1; SHUF[cur] = passOrder(cur, CYC[cur]); vl = SHUF[cur]; n = 0 } ytIdx = n; p.loadVideoById({videoId:vl[n].id}) }
 let cur = null, playing = false, started = false, order = [], idx = -1, url = null, tuneSeq = 0;
 const au = $('au');
 
@@ -90,7 +95,8 @@ function gameFor(path){
   const parts = path.split('/').slice(0,-1).reverse();
   for(const p of parts){
     const s = p.toLowerCase().replace(/[_.]/g,' ');
-    if(/\bvolta\b/.test(s)) return /24/.test(s) ? 'f24v' : 'f23v';
+    if(/\bvolta\b/.test(s)){ const v = (s.match(/\b(2[0-4])\b/)||[])[1]; return v ? (v==='24' ? 'f24v' : 'f'+v+'v') : 'f23v' }
+    if(/world\s*cup/.test(s) && !/road/.test(s)){ const y = (s.match(/\b(?:19|20)?(98|02|06|10|14)\b/)||[])[1]; if(y) return 'wc'+y }
     let m = s.match(/\bfc\s*-?\s*(2[4-9])\b/);
     if(m && byId['fc'+m[1]]) return 'fc'+m[1];
     m = s.match(/\b(199[6-9]|20[0-2]\d)\b/);
@@ -278,12 +284,12 @@ function show(t, a){
   $('npArt').innerHTML = g ? badge(g, 'n') : '';
   $('sb').hidden = !g;
   $('dkN').textContent = g ? g.name : 'FIFA Radio';
-  $('dkM').innerHTML = g ? '<button class="dk-songs" id="dkSongs" aria-haspopup="dialog">'+esc(srcLabel(g.id))+'</button>' : '34 stations · FIFA 96 to FC 27';
+  $('dkM').innerHTML = g ? '<button class="dk-songs" id="dkSongs" aria-haspopup="dialog">'+esc(srcLabel(g.id))+'</button>' : GAMES.length+' stations · FIFA 96 to FC 27';
   $('dkS').textContent = g ? g.name : 'Off air'; $('dkT').textContent = (a && a.trim() && g) ? a + ' - ' + t : t;
   $('hcap').hidden = !!g;
   if(g){ $('sbSt').innerHTML = badge(g,'s')+'<span>'+g.name+'</span>'; $('sbT').textContent = t; $('sbA').textContent = a || ''; }
   const line = g && a && playing ? 'Now playing on '+g.name+': '+t+' by '+a : g ? g.name+': '+t : 'FIFA Radio · every FIFA soundtrack from 96 to FC 27 · pick a game from the bar below';
-  const items = [line, 'Up next: more from '+(g?g.name:'34 stations'), 'Pick a game from the bar at the bottom', 'Live, mid-song, like real radio'];
+  const items = [line, 'Up next: more from '+(g?g.name:GAMES.length+' stations'), 'Pick a game from the bar at the bottom', 'Live, mid-song, like real radio'];
   const run = items.map(s=>'<span>'+esc(s)+'</span>').join('');
   $('tk').innerHTML = run + run;
 }
@@ -319,7 +325,8 @@ function crest(g, p){
   else if(g.era==='gloss') body = '<path d="'+SH+'" fill="'+g.col+'"/><path d="'+SH+'" fill="url(#'+p+'gl)"/><path d="'+SH+'" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>';
   else if(g.era==='stripe') body = '<clipPath id="'+cid+'"><path d="'+SH+'"/></clipPath><path d="'+SH+'" fill="#0d1f14"/><path d="M-52 46L46 -52H68L-30 46Z" fill="'+g.col+'" clip-path="url(#'+cid+')"/><path d="'+SH+'" fill="none" stroke="'+g.col+'" stroke-width="3"/>';
   else if(g.era==='flat') body = '<path d="'+SH+'" fill="'+g.col+'"/>';
-  else if(g.era==='volta') body = '<clipPath id="'+cid+'"><path d="'+SH+'"/></clipPath><path d="'+SH+'" fill="#111"/><g clip-path="url(#'+cid+')"><path d="M-60 10L60 -40V-26L-60 24Z" fill="'+g.col+'"/><path d="M-60 30L60 -20V-12L-60 38Z" fill="'+(g.id==='f24v'?'#c6ff3d':'#20e3d2')+'"/></g><path d="'+SH+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  else if(g.era==='volta') body = '<clipPath id="'+cid+'"><path d="'+SH+'"/></clipPath><path d="'+SH+'" fill="#111"/><g clip-path="url(#'+cid+')"><path d="M-60 10L60 -40V-26L-60 24Z" fill="'+g.col+'"/><path d="M-60 30L60 -20V-12L-60 38Z" fill="'+(VOLTA2[g.id]||'#20e3d2')+'"/></g><path d="'+SH+'" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 4"/>';
+  else if(g.era==='wc') body = '<clipPath id="'+cid+'"><path d="'+SH+'"/></clipPath><path d="'+SH+'" fill="#0a1630"/><g clip-path="url(#'+cid+')" fill="none" stroke="'+g.col+'" stroke-opacity=".55" stroke-width="2"><circle cx="0" cy="-4" r="24"/><ellipse cx="0" cy="-4" rx="10" ry="24"/><path d="M-24 -4H24M-20 -17H20M-20 9H20"/></g><path d="'+SH+'" fill="none" stroke="#e6c35c" stroke-width="3.5"/>';
   else if(g.era==='retro') body = '<clipPath id="'+cid+'"><path d="'+SH+'"/></clipPath><path d="'+SH+'" fill="#0b1030"/><g clip-path="url(#'+cid+')" fill="'+g.col+'"><rect x="-40" y="14" width="80" height="6"/><rect x="-40" y="24" width="80" height="4"/><rect x="-40" y="-37" width="80" height="6"/></g><path d="'+SH+'" fill="none" stroke="#ffd84a" stroke-width="4" stroke-linejoin="miter"/>';
   else body = '<path d="'+SH+'" fill="#06140c" stroke="'+g.col+'" stroke-width="4.5"/><path d="M-20 26H20" stroke="'+g.col+'" stroke-width="4" stroke-linecap="round"/>';
   const tc = g.era==='chrome' ? '#14261a' : '#fff';
@@ -660,7 +667,7 @@ $('ownDel').addEventListener('click', ()=>{
   say(byId[gid].name+' is back to its badge'); ownSync();
 });
 let FILTER = 'all';
-const ERA_OF = id => /v$/.test(id) ? 'volta' : /^f9/.test(id) ? '90s' : /^f0/.test(id) ? '00s' : /^f1/.test(id) ? '10s' : 'fc';
+const ERA_OF = id => /^wc/.test(id) ? 'wc' : /v$/.test(id) ? 'volta' : /^f9/.test(id) ? '90s' : /^f0/.test(id) ? '00s' : /^f1/.test(id) ? '10s' : 'fc';
 function srcLabel(id){ const n = tracksOf(id).length; return n ? n+' songs' : multi(id) ? multi(id).length+' songs' : YTL[id] ? (ytList(id).length ? ytList(id).length+' songs' : 'Full OST') : 'No music'; }
 let fxCur = null;
 function renderFixtures(){
@@ -668,7 +675,7 @@ function renderFixtures(){
   $('fxl').innerHTML = list.map(g=>{
     const art = ART.get(g.id), on = g.id===cur;
     const right = on ? '<span class="live'+(playing?'':' paused')+'"><i></i>'+(playing?'LIVE':'PAUSED')+'</span>' : '<span class="rt">'+srcLabel(g.id)+'</span>';
-    return '<li><button class="fxr'+(has(g.id)?'':' empty')+(on?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'"><span class="yr">'+(g.id.endsWith('v')?'V'+g.id.slice(1,3):g.id.replace(/\D/g,''))+'</span><span class="bd">'+(art?'<span class="ph" style="background-image:url(&quot;'+art.url+'&quot;)"></span>':badge(g,'x'+g.id+'-'))+'</span><span class="tx"><span class="nm">'+g.name+'</span><span class="sl">'+(SLOGANS[g.id]||ERAS[g.era])+'</span></span>'+right+'</button></li>';
+    return '<li><button class="fxr'+(has(g.id)?'':' empty')+(on?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'"><span class="yr">'+(g.id.endsWith('v')?'V'+g.id.slice(1,3):g.id.startsWith('wc')?'WC'+g.id.slice(2):g.id.replace(/\D/g,''))+'</span><span class="bd">'+(art?'<span class="ph" style="background-image:url(&quot;'+art.url+'&quot;)"></span>':badge(g,'x'+g.id+'-'))+'</span><span class="tx"><span class="nm">'+g.name+'</span><span class="sl">'+(SLOGANS[g.id]||ERAS[g.era])+'</span></span>'+right+'</button></li>';
   }).join('');
   if(cur !== fxCur){ fxCur = cur; requestAnimationFrame(scrollFx) }
 }
@@ -750,7 +757,7 @@ function renderList(){
 $('tiles').addEventListener('click', e => { const t = e.target.closest('.tile'); if(t) tune(t.dataset.g) });
 
 /* ---------- YouTube stations ---------- */
-let player = null, ytp = null, ytTitle = '', ytAuthor = '', ytDur = 0, ytSeek = false, ytIdx = -1;
+let player = null, spare = null, swapSeq = 0, ytp = null, ytTitle = '', ytAuthor = '', ytDur = 0, ytSeek = false, ytIdx = -1;
 function meta(title, artist){
   if(!('mediaSession' in navigator)) return;
   const art = ART.get(cur);
@@ -783,18 +790,30 @@ function ytReady(){
     s.src = 'https://www.youtube.com/iframe_api';
     s.onerror = () => { ytp = null; rej(new Error('blocked')) };
     document.head.appendChild(s);
-    setTimeout(()=>{ if(!player){ ytp = null; rej(new Error('timeout')) } }, 15000);
+    setTimeout(()=>{ if(!player || !spare){ ytp = null; rej(new Error('timeout')) } }, 15000);
     function mk(){
-      player = new YT.Player('yt', {width:'100%', height:'100%',
+      // Two players: the live one, and a standby that loads the next station silently, so switching has no gap
+      let n = 0; const done = () => { if(++n === 2){ player = a; spare = b; vis(); res(player) } };
+      const opts = id => ({width:'100%', height:'100%',
         playerVars:{playsinline:1, controls:0, disablekb:1, rel:0, iv_load_policy:3, fs:0},
-        events:{onReady:()=>{ player.setVolume(Math.round(+$('vol').value*100)); res(player) }, onStateChange:ytState, onError:ytErr}});
+        events:{onReady:done, onStateChange:ytState, onError:ytErr}});
+      const a = new YT.Player('yt', opts()), b = new YT.Player('yt2', opts());
     }
   });
   return ytp;
 }
+function vis(){ try{ player.getIframe().classList.remove('yt-off'); spare.getIframe().classList.add('yt-off'); player.setVolume(Math.round(+$('vol').value*100)); spare.setVolume(0) }catch(e){} }
+function ytLoad(id, at, seq){   // start a video; if a station is already playing, load it on the standby and swap when it starts
+  if(mode==='yt' && playing && spare){ swapSeq = seq; spare.setVolume(0); spare.loadVideoById({videoId:id, startSeconds:at||0});
+    setTimeout(()=>{ if(swapSeq === seq && seq === tuneSeq){ try{ player.stopVideo() }catch(e){} [player, spare] = [spare, player]; swapSeq = 0; vis(); try{ player.playVideo() }catch(e){} } }, 8000); return }
+  swapSeq = 0; player.loadVideoById({videoId:id, startSeconds:at||0});
+}
+// warm YouTube up as soon as the page opens, so the first station starts fast too
+setTimeout(()=>{ ytReady().catch(()=>{}) }, 300);
 const livePos = (gid, d) => (Date.now()/1000 + hash(gid) % 100000) % d;
 async function ytTune(gid, seq){
-  stop(); mode = 'yt';
+  if(mode !== 'yt') stop();
+  mode = 'yt';
   show('Tuning in…', 'YouTube');
   try{ await ytReady() }catch(e){
     if(seq === tuneSeq){ $('vidBox').hidden = true; show('YouTube can\'t play here', 'It plays once the site is on your own web address'); say('Claude\'s preview blocks YouTube. Put the site on Vercel and this station will play.') }
@@ -805,18 +824,24 @@ async function ytTune(gid, seq){
     const [vl, i, t] = stationNow(gid);   // pick up wherever the station is now
     ytTitle = ''; ytDur = 0; ytSeek = false; ytIdx = i;
     $('vidBox').hidden = false;
-    player.loadVideoById({videoId:vl[i].id, startSeconds:t});
+    ytLoad(vl[i].id, t, seq);
     renderList();
     return;
   }
   const id = YTL[gid], d = +ls('fifa-radio-dur-'+id) || 0;
   ytTitle = ''; ytDur = d; ytSeek = !d; ytIdx = -1;
   $('vidBox').hidden = false;
-  player.loadVideoById({videoId:id, startSeconds: d ? livePos(gid, d) : 0});
+  ytLoad(id, d ? livePos(gid, d) : 0, seq);
   renderList();
 }
 function ytState(e){
   if(mode !== 'yt') return;
+  if(e.target === spare){
+    if(e.data === YT.PlayerState.PLAYING && swapSeq && swapSeq === tuneSeq){
+      try{ player.stopVideo() }catch(err){}
+      [player, spare] = [spare, player]; swapSeq = 0; vis();
+    } else return;
+  } else if(e.target !== player || swapSeq) return;   // ignore the old station while the new one loads
   if(e.data === YT.PlayerState.PLAYING){
     playing = true; setPlay(true); say('');
     const vl = multi(cur);
@@ -835,14 +860,16 @@ function ytState(e){
   }
   else if(e.data === YT.PlayerState.CUED || e.data === -1){ setTimeout(()=>{ if(mode==='yt' && !playing) say('Press play to start the station') }, 2500) }
 }
-function ytErr(){
+function ytErr(e){
   if(mode !== 'yt') return;
   const vl = multi(cur);
+  if(e && e.target === spare && swapSeq){ if(vl) ytNext(spare); return }
+  if(e && (e.target !== player || swapSeq)) return;
   if(vl && player){ ytNext(); return }   // skip a song video that won't play
   playing = false; setPlay(false);
   show('That video won\'t play here', 'Its owner may have turned off embedding. Try another link.');
 }
-function ytStop(){ if(player && player.stopVideo){ try{ player.stopVideo() }catch(e){} } if(mode==='yt'){ playing = false; setPlay(false) } mode = 'file'; $('vidBox').hidden = true }
+function ytStop(){ swapSeq = 0; for(const p of [player, spare]) if(p && p.stopVideo){ try{ p.stopVideo() }catch(e){} } if(mode==='yt'){ playing = false; setPlay(false) } mode = 'file'; $('vidBox').hidden = true }
 
 $('ytSave').addEventListener('click', () => {
   if(!cur) return;
