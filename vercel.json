@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/:station(fifa|madden|ncaa-football|nba-2k)", "destination": "/radio.html" },
-    { "source": "/:station(fifa|madden|ncaa-football|nba-2k)/", "destination": "/radio.html" }
+    { "source": "/:station(fifa|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|mlb-the-show|fight-night|tony-hawk)", "destination": "/radio.html" },
+    { "source": "/:station(fifa|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|mlb-the-show|fight-night|tony-hawk)/", "destination": "/radio.html" }
   ]
 }
