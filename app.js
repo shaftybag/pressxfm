@@ -564,35 +564,33 @@ function renderTimeline(){
   }).join('');
   $('ys').innerHTML = GAMES.map(g=>'<button class="yc'+(g.id===cur?' on':'')+'" data-g="'+g.id+'">'+yLabel(g)+'</button>').join('');
   TL.scrollLeft = keep;
+  if(tlWant){ const c = tlCard(tlWant); if(c){ const L = TL.scrollLeft; if(c.offsetLeft < L || c.offsetLeft + c.offsetWidth > L + TL.clientWidth) TL.scrollLeft = c.offsetLeft - (TL.clientWidth - c.offsetWidth)/2 } }   // a redraw mid-glide lands on the right card
   tlPaint();
   if(cur && cur !== tlCur){ tlCur = cur; requestAnimationFrame(()=>tlGo(cur, tlAt ? 'smooth' : 'auto')) }
-  else if(!tlAt) requestAnimationFrame(()=>tlGo(GAMES[0].id,'auto'));
+  else if(!tlAt){ tlAt = GAMES[0].id }
 }
 function tlCard(id){ return TL.querySelector('.tc[data-g="'+id+'"]') }
-function tlGo(id, behavior){ const c = tlCard(id); if(!c) return; TL.scrollTo({left: c.offsetLeft - (TL.clientWidth - c.offsetWidth)/2, behavior: behavior||'smooth'}) }
+let tlWant = null;
+['wheel','touchstart','pointerdown'].forEach(ev=>TL.addEventListener(ev, ()=>{ tlWant = null }, {passive:true}));   // the visitor is browsing by hand
+function tlGo(id, behavior){ const c = tlCard(id); if(!c) return; const L = TL.scrollLeft, R = L + TL.clientWidth; if(c.offsetLeft >= L && c.offsetLeft + c.offsetWidth <= R){ tlWant = null; return } tlWant = id; TL.scrollTo({left: c.offsetLeft - (TL.clientWidth - c.offsetWidth)/2, behavior: behavior||'smooth'}) }
 function tlPaint(){
-  const mid = TL.scrollLeft + TL.clientWidth/2; let best = null, bd = 1e9;
-  TL.querySelectorAll('.tc').forEach(c=>{
-    const d = Math.abs(c.offsetLeft + c.offsetWidth/2 - mid), t = Math.min(1, d / (c.offsetWidth + 16));
-    c.style.setProperty('--k', (1 - .1*t).toFixed(3)); c.style.setProperty('--o', (1 - .45*t).toFixed(3));
-    if(d < bd){ bd = d; best = c.dataset.g }
-  });
   const first = TL.querySelector('.tc'); if(first) $('tlw').style.setProperty('--ch', first.offsetHeight+'px');
-  if(best && best !== tlAt){ tlAt = best; if(typeof ownSync==='function') ownSync(); document.querySelectorAll('.dk-i').forEach(d=>d.classList.toggle('at', d.dataset.g===best)); $('ys').querySelectorAll('.yc').forEach(y=>{ const on = y.dataset.g===best; y.classList.toggle('at', on); if(on){ const Y = $('ys'); Y.scrollLeft = y.offsetLeft - Y.clientWidth/2 + y.offsetWidth/2 } }) }
+  const at = cur || tlAt; if(at && at !== tlAt){ tlAt = at; if(typeof ownSync==='function') ownSync() }
+  document.querySelectorAll('.dk-i').forEach(d=>d.classList.toggle('at', d.dataset.g===at));
 }
 let tlRaf = 0;
-TL.addEventListener('scroll', ()=>{ if(!tlRaf) tlRaf = requestAnimationFrame(()=>{ tlRaf = 0; tlPaint() }); syncScroll(TL, $('dkRail')) }, {passive:true});
-$('dkRail').addEventListener('scroll', ()=>syncScroll($('dkRail'), TL), {passive:true});
+TL.addEventListener('scroll', ()=>{ if(!tlRaf) tlRaf = requestAnimationFrame(()=>{ tlRaf = 0; tlPaint() }) }, {passive:true});
+// the timeline and the icon bar follow each other by station, never by scroll position
 addEventListener('resize', ()=>{ tlPaint(); if(tlAt) tlGo(tlAt,'auto') });
 TL.addEventListener('click', e=>{
   const b = e.target.closest('.tune'); if(b){ tune(b.dataset.g); return }
   const c = e.target.closest('.tc'); if(!c) return;
-  if(c.dataset.g === tlAt) tune(c.dataset.g); else tlGo(c.dataset.g);
+  tune(c.dataset.g);
 });
-function tlStep(d){ const i = GAMES.findIndex(g=>g.id===tlAt); const n = GAMES[Math.max(0, Math.min(N-1, i + d))]; if(n) tlGo(n.id) }
+function tlStep(d){ tlWant = null; TL.scrollBy({left: d * TL.clientWidth * .8, behavior:'smooth'}) }
 $('tlPrev').addEventListener('click', ()=>tlStep(-1));
 $('tlNext').addEventListener('click', ()=>tlStep(1));
-$('ys').addEventListener('click', e=>{ const y = e.target.closest('.yc'); if(y) tlGo(y.dataset.g) });
+$('ys').addEventListener('click', e=>{ const y = e.target.closest('.yc'); if(y) tune(y.dataset.g) });
 document.querySelector('.vt').addEventListener('click', e=>{ const b = e.target.closest('.vtb'); if(!b) return; const list = b.dataset.v==='list';
   document.querySelectorAll('.vtb').forEach(x=>x.classList.toggle('on', x===b)); $('tlw').hidden = list; $('stations-top').hidden = !list;
   if(!list){ tlPaint(); if(tlAt) tlGo(tlAt,'auto') } else requestAnimationFrame(scrollFx); });
