@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PressX FM</title>
+<meta name="claude:search" content="A fan-made radio for the FIFA and EA Sports FC soundtracks, one station per game from FIFA 96 to FC 27, playing each game's songs from YouTube. Swipe through a timeline of game cards to pick a station, and each station plays live, mid-song, with a music visualizer and a scrolling stadium-board ticker. Set in a floodlit night stadium that takes on each station's colour, in the spirit of a video game radio station picker.">
+<link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://i.ytimg.com">
+<link rel="preconnect" href="https://s.ytimg.com">
+<link rel="dns-prefetch" href="https://googlevideo.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,200;0,300;0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/img/pressx.png">
+</head>
+<body>
+
+
+<div class="scene" aria-hidden="true">
+  <div class="glow"></div>
+  <div class="stands"></div>
+  <div class="pitch"></div>
+  <div class="beam l"></div><div class="beam r"></div>
+  <div class="tower l"></div><div class="tower r"></div>
+  <div class="vignette"></div>
+</div>
+
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="PressX FM home"><span class="ballimg" aria-hidden="true"></span>PressX <b>FM</b></a>
+    <div class="nets" id="nets" aria-label="Stations"></div>
+    <nav><a href="#stations">Stations</a><a href="#how">How it works</a></nav>
+  </div>
+  <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
+</header>
+
+
+<section class="soonbox" id="soonbox" hidden><h1 id="soonH"></h1><p>This station is coming soon, with every soundtrack, live, just like FIFA Radio.</p><div class="soonbtns"><a class="hub-btn" href="/fifa/">Listen to FIFA Radio</a><a class="hub-btn ghost" href="/">All stations</a></div></section>
+<section class="hero">
+  <div id="bgv"></div>
+  <div class="hmid" id="hmid"></div>
+  <div class="hcap" id="hcap" style="display:none"><h1>PressX FM</h1><p>Pick a game below to tune in</p></div>
+  <div class="wrap">
+    <div class="stage">
+      <div class="vt" role="tablist"><button class="vtb on" data-v="tl">Timeline</button><button class="vtb" data-v="list">List</button></div>
+      <div class="tlw" id="tlw">
+        <div class="tl" id="tl" aria-label="Stations timeline"></div>
+        <button class="tla prev" id="tlPrev" aria-label="Previous game"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="tla next" id="tlNext" aria-label="Next game"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="ys" id="ys"></div>
+        <div class="hint">Swipe or use the arrows to browse · tap a card to tune in · <kbd>Space</kbd> pause</div>
+      </div>
+    <div class="fx" id="stations-top" hidden>
+      <div class="fxh">
+                <div class="chips" id="chips" role="tablist" aria-label="Filter by era">
+          <button class="chip on" data-f="all">All</button><button class="chip" data-f="90s">90s</button><button class="chip" data-f="00s">2000s</button><button class="chip" data-f="10s">2010s</button><button class="chip" data-f="fc">2020s / FC</button><button class="chip" data-f="volta">VOLTA</button><button class="chip" data-f="wc">World Cup</button>
+        </div>
+      </div>
+      <ol class="fxl" id="fxl"></ol>
+      <div class="hint">Tap a game to tune in · <kbd>←</kbd> <kbd>→</kbd> stations · <kbd>Space</kbd> pause</div>
+    </div>
+    </div>
+    <div hidden class="legacy">
+      <div class="wheelbox" id="wheelbox">
+        <svg id="wheel" viewBox="0 0 700 1000" aria-label="Station pitch" class="tb"></svg>
+        <canvas id="viz" aria-hidden="true"></canvas>
+        <div class="centre"><div class="art" id="cArt"></div><div class="g" id="cG">Off air</div><div class="t" id="cT">Pick a station</div><div class="a" id="cA"></div></div>
+      </div>
+      <div class="hint">Tap a badge to tune in · <kbd>←</kbd> <kbd>→</kbd> stations · <kbd>Space</kbd> pause · hold <kbd>Q</kbd> for quick pick</div>
+    </div>
+    <div class="side">
+      <span class="eyebrow off" id="eyebrow"><i></i><span id="eyeT">Off air</span></span>
+      <h1 class="station" id="stName">PressX FM</h1>
+      <div class="era" id="era">Every soundtrack from FIFA 96 to FC 27, live.</div>
+      <div class="card">
+        <div class="np">
+          <div class="np-art" id="npArt"></div>
+          <div style="flex:1">
+            <div class="np-title" id="npTitle">Nothing playing</div>
+            <div class="np-artist" id="npArtist">Pick a station to tune in</div>
+          </div>
+          <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="vid" id="vidBox" hidden><div id="yt"></div><div id="yt2"></div></div>
+        <div class="bar"><i id="npBar"></i></div>
+        <div class="times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+        <div class="ctrls">
+          <button class="ib" id="prevSt" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+          <button class="ib big" id="playBtn" aria-label="Play"><svg viewBox="0 0 24 24" id="playIco"><path d="M7 4v16l13-8z"/></svg></button>
+          <button class="ib" id="nextSt" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+          <label class="vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7l-1.2-1.2a3.3 3.3 0 0 0 0-4.6zM18.5 6a8.5 8.5 0 0 1 0 12l-1.2-1.2a6.8 6.8 0 0 0 0-9.6z"/></svg><input type="range" id="vol" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"></label>
+        </div>
+        <div class="msg" id="msg" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="panel">
+<section class="sec" id="stations"><div class="wrap">
+  <div class="railhead">
+    <div><h2>42 stations</h2></div>
+    <div class="arrows"><button class="ib" id="railL" aria-label="Scroll stations left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="railR" aria-label="Scroll stations right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="rail" id="tiles"></div>
+</div></section>
+
+
+<section class="sec picsec"><div class="wrap">
+  <h2>Station pictures</h2>
+  <p class="picnote">Covers load automatically. Want a different picture for a game? Centre it on the timeline (or tap it in the bar), then add your own. It's saved on this device only.</p>
+  <div class="picrow"><span class="picg" id="picG">FIFA 96</span><button class="btn pri" id="picAdd">Add your own picture</button><button class="btn" id="picDel" hidden>Remove my picture</button></div>
+</div></section>
+<section class="sec aboutsec"><div class="wrap">
+  <details class="about" id="about" hidden><summary><span id="aboutH">About this game</span></summary><div class="aboutb" id="aboutB"></div></details>
+</div></section>
+<section class="sec lineup" hidden style="display:none"><div class="wrap">
+  <div class="head"><h2 id="listH">The lineup</h2><span class="count" id="listC"></span></div>
+  <div class="artrow" id="artRow" hidden>
+    <button class="btn" id="artBtn">Add your own picture</button>
+    <button class="btn" id="artDel" hidden>Use the badge again</button>
+    <span class="artnote">It replaces this station's badge everywhere, like a photo of your game case. It stays on this device.</span>
+    <input type="file" id="artIn" accept="image/*" hidden>
+  </div>
+  <div class="ytrow" id="ytRow" hidden>
+    <label for="ytIn">YouTube soundtrack video for <span id="ytFor"></span></label>
+    <div class="r"><input id="ytIn" type="url" inputmode="url" placeholder="Paste a YouTube link" autocomplete="off"><button class="btn pri" id="ytSave">Save link</button><button class="btn" id="ytClear" hidden>Remove link</button></div>
+    <p class="artnote">Use one long video of the full soundtrack. If you've also loaded music files for this station, the files play instead.</p>
+    <label for="ytTimes" class="tl">Song list with start times</label>
+    <p class="artnote">Copy the song list from the video's description and paste it here, one song per line with its start time, like <code>3:47 Bloc Party - Mercury</code>.</p>
+    <textarea id="ytTimes" rows="7" placeholder="0:00 Kasabian - Fire&#10;3:47 Bloc Party - Mercury&#10;7:12 Matt &amp; Kim - Daylight"></textarea>
+    <label class="chk swap"><input type="checkbox" id="ytSwap"> Song name comes first, like <code>3:04 In My Mind - Antiloop</code></label>
+    <div class="r"><button class="btn pri" id="ytTSave">Save song list</button><span class="artnote" id="ytTNote"></span></div>
+  </div>
+  <ol class="tracks" id="tracks"></ol>
+  <p class="emptynote" id="listEmpty">Pick a station to see what's in rotation.</p>
+</div></section>
+
+
+<section class="sec lib" id="library" hidden style="display:none"><div class="wrap">
+  <h2>Your music</h2>
+  <p class="lead">Your songs stay on this device. Nothing is uploaded anywhere.</p>
+  <div class="grid">
+    <div class="drop" id="drop">
+      <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8zm2 5l4 4h-3v4h-2v-4H8z"/></svg></div>
+      <h3>Drop your soundtrack folder here</h3>
+      <p>Or choose it from your computer. You can add more songs any time.</p>
+      <div class="btns">
+        <button class="btn pri" id="pickDir">Choose folder</button>
+        <button class="btn" id="pickFiles">Choose songs</button>
+        <button class="btn" id="clearLib">Clear library</button>
+      </div>
+      <input type="file" id="dirIn" webkitdirectory multiple hidden>
+      <input type="file" id="fileIn" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac" multiple hidden>
+      <label class="chk"><input type="checkbox" id="remember" checked> Remember my songs on this device</label>
+    </div>
+    <div>
+      <div class="stat"><div id="stSongs">0<small>songs loaded</small></div><div id="stSt">0<small>of 42 stations ready</small></div></div>
+      <ol class="steps">
+        <li><b>1</b><span>Make one main folder, with a folder inside for each game named like <code>FIFA 2003</code>, <code>FIFA 08</code>, <code>FIFA 2014</code> or <code>FC 25</code>.</span></li>
+        <li><b>2</b><span>Put that game's songs in its folder. Files named <code>Artist - Title.mp3</code> look best, and MP3 tags are read when they're there.</span></li>
+        <li><b>3</b><span>Drop the main folder on the left, then pick a station.</span></li>
+      </ol>
+      <div class="ytall"><span id="ytCount">No YouTube links yet. Pick a station and paste a link under its lineup.</span><button class="btn" id="ytCopy">Copy my YouTube setup</button><textarea id="ytOut" readonly hidden aria-label="Your YouTube links"></textarea></div>
+      <div class="unsorted" id="unsorted" hidden>
+        <strong id="unsN">0 songs</strong> <span style="color:var(--soft)">weren't in a folder I could match to a game.</span>
+        <div class="r"><select id="unsSel" aria-label="Station for unsorted songs"></select><button class="btn" id="unsGo">Add them to this station</button></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+
+<section class="sec how" id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="cols">
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a10 10 0 0 0 0 14M19 5a10 10 0 0 1 0 14"/></svg><h3>Live, like real radio</h3><p>Each station runs on its own clock. Tune in and you land mid-song. Leave and come back and it has kept playing without you.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h3"/></svg><h3>Every soundtrack</h3><p>42 stations, one for every FIFA and EA Sports FC game from FIFA 96 to FC 27, playing song by song from YouTube.</p></div>
+    <div class="c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg><h3>Controls</h3><p>Tap any game in the bar along the bottom to tune in. Arrow keys flip stations, Space pauses, M mutes. Lock screen next and previous change stations too.</p></div>
+  </div>
+</div></section>
+<footer><div class="wrap">Unofficial fan project. Not affiliated with EA Sports or FIFA. Music plays from YouTube. Cover art provided by <a href="https://www.igdb.com" target="_blank" rel="noopener">IGDB.com</a>.</div></footer>
+</div>
+
+
+<div class="ov" id="ov" hidden>
+  <div class="wheelbox"><svg id="wheel2" viewBox="0 0 700 1000" aria-hidden="true" class="tb"></svg>
+  <div class="centre"><div class="art" id="oArt"></div><div class="g" id="oG">Off air</div><div class="t" id="oT">Let go to tune in</div></div></div>
+</div>
+<div class="start" id="start">
+  <span class="ballimg" aria-hidden="true"></span>
+  <h2>PressX <b>FM</b></h2>
+  <p id="stSub">Sports video game soundtracks, live</p>
+  <div class="go">Press X to start</div>
+</div>
+
+<div class="own" id="own" hidden>
+  <span class="ownk">Edit mode</span><span id="ownG">-</span>
+  <button id="ownAdd">Add picture</button><button id="ownDel">Remove picture</button>
+  <input type="file" id="ownIn" accept="image/*" hidden>
+</div>
+<div class="mod" id="songsMod" hidden role="dialog" aria-modal="true" aria-labelledby="modT">
+  <div class="modb"><div class="modh"><div><h3 id="modT"></h3><div class="modn" id="modN"></div></div><button id="modX" aria-label="Close">&times;</button></div>
+  <ol class="tracks" id="modL"></ol></div>
+</div>
+<div class="dock" id="dock">
+  <div class="dk-l"><div class="dk-n" id="dkN">PressX FM</div><div class="dk-m" id="dkM"></div><div class="dk-p"><span class="bars" id="dkBars"><i></i><i></i><i></i></span><b id="dkS">Off air</b><span class="dk-sep">|</span><span id="dkT">Pick a game to tune in</span></div><div class="dk-w" id="dkW"></div></div>
+  <div class="dk-c"><div class="dk-rail" id="dkRail" aria-label="Stations"></div></div>
+  <div class="dk-r"><button id="dkPrev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5h2v14H6z"/></svg></button><button class="pp" id="dkPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="dkIco"><path d="M7 4v16l13-8z"/></svg></button><button id="dkNext" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM16 5h2v14h-2z"/></svg></button><span class="dk-h"><kbd>←</kbd><kbd>→</kbd> stations</span></div>
+</div>
+<div class="sb" id="sb" hidden>
+  <div class="sbst" id="sbSt"></div>
+  <div class="sbtx"><div class="sbt" id="sbT"></div><div class="sba" id="sbA"></div></div>
+  <span class="live paused" id="sbLive"><i></i>LIVE</span>
+  <button class="pp" id="sbPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="sbIco"><path d="M7 4v16l13-8z"/></svg></button>
+  <button id="sbNext" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM16 5h2v14h-2z"/></svg></button>
+</div>
+<audio id="au" preload="auto"></audio>
+
+<script src="/series.js"></script>
+</body>
+</html>

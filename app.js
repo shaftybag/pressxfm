@@ -2,23 +2,13 @@
 {
 const $ = s => document.getElementById(s);
 const ERAS = {chrome:'The early 2000s', gloss:'The late 2000s', stripe:'The early 2010s', flat:'The late 2010s', volta:'VOLTA street football', retro:'The 90s', fc:'The FC era', wc:'FIFA World Cup'};
-const GAMES = [
-  ['f96','FIFA 96','96'],['f97','FIFA 97','97'],['f98','Road to World Cup 98','98'],['wc98','World Cup 98','WC98'],['f99','FIFA 99','99'],
-  ['f00','FIFA 2000','00'],['f01','FIFA 2001','01'],['f02','FIFA 2002','02'],['wc02','2002 FIFA World Cup','WC02'],
-  ['f03','FIFA 2003','03'],['f04','FIFA 2004','04'],['f05','FIFA 2005','05'],['f06','FIFA 06','06'],['wc06','2006 FIFA World Cup','WC06'],
-  ['f07','FIFA 07','07'],['f08','FIFA 08','08'],['f09','FIFA 09','09'],['f10','FIFA 10','10'],['wc10','2010 FIFA World Cup','WC10'],
-  ['f11','FIFA 11','11'],['f12','FIFA 12','12'],['f13','FIFA 13','13'],['f14','FIFA 14','14'],['wc14','2014 FIFA World Cup','WC14'],
-  ['f15','FIFA 15','15'],['f16','FIFA 16','16'],['f17','FIFA 17','17'],['f18','FIFA 18','18'],['f19','FIFA 19','19'],
-  ['f20','FIFA 20','20'],['f20v','FIFA 20 VOLTA','VOLTA'],['f21','FIFA 21','21'],['f21v','FIFA 21 VOLTA','VOLTA'],['f22','FIFA 22','22'],['f22v','FIFA 22 VOLTA','VOLTA'],
-  ['f23','FIFA 23','23'],['f23v','FIFA 23 VOLTA','VOLTA'],
-  ['fc24','FC 24','FC24'],['f24v','FC 24 VOLTA','VOLTA'],['fc25','FC 25','FC25'],['fc26','FC 26','FC26'],['fc27','FC 27','FC27']
-].map(([id,name,short],i)=>{
+const GAMES = (window.GAME_LIST || []).map(([id,name,short],i)=>{
   const n = +id.replace(/\D/g,'');
   const era = id.startsWith('wc') ? 'wc' : id.endsWith('v') ? 'volta' : n>=96 ? 'retro' : id.startsWith('fc') ? 'fc' : n<=5 ? 'chrome' : n<=10 ? 'gloss' : n<=16 ? 'stripe' : 'flat';
-  const fixed = {f97:'#f2f2f2',f98:'#2f6fe0',f99:'#d1123f',f00:'#1c3a8c',f01:'#8a96a3',f02:'#d01f2e',f23v:'#e8235f',f24v:'#19d36b',f20v:'#ff6a1f',f21v:'#8b3dff',f22v:'#00b8ff',wc98:'#2a5fd0',wc02:'#d01f2e',wc06:'#e8b100',wc10:'#1f9d4a',wc14:'#f2c200'};
+  const fixed = window.GAME_COLORS || {};
   return {id, name, short, era, col: fixed[id] || 'hsl('+((((i-7)*137+200)%360+360)%360)+' 68% 46%)'};
 });
-const VOLTA2 = {f20v:'#ffd23f', f21v:'#ff4fd8', f22v:'#7cff6b', f23v:'#20e3d2', f24v:'#c6ff3d'};
+const VOLTA2 = window.GAME_COLORS2 || {};
 const SLOGANS = {f96:'Next Generation Soccer', f97:'FIFA 97, it will blow you away', f98:'For the good of the game', f99:"EA Sports: It's In The Game", f00:"EA Sports: It's In The Game", f01:'Get Out Of The Stands And Into The Action - 90 Minutes Of Pure Adrenaline.', f02:'Dreams Come True', f03:'Be the 12th man.', f04:'Create Brilliance', f05:'A great player needs a great first touch', f06:'You Play, They Obey', f07:'This Is the Season', f08:'Can you FIFA 08?', f09:"Let's FIFA 09", f10:'How big can football get?', f11:'We Are 11', f12:'Love Football. Play Football.', f13:'Join the Clu13', f14:'We are FIFA 14', f15:'Feel the Game', f16:'Play Beautiful', f17:'Football Has Changed', f18:'More Than A Game', f19:'Champions Rise', f20:'The stadium is anywhere', f21:'Win As One', f22:'Powered by Football', f23:"The World's Game", f23v:"The World's Game", fc24:'Football Is Yours', f24v:'Football Is Yours', fc25:'Welcome to the Club', fc26:"The World's Game", fc27:"Welcome to The World's Game"};
 const ART = new Map();
 const REMOTE = {};  /* covers from IGDB, loaded by /api/covers */
@@ -256,7 +246,7 @@ function play(i, at){
   renderList();
   if('mediaSession' in navigator){
     const art = ART.get(cur);
-    try{ navigator.mediaSession.metadata = new MediaMetadata({title:label(t), artist:artistOf(t), album:byId[cur].name+' · FIFA Radio', artwork: art ? [{src:art.url}] : []}) }catch(e){}
+    try{ navigator.mediaSession.metadata = new MediaMetadata({title:label(t), artist:artistOf(t), album:byId[cur].name+' · PressX FM', artwork: art ? [{src:art.url}] : []}) }catch(e){}
   }
 }
 function stop(){ au.pause(); au.removeAttribute('src'); playing = false; order = []; idx = -1; setPlay(false); renderList() }
@@ -277,18 +267,18 @@ function show(t, a){
   $('cG').textContent = g ? g.name : 'Off air';
   $('cT').textContent = t; $('cA').textContent = a || '';
   $('cArt').innerHTML = g ? badge(g, 'c') : '';
-  $('stName').textContent = g ? g.name : 'FIFA Radio';
+  $('stName').textContent = g ? g.name : 'PressX FM';
   const n = g ? tracksOf(g.id).length : 0;
   $('era').textContent = g ? (SLOGANS[g.id] || ERAS[g.era]) : 'Every soundtrack from FIFA 96 to FC 27, live.';
   $('npTitle').textContent = t; $('npArtist').textContent = a || ' ';
   $('npArt').innerHTML = g ? badge(g, 'n') : '';
   $('sb').hidden = !g;
-  $('dkN').textContent = g ? g.name : 'FIFA Radio';
-  $('dkM').innerHTML = g ? '<button class="dk-songs" id="dkSongs" aria-haspopup="dialog">'+esc(srcLabel(g.id))+'</button>' : GAMES.length+' stations · FIFA 96 to FC 27';
+  $('dkN').textContent = g ? g.name : 'PressX FM';
+  $('dkM').innerHTML = g ? '<button class="dk-songs" id="dkSongs" aria-haspopup="dialog">'+esc(srcLabel(g.id))+'</button>' : (window.SERIES_NAME||'')+' · '+GAMES.length+' stations · '+(window.SERIES_RANGE||'');
   $('dkS').textContent = g ? g.name : 'Off air'; $('dkT').textContent = (a && a.trim() && g) ? a + ' - ' + t : t;
   $('hcap').hidden = !!g;
   if(g){ $('sbSt').innerHTML = badge(g,'s')+'<span>'+g.name+'</span>'; $('sbT').textContent = t; $('sbA').textContent = a || ''; }
-  const line = g && a && playing ? 'Now playing on '+g.name+': '+t+' by '+a : g ? g.name+': '+t : 'FIFA Radio · every FIFA soundtrack from 96 to FC 27 · pick a game from the bar below';
+  const line = g && a && playing ? 'Now playing on '+g.name+': '+t+' by '+a : g ? g.name+': '+t : 'PressX FM · '+(window.SERIES_NAME||'')+' Radio · '+(window.SERIES_RANGE||'')+' · pick a game below';
   const items = [line, 'Up next: more from '+(g?g.name:GAMES.length+' stations'), 'Pick a game from the bar at the bottom', 'Live, mid-song, like real radio'];
   const run = items.map(s=>'<span>'+esc(s)+'</span>').join('');
   $('tk').innerHTML = run + run;
@@ -759,7 +749,7 @@ let player = null, spare = null, swapSeq = 0, ytp = null, ytTitle = '', ytAuthor
 function meta(title, artist){
   if(!('mediaSession' in navigator)) return;
   const art = ART.get(cur);
-  try{ navigator.mediaSession.metadata = new MediaMetadata({title, artist, album:byId[cur].name+' · FIFA Radio', artwork: art ? [{src:art.url}] : []}) }catch(x){}
+  try{ navigator.mediaSession.metadata = new MediaMetadata({title, artist, album:byId[cur].name+' · PressX FM', artwork: art ? [{src:art.url}] : []}) }catch(x){}
 }
 function ytAt(){
   const l = ytList(cur); let c = 0;
