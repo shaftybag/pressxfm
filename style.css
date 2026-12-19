@@ -692,3 +692,6 @@ body.in-picker{overflow:hidden}
 .gp-foot b{color:var(--ink);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (prefers-reduced-motion:reduce){.gp-i{transition:none}.gp-i.hl{transform:none}}
 @media(max-width:560px){.gp{padding:0;align-items:flex-end}.gp-box{max-height:88vh;border-radius:22px 22px 0 0}.gp-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));padding:14px}.gp-b .cr{height:46px}.gp-foot span{display:none}.dk-s{height:50px;padding:0 10px 0 8px}.dk-si{width:26px;height:26px}}
+
+/* the game cards row in the middle is gone: the X picker and the series bar replace it */
+#tlw,.hero .vt{display:none!important}

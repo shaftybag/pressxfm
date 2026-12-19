@@ -279,7 +279,7 @@ function show(t, a){
   $('hcap').hidden = !!g;
   if(g){ $('sbSt').innerHTML = badge(g,'s')+'<span>'+g.name+'</span>'; $('sbT').textContent = t; $('sbA').textContent = a || ''; }
   const line = g && a && playing ? 'Now playing on '+g.name+': '+t+' by '+a : g ? g.name+': '+t : 'PressX FM · '+(window.SERIES_NAME||'')+' Radio · '+(window.SERIES_RANGE||'')+' · pick a game below';
-  const items = [line, 'Up next: more from '+(g?g.name:GAMES.length+' stations'), 'Pick a game from the bar at the bottom', 'Live, mid-song, like real radio'];
+  const items = [line, 'Up next: more from '+(g?g.name:GAMES.length+' stations'), 'Press X to pick a game', 'Live, mid-song, like real radio'];
   const run = items.map(s=>'<span>'+esc(s)+'</span>').join('');
   $('tk').innerHTML = run + run;
 }
