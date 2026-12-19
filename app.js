@@ -296,6 +296,7 @@ function step(dir){
 }
 function togglePlay(){
   ctx();
+  if(mode==='custom'){ cuToggle(); return }
   if(!cur){ step(1); return }
   if(mode==='yt' && player){ if(playing) player.pauseVideo(); else tune(cur, true); return }
   if(playing) au.pause(); else tune(cur, true);
@@ -437,22 +438,24 @@ addEventListener('keydown', e => {
   if(!started){ kickoff(); e.preventDefault(); return }
   if(e.target.closest('input,select,textarea')) return;
   const k = e.key.toLowerCase();
+  if(k==='x' && !e.metaKey && !e.ctrlKey && !e.altKey){ if(!e.repeat) gpXDown(); e.preventDefault(); return }
+  if(GP.open && gpKey(e)) return;
   if(k==='q' && !e.repeat){ openOv(); e.preventDefault() }
-  else if(k==='arrowright'){ step(1); e.preventDefault() }
-  else if(k==='arrowleft'){ step(-1); e.preventDefault() }
+  else if(k==='arrowright'){ if(mode==='custom') cuNext(1); else step(1); e.preventDefault() }
+  else if(k==='arrowleft'){ if(mode==='custom') cuPrev(); else step(-1); e.preventDefault() }
   else if(k===' ' && !e.target.closest('button,.seg')){ togglePlay(); e.preventDefault() }
   else if(k==='m'){ au.muted = !au.muted; say(au.muted?'Muted':'') }
   else if(k==='escape') closeOv(false);
 });
-addEventListener('keyup', e => { if(e.key.toLowerCase()==='q') closeOv(true) });
+addEventListener('keyup', e => { const k = e.key.toLowerCase(); if(k==='q') closeOv(true); if(k==='x') gpXUp() });
 $('start').addEventListener('click', kickoff);
 
 if('mediaSession' in navigator){
   try{
-    navigator.mediaSession.setActionHandler('nexttrack', ()=>step(1));
-    navigator.mediaSession.setActionHandler('previoustrack', ()=>step(-1));
+    navigator.mediaSession.setActionHandler('nexttrack', ()=>mode==='custom'?cuNext(1):step(1));
+    navigator.mediaSession.setActionHandler('previoustrack', ()=>mode==='custom'?cuPrev():step(-1));
     navigator.mediaSession.setActionHandler('play', ()=>togglePlay());
-    navigator.mediaSession.setActionHandler('pause', ()=>au.pause());
+    navigator.mediaSession.setActionHandler('pause', ()=>{ if(mode==='custom'||mode==='yt'){ try{ player.pauseVideo() }catch(e){} } else au.pause() });
   }catch(e){}
 }
 
@@ -605,12 +608,20 @@ function svc(title, artist){
 
 /* ---------- dock ---------- */
 let dkCur = null;
+const SL = window.SERIES_LIST || {}, SKEY = window.SERIES_KEY;
 function renderDock(){
-  $('dkRail').innerHTML = GAMES.map(g=>{ const art = ART.get(g.id);
-    return '<button class="dk-i'+(g.id===cur?' on':'')+(has(g.id)?'':' empty')+'" data-g="'+g.id+'" title="'+g.name+'" aria-label="'+g.name+'">'+(art?'<span class="ph" style="background-image:url(&quot;'+art.url+'&quot;)"></span>':badge(g,'dk'+g.id+'-'))+'</button>'; }).join('');
-  if(cur !== dkCur){ dkCur = cur; requestAnimationFrame(()=>{ const el = $('dkRail').querySelector('.dk-i.on'); if(el){ const R = $('dkRail'); R.scrollLeft = el.offsetLeft - R.clientWidth/2 + el.offsetWidth/2 } }) }
+  if($('dkRail').dataset.built) return;
+  $('dkRail').dataset.built = '1';
+  $('dkRail').innerHTML = Object.keys(SL).map(k=>{ const S = SL[k], here = k===SKEY, live = window.SERIES_LIVE && SERIES_LIVE(k);
+    return '<button class="dk-s'+(here?' on':'')+(live?'':' soon')+'" data-s="'+k+'" aria-label="'+esc(S.name)+(here?', '+GAMES.length+' games, press X to pick one':live?'':', coming soon')+'"'+(here?' aria-haspopup="dialog"':'')+'><span class="dk-si">'+S.icon+'</span><span class="dk-sn">'+esc(S.name)+'</span>'+(here?'<span class="dk-sx"><kbd>X</kbd></span>':live?'':'<span class="dk-ss">Soon</span>')+'</button>'; }).join('');
+  requestAnimationFrame(()=>{ const el = $('dkRail').querySelector('.dk-s.on'); if(el){ const R = $('dkRail'); R.scrollLeft = el.offsetLeft - R.clientWidth/2 + el.offsetWidth/2 } });
 }
-$('dkRail').addEventListener('click', e=>{ const b = e.target.closest('.dk-i'); if(b){ tlGo(b.dataset.g); tune(b.dataset.g) } });
+$('dkRail').addEventListener('click', e=>{ const b = e.target.closest('.dk-s'); if(!b) return;
+  const k = b.dataset.s;
+  if(k === SKEY){ gpOpen(); return }
+  if(window.SERIES_LIVE && SERIES_LIVE(k)){ location.href = '/'+k+'/'; return }
+  say((SL[k] ? SL[k].name : 'That')+' Radio is coming soon. '+(SL[SKEY] ? SL[SKEY].name : '')+' is live now.');
+});
 $('dkRail').addEventListener('wheel', e=>{ if(Math.abs(e.deltaY) > Math.abs(e.deltaX)){ $('dkRail').scrollLeft += e.deltaY; e.preventDefault() } }, {passive:false});
 $('dkPlay').addEventListener('click', ()=>togglePlay());
 $('dkPrev').addEventListener('click', ()=>step(-1));
@@ -823,6 +834,7 @@ async function ytTune(gid, seq){
   renderList();
 }
 function ytState(e){
+  if(mode === 'custom'){ cuState(e); return }
   if(mode !== 'yt') return;
   if(e.target === spare){
     if(e.data === YT.PlayerState.PLAYING && swapSeq && swapSeq === tuneSeq){
@@ -849,6 +861,7 @@ function ytState(e){
   else if(e.data === YT.PlayerState.CUED || e.data === -1){ setTimeout(()=>{ if(mode==='yt' && !playing) say('Press play to start the station') }, 2500) }
 }
 function ytErr(e){
+  if(mode === 'custom'){ if(e && e.target === player) cuNext(1, true); return }
   if(mode !== 'yt') return;
   const vl = multi(cur);
   if(e && e.target === spare && swapSeq){ if(vl) ytNext(spare); return }
@@ -954,5 +967,227 @@ document.addEventListener('click', e=>{
   if(e.target.id === 'songsMod' || e.target.closest('#modX')) closeSongs();
 });
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('songsMod').hidden){ closeSongs(); e.stopPropagation() } }, true);
+
+/* ---------- Custom mode: pick any song, skip, seek, and save favorites to My Mixtape ---------- */
+const CU = {open:false, tab:'station', gid:null, list:[], i:-1, shuffle:ls('pressx-shuffle')==='1', repeat:ls('pressx-repeat')==='1', src:'', drag:false};
+let LIKES = []; try{ LIKES = JSON.parse(ls('pressx-likes') || '[]').filter(l => l && l.id) }catch(e){ LIKES = [] }
+const cuOk = gid => !!(byId[gid] && YTV[gid] && YTV[gid].length);
+const songsOf = gid => (YTV[gid] || []).map(s => ({id:s.id, dur:s.dur, title:s.title, artist:s.artist, g:gid}));
+const myLikes = () => LIKES.filter(l => byId[l.g]);
+const liked = s => LIKES.some(l => l.id === s.id && l.g === s.g);
+const mins = list => { const m = Math.round(list.reduce((t,s)=>t+(s.dur||0),0)/60); return m >= 60 ? Math.floor(m/60)+' hr '+(m%60)+' min' : m+' min' };
+function cuShuffle(list, first){
+  const b = list.slice(); for(let i=b.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [b[i],b[j]] = [b[j],b[i]] }
+  if(first){ const k = b.findIndex(s => s.id===first.id && s.g===first.g); if(k > 0) [b[0], b[k]] = [b[k], b[0]] }
+  return b;
+}
+function saveLikes(){ ls('pressx-likes', JSON.stringify(LIKES)); const n = myLikes().length; $('cuMixN').textContent = n || '' }
+function toggleLike(s){
+  const k = LIKES.findIndex(l => l.id === s.id && l.g === s.g);
+  if(k >= 0) LIKES.splice(k, 1); else LIKES.unshift({id:s.id, g:s.g, title:s.title, artist:s.artist, dur:s.dur});
+  saveLikes(); cuRender();
+}
+const HEART = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.4 5c2 0 3.3 1.1 4 2.3.3.5.9.5 1.2 0C12.3 6.1 13.6 5 15.6 5 19 5 20.8 8.3 19.2 11.4 17 15.6 12 20 12 20z" '+(on?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.8"')+'/></svg>';
+const playingNow = () => mode==='custom' && CU.list[CU.i];
+const isNow = s => { const p = playingNow(); return p && p.id === s.id && p.g === s.g };
+
+function cuOpen(){
+  CU.open = true; $('cu').hidden = false; document.body.classList.add('in-custom');
+  $('swLive').classList.remove('on'); $('swCustom').classList.add('on');
+  if(!CU.gid) CU.gid = cuOk(cur) ? cur : (GAMES.find(g=>cuOk(g.id)) || {}).id;
+  saveLikes(); cuRender(); cuBar();
+}
+function cuClose(){
+  CU.open = false; $('cu').hidden = true; document.body.classList.remove('in-custom');
+  $('swCustom').classList.remove('on'); $('swLive').classList.add('on');
+  if(mode === 'custom'){ mode = 'yt'; CU.list = []; CU.i = -1; const gid = cur || CU.gid; if(gid) tune(gid, true); else ytStop() }
+}
+async function cuPlay(list, i, src){
+  if(!list.length) return;
+  CU.list = list; CU.i = Math.max(0, Math.min(i, list.length-1)); CU.src = src;
+  try{ await ytReady() }catch(e){ say('YouTube can\'t play here. It plays once the site is on your own web address.'); return }
+  tuneSeq++; swapSeq = 0;
+  if(mode !== 'custom'){ stop(); try{ spare.stopVideo() }catch(e){} }
+  mode = 'custom'; $('vidBox').hidden = false;
+  cuLoad();
+}
+function cuLoad(){
+  const s = CU.list[CU.i]; if(!s) return;
+  try{ player.loadVideoById({videoId:s.id}); player.setVolume(Math.round(+$('vol').value*100)) }catch(e){}
+  show(s.title, s.artist); meta(s.title, s.artist);
+  cuRender(); cuBar();
+}
+function cuNext(d, auto){
+  if(mode !== 'custom' || !CU.list.length) return;
+  let n = CU.i + (d || 1);
+  if(n >= CU.list.length){
+    if(auto && !CU.repeat){ try{ player.stopVideo() }catch(e){} playing = false; setPlay(false); cuBar(); return }
+    n = 0; if(CU.shuffle) CU.list = cuShuffle(CU.list);
+  }
+  if(n < 0) n = CU.list.length - 1;
+  CU.i = n; cuLoad();
+}
+function cuPrev(){
+  if(mode !== 'custom') return;
+  let t = 0; try{ t = player.getCurrentTime() || 0 }catch(e){}
+  if(t > 3){ try{ player.seekTo(0, true) }catch(e){} return }
+  cuNext(-1);
+}
+function cuToggle(){
+  if(mode !== 'custom'){ const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); if(l.length) cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab); return }
+  try{ if(playing) player.pauseVideo(); else player.playVideo() }catch(e){}
+}
+function cuState(e){
+  if(e.target !== player) return;
+  if(e.data === YT.PlayerState.PLAYING){ playing = true; setPlay(true); say('') }
+  else if(e.data === YT.PlayerState.PAUSED){ playing = false; setPlay(false) }
+  else if(e.data === YT.PlayerState.ENDED){ cuNext(1, true); return }
+  cuBar(); cuRender();
+}
+
+function cuRow(s, i, showGame){
+  const now = isNow(s);
+  return '<li class="cu-r'+(now?' now':'')+'" data-i="'+i+'">'
+    + '<span class="cu-n">'+(now ? '<i class="cu-eq'+(playing?' on':'')+'"><b></b><b></b><b></b></i>' : (i+1))+'</span>'
+    + '<span class="cu-tt"><b>'+esc(s.title)+'</b><small>'+esc(s.artist || '')+(showGame ? ' · '+esc(byId[s.g].name) : '')+'</small></span>'
+    + '<span class="cu-d">'+fmt(s.dur)+'</span>'
+    + '<button class="cu-like'+(liked(s)?' on':'')+'" data-like="'+i+'" aria-label="'+(liked(s)?'Remove from My Mixtape':'Add to My Mixtape')+'" aria-pressed="'+liked(s)+'">'+HEART(liked(s))+'</button>'
+    + '</li>';
+}
+function cuRender(){
+  if(!CU.open) return;
+  const mix = CU.tab === 'mix';
+  $('cuTabSt').classList.toggle('on', !mix); $('cuTabMix').classList.toggle('on', mix);
+  $('cuTabSt').setAttribute('aria-selected', !mix); $('cuTabMix').setAttribute('aria-selected', mix);
+  $('cuPick').hidden = mix;
+  const sel = $('cuPick');
+  if(!sel.options.length) sel.innerHTML = GAMES.filter(g=>cuOk(g.id)).map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
+  if(CU.gid) sel.value = CU.gid;
+  const list = mix ? myLikes() : songsOf(CU.gid);
+  if(mix){
+    $('cuArt').innerHTML = '<span class="cu-mixart">'+HEART(true)+'</span>';
+    $('cuKick').textContent = 'Your playlist';
+    $('cuName').textContent = 'My Mixtape';
+    $('cuSub').textContent = list.length ? list.length+' songs · '+mins(list)+' · saved in this browser' : 'Empty for now';
+  } else {
+    const g = byId[CU.gid];
+    $('cuArt').innerHTML = g ? badge(g, 'c') : '';
+    $('cuKick').textContent = g ? (SLOGANS[g.id] || ERAS[g.era] || '') : '';
+    $('cuName').textContent = g ? g.name : '';
+    $('cuSub').textContent = list.length+' songs · '+mins(list);
+  }
+  $('cuPlayAll').disabled = $('cuShufAll').disabled = !list.length;
+  $('cuEmpty').hidden = !(mix && !list.length);
+  $('cuList').innerHTML = list.map((s,i)=>cuRow(s, i, mix)).join('');
+  // up next
+  const nxt = mode==='custom' ? CU.list.slice(CU.i+1, CU.i+11) : [];
+  const p = playingNow();
+  $('cuNowRow').innerHTML = p ? '<b>'+esc(p.title)+'</b><small>'+esc(p.artist||'')+' · '+esc(byId[p.g].name)+'</small>' : '<small>Nothing yet. Pick a song.</small>';
+  $('cuNext').innerHTML = nxt.length ? nxt.map(s=>'<li><b>'+esc(s.title)+'</b><small>'+esc(s.artist||'')+'</small><span>'+fmt(s.dur)+'</span></li>').join('') : '<li class="cu-none"><small>'+(p ? (CU.repeat ? 'Back to the top next' : 'That\'s the last song') : 'Songs you play show up here')+'</small></li>';
+}
+function cuBar(){
+  if(!CU.open) return;
+  const p = playingNow();
+  $('cuBT').textContent = p ? p.title : 'Pick a song';
+  $('cuBA').textContent = p ? (p.artist||'')+' · '+byId[p.g].name : '';
+  $('cuBArt').innerHTML = p ? badge(byId[p.g], 'n') : '';
+  $('cuBIco').innerHTML = (mode==='custom' && playing) ? '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>' : '<path d="M7 4v16l13-8z"/>';
+  $('cuBPlay').setAttribute('aria-label', mode==='custom' && playing ? 'Pause' : 'Play');
+  $('cuShuf').classList.toggle('on', CU.shuffle); $('cuShuf').setAttribute('aria-pressed', CU.shuffle);
+  $('cuRep').classList.toggle('on', CU.repeat); $('cuRep').setAttribute('aria-pressed', CU.repeat);
+  const lk = $('cuBLike'); lk.hidden = !p; if(p){ lk.classList.toggle('on', liked(p)); lk.innerHTML = HEART(liked(p)); lk.setAttribute('aria-pressed', liked(p)) }
+  $('cuVol').value = $('vol').value;
+}
+setInterval(() => {
+  if(!CU.open || mode !== 'custom' || CU.drag || !player || !player.getCurrentTime) return;
+  let t = 0, d = 0; try{ t = player.getCurrentTime() || 0; d = player.getDuration() || (CU.list[CU.i]||{}).dur || 0 }catch(e){}
+  $('cuSeek').max = Math.max(1, Math.floor(d)); $('cuSeek').value = Math.floor(t);
+  $('cuT0').textContent = fmt(t); $('cuT1').textContent = fmt(d);
+  $('cuSeek').style.setProperty('--p', (d ? t/d*100 : 0)+'%');
+}, 500);
+
+$('swCustom').addEventListener('click', () => { if(!CU.open) cuOpen() });
+$('swLive').addEventListener('click', () => { if(CU.open) cuClose() });
+$('cuTabSt').addEventListener('click', () => { CU.tab = 'station'; cuRender() });
+$('cuTabMix').addEventListener('click', () => { CU.tab = 'mix'; cuRender() });
+$('cuPick').addEventListener('change', e => { CU.gid = e.target.value; cuRender(); $('cuList').scrollTop = 0 });
+$('cuPlayAll').addEventListener('click', () => { const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab) });
+$('cuShufAll').addEventListener('click', () => { CU.shuffle = true; ls('pressx-shuffle','1'); const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); cuPlay(cuShuffle(l), 0, CU.tab) });
+$('cuList').addEventListener('click', e => {
+  const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid);
+  const lb = e.target.closest('[data-like]'); if(lb){ toggleLike(l[+lb.dataset.like]); cuBar(); return }
+  const r = e.target.closest('.cu-r'); if(!r) return;
+  const i = +r.dataset.i, s = l[i];
+  if(isNow(s)){ cuToggle(); return }
+  if(CU.shuffle) cuPlay(cuShuffle(l, s), 0, CU.tab); else cuPlay(l, i, CU.tab);
+});
+$('cuBPlay').addEventListener('click', cuToggle);
+$('cuBNext').addEventListener('click', () => cuNext(1));
+$('cuBPrev').addEventListener('click', cuPrev);
+$('cuShuf').addEventListener('click', () => {
+  CU.shuffle = !CU.shuffle; ls('pressx-shuffle', CU.shuffle?'1':'0');
+  if(mode==='custom' && CU.list.length){ const p = CU.list[CU.i]; const base = CU.src==='mix' ? myLikes() : songsOf(p.g); CU.list = CU.shuffle ? cuShuffle(base, p) : base; CU.i = Math.max(0, CU.list.findIndex(s=>s.id===p.id && s.g===p.g)) }
+  cuBar(); cuRender();
+});
+$('cuRep').addEventListener('click', () => { CU.repeat = !CU.repeat; ls('pressx-repeat', CU.repeat?'1':'0'); cuBar(); cuRender() });
+$('cuBLike').addEventListener('click', () => { const p = playingNow(); if(p){ toggleLike(p); cuBar() } });
+$('cuSeek').addEventListener('input', e => { CU.drag = true; $('cuT0').textContent = fmt(+e.target.value); e.target.style.setProperty('--p', (+e.target.value / (+e.target.max||1) * 100)+'%') });
+$('cuSeek').addEventListener('change', e => { CU.drag = false; try{ player.seekTo(+e.target.value, true) }catch(err){} });
+$('cuVol').addEventListener('input', e => { $('vol').value = e.target.value; $('vol').dispatchEvent(new Event('input')) });
+saveLikes();
+if(/[?&#]custom\b/.test(location.search + location.hash)) cuOpen();
+
+/* ---------- game picker: press or hold X ---------- */
+const GP = {open:false, hl:null, downAt:0, wasOpen:false, moved:false, holding:false};
+function gpBuild(){
+  if($('gpGrid').dataset.built) return;
+  $('gpGrid').dataset.built = '1';
+  const S = SL[SKEY] || {};
+  $('gpIcon').innerHTML = S.icon || '';
+  $('gpName').textContent = (S.name || window.SERIES_NAME || '') + ' Radio';
+  $('gpSub').textContent = GAMES.length+' stations · '+(S.range || window.SERIES_RANGE || '');
+  $('gpGrid').innerHTML = GAMES.map(g=>'<button class="gp-i" data-g="'+g.id+'" role="option" aria-label="'+esc(g.name)+'"><span class="gp-b">'+badge(g,'gp'+g.id+'-')+'</span><span class="gp-n">'+esc(g.name)+'</span></button>').join('');
+}
+function gpPaint(){
+  $('gpGrid').querySelectorAll('.gp-i').forEach(b=>{ const id = b.dataset.g; b.classList.toggle('hl', id===GP.hl); b.classList.toggle('on', id===cur || (CU.open && id===CU.gid)); b.setAttribute('aria-selected', id===GP.hl) });
+  const g = GP.hl && byId[GP.hl];
+  $('gpNow').textContent = g ? g.name : '';
+  const el = GP.hl && $('gpGrid').querySelector('.gp-i[data-g="'+GP.hl+'"]'); if(el) el.scrollIntoView({block:'nearest'});
+}
+function gpOpen(){
+  if(!$('gp')) return;
+  gpBuild(); GP.open = true; GP.hl = (CU.open ? CU.gid : cur) || (GAMES[0]||{}).id;
+  $('gp').hidden = false; document.body.classList.add('in-picker'); gpPaint();
+}
+function gpClose(){ GP.open = false; GP.holding = false; if($('gp')) $('gp').hidden = true; document.body.classList.remove('in-picker') }
+function gpPick(id){
+  gpClose(); if(!id || !byId[id]) return;
+  if(CU.open){ CU.gid = id; CU.tab = 'station'; cuRender(); $('cuList').scrollTop = 0; return }
+  tlGo(id); if(id !== cur || !playing) tune(id);
+}
+function gpXDown(){ GP.wasOpen = GP.open; GP.downAt = Date.now(); GP.moved = false; GP.holding = true; if(!GP.open) gpOpen() }
+function gpXUp(){
+  if(!GP.holding) return; GP.holding = false;
+  const held = Date.now() - GP.downAt;
+  if(held > 350 && GP.moved){ gpPick(GP.hl); return }   // hold X, move to a game, let go
+  if(GP.wasOpen && held <= 350) gpClose();                // tap X again to close
+}
+function gpCols(){ const it = $('gpGrid').querySelectorAll('.gp-i'); if(it.length < 2) return 1; const t = it[0].offsetTop; let n = 0; for(const b of it){ if(b.offsetTop !== t) break; n++ } return Math.max(1, n) }
+function gpKey(e){
+  const k = e.key, ids = GAMES.map(g=>g.id), i = Math.max(0, ids.indexOf(GP.hl)), c = gpCols();
+  let n = null;
+  if(k==='ArrowRight') n = i+1; else if(k==='ArrowLeft') n = i-1; else if(k==='ArrowDown') n = i+c; else if(k==='ArrowUp') n = i-c;
+  else if(k==='Home') n = 0; else if(k==='End') n = ids.length-1;
+  else if(k==='Enter' || k===' '){ gpPick(GP.hl); e.preventDefault(); return true }
+  else if(k==='Escape'){ gpClose(); e.preventDefault(); return true }
+  else return false;
+  GP.hl = ids[Math.max(0, Math.min(ids.length-1, n))]; GP.moved = true; gpPaint(); e.preventDefault(); return true;
+}
+if($('gp')){
+  $('gpGrid').addEventListener('pointerover', e=>{ const b = e.target.closest('.gp-i'); if(b && e.pointerType === 'mouse' && b.dataset.g !== GP.hl){ GP.hl = b.dataset.g; GP.moved = true; gpPaint() } });
+  $('gpGrid').addEventListener('click', e=>{ const b = e.target.closest('.gp-i'); if(b) gpPick(b.dataset.g) });
+  $('gpX').addEventListener('click', gpClose);
+  $('gp').addEventListener('click', e=>{ if(e.target === $('gp')) gpClose() });
+}
 
 }

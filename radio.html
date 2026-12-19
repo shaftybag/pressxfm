@@ -32,6 +32,7 @@
   <div class="wrap">
     <a class="brand" href="/" aria-label="PressX FM home"><span class="ballimg" aria-hidden="true"></span>PressX <b>FM</b></a>
     <div class="nets" id="nets" aria-label="Stations"></div>
+    <div class="lcsw" role="group" aria-label="Listening mode"><button id="swLive" class="on" title="Live radio, mid-song">Live</button><button id="swCustom" title="Pick any song">Custom</button></div>
     <nav><a href="#stations">Stations</a><a href="#how">How it works</a></nav>
   </div>
   <div class="ticker" aria-hidden="true"><div class="tk" id="tk"></div></div>
@@ -210,7 +211,53 @@
 <div class="dock" id="dock">
   <div class="dk-l"><div class="dk-n" id="dkN">PressX FM</div><div class="dk-m" id="dkM"></div><div class="dk-p"><span class="bars" id="dkBars"><i></i><i></i><i></i></span><b id="dkS">Off air</b><span class="dk-sep">|</span><span id="dkT">Pick a game to tune in</span></div><div class="dk-w" id="dkW"></div></div>
   <div class="dk-c"><div class="dk-rail" id="dkRail" aria-label="Stations"></div></div>
-  <div class="dk-r"><button id="dkPrev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5h2v14H6z"/></svg></button><button class="pp" id="dkPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="dkIco"><path d="M7 4v16l13-8z"/></svg></button><button id="dkNext" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM16 5h2v14h-2z"/></svg></button><span class="dk-h"><kbd>←</kbd><kbd>→</kbd> stations</span></div>
+  <div class="dk-r"><button id="dkPrev" aria-label="Previous station"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7zM6 5h2v14H6z"/></svg></button><button class="pp" id="dkPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="dkIco"><path d="M7 4v16l13-8z"/></svg></button><button id="dkNext" aria-label="Next station"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM16 5h2v14h-2z"/></svg></button><span class="dk-h"><kbd>X</kbd> games</span></div>
+</div>
+
+<section class="cu" id="cu" hidden aria-label="Custom player">
+  <div class="cu-top">
+    <div class="cu-tabs" role="tablist"><button id="cuTabSt" class="on" role="tab" aria-selected="true">Station</button><button id="cuTabMix" role="tab" aria-selected="false">My Mixtape <span id="cuMixN" class="cu-badge"></span></button></div>
+    <select id="cuPick" class="cu-pick" aria-label="Pick a station"></select>
+  </div>
+  <div class="cu-main">
+    <div class="cu-left">
+      <div class="cu-head">
+        <div class="cu-art" id="cuArt"></div>
+        <div class="cu-hd"><small id="cuKick"></small><h2 id="cuName"></h2><p id="cuSub"></p></div>
+        <div class="cu-acts"><button class="cu-btn pri" id="cuPlayAll"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Play</button><button class="cu-btn" id="cuShufAll"><svg viewBox="0 0 24 24"><path d="M4 7h3.5c2 0 3.2 1 4.4 2.8l1.8 2.6C15 14.6 16.2 17 18.6 17H20M4 17h3.5c1.5 0 2.5-.6 3.4-1.7M14.8 8.6c.9-1 1.9-1.6 3.8-1.6H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Shuffle</button></div>
+      </div>
+      <div class="cu-colh"><span>#</span><span>Title</span><span>Time</span><span></span></div>
+      <p class="cu-empty" id="cuEmpty" hidden>Tap the heart on any song, from any game, to add it here. Your mixtape is saved in this browser.</p>
+      <ol class="cu-list" id="cuList"></ol>
+    </div>
+    <aside class="cu-right">
+      <h3>Up next</h3>
+      <div class="cu-sub">Playing now</div>
+      <div class="cu-nowr" id="cuNowRow"></div>
+      <div class="cu-sub">Next up</div>
+      <ol class="cu-next" id="cuNext"></ol>
+    </aside>
+  </div>
+  <div class="cu-bar">
+    <div class="cu-ctl">
+      <button id="cuShuf" class="cu-ib" aria-label="Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h3.5c2 0 3.2 1 4.4 2.8l1.8 2.6C15 14.6 16.2 17 18.6 17H20M4 17h3.5c1.5 0 2.5-.6 3.4-1.7M14.8 8.6c.9-1 1.9-1.6 3.8-1.6H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button id="cuBPrev" class="cu-ib" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+      <button id="cuBPlay" class="cu-play" aria-label="Play"><svg viewBox="0 0 24 24" id="cuBIco"><path d="M7 4v16l13-8z"/></svg></button>
+      <button id="cuBNext" class="cu-ib" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+      <button id="cuRep" class="cu-ib" aria-label="Repeat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 11V9a3 3 0 0 1 3-3h11M16 3l3 3-3 3M19 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="cu-np"><div class="cu-bart" id="cuBArt"></div><div class="cu-btx"><b id="cuBT">Pick a song</b><small id="cuBA"></small></div><button id="cuBLike" class="cu-like" hidden aria-label="Add to My Mixtape"></button></div>
+    <div class="cu-seek"><span id="cuT0">0:00</span><input type="range" id="cuSeek" min="0" max="1" value="0" step="1" aria-label="Seek"><span id="cuT1">0:00</span></div>
+    <label class="cu-vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 8.5a5 5 0 0 1 0 7l-1.2-1.2a3.3 3.3 0 0 0 0-4.6z"/></svg><input type="range" id="cuVol" min="0" max="1" step="0.01" value="0.9" aria-label="Volume"></label>
+  </div>
+</section>
+
+<div class="gp" id="gp" hidden>
+  <div class="gp-box" role="dialog" aria-modal="true" aria-labelledby="gpName">
+    <div class="gp-top"><span class="gp-ic" id="gpIcon"></span><div><h2 id="gpName"></h2><p id="gpSub"></p></div><button class="gp-x" id="gpX" aria-label="Close">×</button></div>
+    <div class="gp-grid" id="gpGrid" role="listbox" aria-label="Games"></div>
+    <div class="gp-foot"><b id="gpNow"></b><span>Hold <kbd>X</kbd>, point at a game and let go · or click one · <kbd>Esc</kbd> closes</span></div>
+  </div>
 </div>
 <div class="sb" id="sb" hidden>
   <div class="sbst" id="sbSt"></div>
