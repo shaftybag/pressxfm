@@ -535,6 +535,10 @@ body.series-mvp{background:radial-gradient(70% 60% at 50% 100%,rgba(31,107,58,.5
 body.series-show{background:radial-gradient(70% 60% at 50% 100%,rgba(22,50,92,.6),transparent 70%),#04060a}
 body.series-fight{background:radial-gradient(70% 60% at 50% 100%,rgba(122,14,20,.5),transparent 70%),#080304}
 body.series-thps{background:radial-gradient(70% 60% at 50% 100%,rgba(120,120,130,.35),transparent 70%),#070708}
+.hub-card.t-ncaabb{background:radial-gradient(70% 50% at 50% 100%,rgba(31,78,168,.45),transparent),linear-gradient(160deg,#1f4ea8,#0b1838 70%)}
+.hub-card.t-atv{background:linear-gradient(160deg,#d3541a,#3a1608 70%)}
+body.series-ncaabb{background:radial-gradient(70% 60% at 50% 100%,rgba(31,78,168,.5),transparent 70%),#04060c}
+body.series-atv{background:radial-gradient(70% 60% at 50% 100%,rgba(211,84,26,.45),transparent 70%),#0a0604}
 /* station picker dropdown in the header */
 .nets{position:relative;overflow:visible!important;mask-image:none!important;flex:none!important}
 .net.pick{display:inline-flex;align-items:center;gap:6px}

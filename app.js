@@ -1,12 +1,15 @@
 
 {
 const $ = s => document.getElementById(s);
+const FIFA = !window.SERIES_KEY || window.SERIES_KEY==='fifa';
 const ERAS = {chrome:'The early 2000s', gloss:'The late 2000s', stripe:'The early 2010s', flat:'The late 2010s', volta:'VOLTA street football', retro:'The 90s', fc:'The FC era', wc:'FIFA World Cup'};
-const GAMES = (window.GAME_LIST || []).map(([id,name,short],i)=>{
+if(!FIFA) ERAS.fc = 'The 2020s';
+const eraFromYear = y => { y = +y || 0; return y && y<2000 ? 'retro' : y<=2005 ? 'chrome' : y<=2010 ? 'gloss' : y<=2016 ? 'stripe' : y<=2019 ? 'flat' : 'fc' };
+const GAMES = (window.GAME_LIST || []).map(([id,name,short,year],i)=>{
   const n = +id.replace(/\D/g,'');
-  const era = id.startsWith('wc') ? 'wc' : id.endsWith('v') ? 'volta' : n>=96 ? 'retro' : id.startsWith('fc') ? 'fc' : n<=5 ? 'chrome' : n<=10 ? 'gloss' : n<=16 ? 'stripe' : 'flat';
+  const era = FIFA ? (id.startsWith('wc') ? 'wc' : id.endsWith('v') ? 'volta' : n>=96 ? 'retro' : id.startsWith('fc') ? 'fc' : n<=5 ? 'chrome' : n<=10 ? 'gloss' : n<=16 ? 'stripe' : 'flat') : eraFromYear(year);
   const fixed = window.GAME_COLORS || {};
-  return {id, name, short, era, col: fixed[id] || 'hsl('+((((i-7)*137+200)%360+360)%360)+' 68% 46%)'};
+  return {id, name, short, year: year||0, era, col: fixed[id] || 'hsl('+((((i-7)*137+200)%360+360)%360)+' 68% 46%)'};
 });
 const VOLTA2 = window.GAME_COLORS2 || {};
 const SLOGANS = {f96:'Next Generation Soccer', f97:'FIFA 97, it will blow you away', f98:'For the good of the game', f99:"EA Sports: It's In The Game", f00:"EA Sports: It's In The Game", f01:'Get Out Of The Stands And Into The Action - 90 Minutes Of Pure Adrenaline.', f02:'Dreams Come True', f03:'Be the 12th man.', f04:'Create Brilliance', f05:'A great player needs a great first touch', f06:'You Play, They Obey', f07:'This Is the Season', f08:'Can you FIFA 08?', f09:"Let's FIFA 09", f10:'How big can football get?', f11:'We Are 11', f12:'Love Football. Play Football.', f13:'Join the Clu13', f14:'We are FIFA 14', f15:'Feel the Game', f16:'Play Beautiful', f17:'Football Has Changed', f18:'More Than A Game', f19:'Champions Rise', f20:'The stadium is anywhere', f21:'Win As One', f22:'Powered by Football', f23:"The World's Game", f23v:"The World's Game", fc24:'Football Is Yours', f24v:'Football Is Yours', fc25:'Welcome to the Club', fc26:"The World's Game", fc27:"Welcome to The World's Game"};
@@ -269,7 +272,7 @@ function show(t, a){
   $('cArt').innerHTML = g ? badge(g, 'c') : '';
   $('stName').textContent = g ? g.name : 'PressX FM';
   const n = g ? tracksOf(g.id).length : 0;
-  $('era').textContent = g ? (SLOGANS[g.id] || ERAS[g.era]) : 'Every soundtrack from FIFA 96 to FC 27, live.';
+  $('era').textContent = g ? (SLOGANS[g.id] || ERAS[g.era]) : 'Every soundtrack from '+(window.SERIES_RANGE||'FIFA 96 to FC 27')+', live.';
   $('npTitle').textContent = t; $('npArtist').textContent = a || ' ';
   $('npArt').innerHTML = g ? badge(g, 'n') : '';
   $('sb').hidden = !g;
@@ -545,7 +548,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'
 /* ---------- timeline ---------- */
 const TL = $('tl');
 let tlCur = null, tlAt = null;
-const yLabel = g => g.id.endsWith('v') ? 'V'+g.id.slice(1,3) : g.short;
+const yLabel = g => FIFA && g.id.endsWith('v') ? 'V'+g.id.slice(1,3) : g.short;
 function renderTimeline(){
   const keep = TL.scrollLeft;
   TL.innerHTML = GAMES.map(g=>{
@@ -666,7 +669,17 @@ $('ownDel').addEventListener('click', ()=>{
   say(byId[gid].name+' is back to its badge'); ownSync();
 });
 let FILTER = 'all';
-const ERA_OF = id => /^wc/.test(id) ? 'wc' : /v$/.test(id) ? 'volta' : /^f9/.test(id) ? '90s' : /^f0/.test(id) ? '00s' : /^f1/.test(id) ? '10s' : 'fc';
+const ERA_OF = id => {
+  if(FIFA) return /^wc/.test(id) ? 'wc' : /v$/.test(id) ? 'volta' : /^f9/.test(id) ? '90s' : /^f0/.test(id) ? '00s' : /^f1/.test(id) ? '10s' : 'fc';
+  const y = (byId[id] && byId[id].year) || 0;
+  return y && y<2000 ? '90s' : y<2010 ? '00s' : y<2020 ? '10s' : 'fc';
+};
+if(!FIFA && $('chips')) $('chips').innerHTML = '<button class="chip on" data-f="all">All</button><button class="chip" data-f="90s">90s</button><button class="chip" data-f="00s">2000s</button><button class="chip" data-f="10s">2010s</button><button class="chip" data-f="fc">2020s</button>';
+if(!FIFA){
+  const n = GAMES.length, range = window.SERIES_RANGE || '';
+  const h = document.querySelector('#stations h2'); if(h) h.textContent = n+' games';
+  const how = document.querySelector('#how .c:nth-child(2) p'); if(how) how.textContent = n+' games, from '+range+', playing song by song from YouTube.';
+}
 function srcLabel(id){ const n = tracksOf(id).length; return n ? n+' songs' : multi(id) ? multi(id).length+' songs' : YTL[id] ? (ytList(id).length ? ytList(id).length+' songs' : 'Full OST') : 'No music'; }
 let fxCur = null;
 function renderFixtures(){
@@ -674,7 +687,7 @@ function renderFixtures(){
   $('fxl').innerHTML = list.map(g=>{
     const art = ART.get(g.id), on = g.id===cur;
     const right = on ? '<span class="live'+(playing?'':' paused')+'"><i></i>'+(playing?'LIVE':'PAUSED')+'</span>' : '<span class="rt">'+srcLabel(g.id)+'</span>';
-    return '<li><button class="fxr'+(has(g.id)?'':' empty')+(on?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'"><span class="yr">'+(g.id.endsWith('v')?'V'+g.id.slice(1,3):g.id.startsWith('wc')?'WC'+g.id.slice(2):g.id.replace(/\D/g,''))+'</span><span class="bd">'+(art?'<span class="ph" style="background-image:url(&quot;'+art.url+'&quot;)"></span>':badge(g,'x'+g.id+'-'))+'</span><span class="tx"><span class="nm">'+g.name+'</span><span class="sl">'+(SLOGANS[g.id]||ERAS[g.era])+'</span></span>'+right+'</button></li>';
+    return '<li><button class="fxr'+(has(g.id)?'':' empty')+(on?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'"><span class="yr">'+(FIFA?(g.id.endsWith('v')?'V'+g.id.slice(1,3):g.id.startsWith('wc')?'WC'+g.id.slice(2):g.id.replace(/\D/g,'')):g.short)+'</span><span class="bd">'+(art?'<span class="ph" style="background-image:url(&quot;'+art.url+'&quot;)"></span>':badge(g,'x'+g.id+'-'))+'</span><span class="tx"><span class="nm">'+g.name+'</span><span class="sl">'+(SLOGANS[g.id]||ERAS[g.era])+'</span></span>'+right+'</button></li>';
   }).join('');
   if(cur !== fxCur){ fxCur = cur; requestAnimationFrame(scrollFx) }
 }
