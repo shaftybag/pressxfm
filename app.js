@@ -434,6 +434,17 @@ addEventListener('pointercancel', () => { clearTimeout(holdT); if(holding){ hold
 /* your own background pictures, as a slideshow for each game:
    img/bg-<station code>-1.jpg, -2.jpg ... up to -10 (or .png / .webp). img/bg-<station code>.jpg works for a single picture.
    img/bg-<series>-1.jpg ... is used for any game that has none of its own. While pictures show, the video shrinks to a small player. */
+/* Cover pictures: img/covers/<series>/<game code>.jpg (e.g. img/covers/madden/m05.jpg), or straight in img/covers/.
+   One lookup per game, shared by the game tiles, the X picker and the background. */
+const COVERS = {};
+function coverFind(id){
+  if(!(id in COVERS)) COVERS[id] = (async () => {
+    const sk = window.SERIES_KEY, bases = (sk ? ['/img/covers/'+sk+'/'+id] : []).concat('/img/covers/'+id);
+    for(const b of bases) for(const x of ['jpg','png','webp','jpeg']){ const u = await new Promise(r => { const im = new Image(); im.onload = () => r(im.src); im.onerror = () => r(null); im.src = b+'.'+x }); if(u) return u }
+    return null;
+  })();
+  return COVERS[id];
+}
 const BG = {}, BGEXT = ['jpg','png','webp','jpeg','gif'], BGMAX = 10, BGSHOW = 8000;
 function bgLoad(url){ return new Promise(res => { const im = new Image(); im.onload = () => res(url); im.onerror = () => res(null); im.src = url }) }
 async function bgOne(base){ for(const x of BGEXT){ const u = await bgLoad(base+'.'+x); if(u) return u } return null }
@@ -444,7 +455,7 @@ async function bgSet(name){
 }
 async function bgFind(gid){
   if(BG[gid]) return BG[gid];
-  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await bgOne('/img/covers/'+gid); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
+  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await coverFind(gid); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
   return BG[gid];
 }
 let bgSeq = 0, bgTimer = 0, bgList = [], bgAt = 0, bgFront = 0;
@@ -1234,9 +1245,7 @@ function gpBuild(){
 /* the same cover pictures as the game tiles (img/covers/<code>.jpg/.png/.webp) replace the badges in the picker */
 const GPCOV = {};
 function gpCov(id, done){
-  if(!(id in GPCOV)) GPCOV[id] = new Promise(res => { const xs = ['jpg','png','webp','jpeg']; let i = 0;
-    const next = () => { if(i >= xs.length){ const a = ART.get(id); res(a && a.url || null); return } const im = new Image(); im.onload = () => res(im.src); im.onerror = () => { i++; next() }; im.src = '/img/covers/'+id+'.'+xs[i] };
-    next() });
+  if(!(id in GPCOV)) GPCOV[id] = coverFind(id).then(u => { if(u) return u; const a = ART.get(id); return a && a.url || null });
   GPCOV[id].then(done);
 }
 function gpPaint(){
@@ -1332,10 +1341,7 @@ if($('mcm')){
   /* Station photos: put a picture at img/covers/<game code>.jpg (or .png / .webp) and it fills that game's tile.
      Without one, the tile falls back to a cover found online (if any), then to the year. */
   const COV = {}, COVX = ['jpg','png','webp','jpeg'];
-  function covTry(id, i, done){
-    if(i >= COVX.length){ const a = ART.get(id); done(a && a.url || null); return }
-    const im = new Image(); im.onload = () => done(im.src); im.onerror = () => covTry(id, i+1, done); im.src = '/img/covers/'+id+'.'+COVX[i];
-  }
+  function covTry(id, i, done){ coverFind(id).then(u => { if(u) return done(u); const a = ART.get(id); done(a && a.url || null) }) }
   function covPaint(id){
     const b = $('mcmGrid').querySelector('.mcm-slot[data-g="'+id+'"]'); if(!b) return;
     const u = COV[id] || (ART.get(id) && ART.get(id).url);
