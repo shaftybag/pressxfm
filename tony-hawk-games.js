@@ -11,8 +11,6 @@ window.GAME_LIST = [
   ["t08", "Tony Hawk's Project 8", "P8", 2006],
   ["t09", "Tony Hawk's Proving Ground", "PG", 2007],
   ["t10", "Tony Hawk's Pro Skater HD", "HD", 2012],
-  ["t11", "Tony Hawk's Pro Skater 5", "5", 2015],
-  ["t12", "Tony Hawk's Pro Skater 1+2", "1+2", 2020],
-  ["t13", "Tony Hawk's Pro Skater 3+4", "3+4", 2025]
+  ["t11", "Tony Hawk's Pro Skater 5", "5", 2015]
 ];
 window.GAME_COLORS = {};
