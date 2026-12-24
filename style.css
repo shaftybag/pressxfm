@@ -885,3 +885,15 @@ body.hub{min-height:100vh;background-attachment:scroll!important;background-size
 .mcm-grid.covs .mcm-slot:not(.has-cov) b{margin-bottom:auto}
 .mcm-grid.covs{grid-auto-rows:136px}
 .mcm-grid.covs .mcm-slot,.mcm-slot.has-cov{aspect-ratio:auto;height:100%}
+html.autostart #start{display:none!important}
+
+/* a game with its own picture shows the picture full screen; the YouTube video plays hidden behind it */
+#bgv.has-img .vid{position:absolute!important;inset:0!important;right:auto!important;bottom:auto!important;width:100%!important;height:100%!important;opacity:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;pointer-events:none!important;z-index:0!important}
+#bgv.has-img .bgimg.in{opacity:.38}
+#bgv.has-img .bgimg{filter:saturate(1.1) blur(1.5px);inset:-8px}
+/* show the whole picture: sharp copy fits the screen, a blurred copy fills the empty sides */
+#bgv.has-img .bgimg{filter:none;inset:0;background-size:contain!important;background-position:center;background-repeat:no-repeat;isolation:isolate;animation:none!important}
+#bgv.has-img .bgimg::before{content:"";position:absolute;inset:-40px;z-index:-1;background-image:inherit;background-size:cover;background-position:center;filter:blur(34px) brightness(.55) saturate(1.2)}
+#bgv.has-img .bgimg.in{opacity:.55}
+#bgv.has-img .bgimg{background-size:0 0!important}
+#bgv.has-img .bgimg::after{content:"";position:absolute;inset:0;z-index:1;background-image:inherit;background-size:contain;background-position:center;background-repeat:no-repeat}
