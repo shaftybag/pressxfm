@@ -539,6 +539,8 @@ body.series-thps{background:radial-gradient(70% 60% at 50% 100%,rgba(120,120,130
 .hub-card.t-atv{background:linear-gradient(160deg,#d3541a,#3a1608 70%)}
 body.series-ncaabb{background:radial-gradient(70% 60% at 50% 100%,rgba(31,78,168,.5),transparent 70%),#04060c}
 body.series-atv{background:radial-gradient(70% 60% at 50% 100%,rgba(211,84,26,.45),transparent 70%),#0a0604}
+.hub-card.t-fifastreet{background:repeating-linear-gradient(90deg,rgba(242,194,48,.10) 0 14px,transparent 14px 28px),linear-gradient(160deg,#5a5d63,#161719 70%)}
+body.series-fifastreet{background:radial-gradient(70% 60% at 50% 100%,rgba(242,194,48,.28),transparent 70%),#070708}
 /* station picker dropdown in the header */
 .nets{position:relative;overflow:visible!important;mask-image:none!important;flex:none!important}
 .net.pick{display:inline-flex;align-items:center;gap:6px}
