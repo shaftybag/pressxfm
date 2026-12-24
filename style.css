@@ -916,3 +916,7 @@ html.autostart #start{display:none!important}
 /* cover pictures in the X picker */
 .gp-i.has-cov .gp-b{display:block;width:64px;height:86px;border-radius:8px;background:center/cover no-repeat;box-shadow:0 6px 16px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15)}
 .gp-i.has-cov .gp-b>*{display:none}
+/* the cover says which game it is, so no label on photo tiles */
+.mcm-slot.has-cov span{display:none}
+.mcm-slot.has-cov::after{display:none}
+.mcm-slot.has-cov.on{box-shadow:0 0 0 3px #fff,0 12px 30px color-mix(in srgb,var(--c) 40%,transparent)}
