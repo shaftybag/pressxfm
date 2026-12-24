@@ -37,7 +37,6 @@ const TITLES = {
   fc25: ['EA Sports FC 25', 'EA SPORTS FC 25'],
   fc26: ['EA Sports FC 26', 'EA SPORTS FC 26'],
   fc27: ['EA Sports FC 27', 'EA SPORTS FC 27'],
-  wc98: ['World Cup 98', 'FIFA World Cup 98', 'World Cup 98: France'],
   wc02: ['2002 FIFA World Cup', 'FIFA World Cup 2002'],
   wc06: ['2006 FIFA World Cup', 'FIFA World Cup: Germany 2006', '2006 FIFA World Cup Germany'],
   wc10: ['2010 FIFA World Cup South Africa', '2010 FIFA World Cup'],

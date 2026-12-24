@@ -27,7 +27,7 @@ window.SERIES_LIVE = k => (SERIES_LIST[k].files || []).length > 0;
   // Home page: build the station tiles
   if($('hubGrid')){
     $('hubGrid').innerHTML = keys.map(k => { const S = SERIES_LIST[k], live = SERIES_LIVE(k);
-      return '<a class="hub-card t-'+S.theme+(live?'':' soon')+'" href="/'+k+'/"><span class="hb-icon">'+S.icon+'</span><span class="hb-tx"><span class="hb-n">'+S.name+'</span><span class="hb-d">'+S.desc+'</span><span class="hb-s">'+(live ? '<i></i>'+(k==='fifa'?'42 stations · ':'')+'Live' : 'Coming soon')+'</span></span></a>' }).join('');
+      return '<a class="hub-card t-'+S.theme+(live?'':' soon')+'" href="/'+k+'/"><span class="hb-icon">'+S.icon+'</span><span class="hb-tx"><span class="hb-n">'+S.name+'</span><span class="hb-d">'+S.desc+'</span><span class="hb-s">'+(live ? '<i></i>'+(k==='fifa'?'41 stations · ':'')+'Live' : 'Coming soon')+'</span></span></a>' }).join('');
     const live = keys.filter(SERIES_LIVE).length;
     if($('hubCount')) $('hubCount').textContent = live+' series on air now';
     if($('hubSlots')) $('hubSlots').textContent = keys.length+' CARDS';
