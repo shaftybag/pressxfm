@@ -13,4 +13,4 @@ MeNxjMNHYp4|3:33|The Junior Varsity - Get Comfortable
 nJvaAmolcn4|3:46|Waterdown - Repeater`,
   cb02: `5NY9sC2WRcw|3:13|The Suits XL - Play`
 };
-const ABOUT = {"cb01": {"y": "January 17, 2006", "p": "", "c": [], "n": ["10 songs with an official YouTube upload"], "m": ""}, "cb02": {"y": "February 6, 2007", "p": "", "c": [], "n": ["1 songs with an official YouTube upload"], "m": ""}};
+const ABOUT = {"cb01": {"y": "January 17, 2006", "p": "PlayStation 2, Xbox", "c": [], "n": ["College baseball after MVP lost the MLB licence"], "m": ""}, "cb02": {"y": "February 6, 2007", "p": "PlayStation 2, Xbox", "c": [], "n": ["Last game in the MVP series"], "m": ""}};

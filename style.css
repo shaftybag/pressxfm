@@ -920,3 +920,5 @@ html.autostart #start{display:none!important}
 .mcm-slot.has-cov span{display:none}
 .mcm-slot.has-cov::after{display:none}
 .mcm-slot.has-cov.on{box-shadow:0 0 0 3px #fff,0 12px 30px color-mix(in srgb,var(--c) 40%,transparent)}
+/* removed sections: the station tile rail ("41 stations") and "Station pictures" */
+#stations,.picsec{display:none!important}

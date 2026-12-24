@@ -40,4 +40,4 @@ sYbkKR-Cr2c|3:19|JR Ewing - Time to Get Dirty
 9zpG6jvkQtQ|3:32|Bishop Lamont - I Am a Soldier
 jhSqXMf5y8g|3:19|Planet Asia - Move`
 };
-const ABOUT = {"v01": {"y": "March 11, 2003", "p": "", "c": [], "n": ["14 songs with an official YouTube upload"], "m": ""}, "v02": {"y": "March 9, 2004", "p": "", "c": [], "n": ["11 songs with an official YouTube upload"], "m": ""}, "v03": {"y": "February 22, 2005", "p": "", "c": [], "n": ["13 songs with an official YouTube upload"], "m": ""}};
+const ABOUT = {"v01": {"y": "March 11, 2003", "p": "PC, PlayStation 2, Xbox, GameCube", "c": [], "n": ["Pitching meter and Hitter's Eye", "Replaced EA's Triple Play series"], "m": ""}, "v02": {"y": "March 9, 2004", "p": "PC, PlayStation 2, Xbox, GameCube", "c": ["Dontrelle Willis"], "n": ["Minor league teams in Dynasty mode"], "m": ""}, "v03": {"y": "February 22, 2005", "p": "PC, PlayStation 2, Xbox, GameCube, PSP", "c": ["Manny Ramírez"], "n": ["Owner Mode", "Last MVP before 2K's exclusive MLB licence"], "m": ""}};
