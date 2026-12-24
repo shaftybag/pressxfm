@@ -1241,21 +1241,47 @@ if($('gp')){
 /* ---------- Memory Card home screen: now playing on the left, this series' games as save slots on the right ---------- */
 if($('mcm')){
   const EQN = 22;
-  $('mcmEq').innerHTML = Array.from({length:EQN}, (_,i) => '<span style="--h:'+(35+((i*37)%60))+'%;--d:'+((i%5)*.15)+'s"></span>').join('');
+  $('mcmEq').innerHTML = Array.from({length:EQN}, () => '<span></span>').join('');
+  /* Beat beams: YouTube won't let the page hear its audio, so the beams play a drum groove
+     (kick, snare on 2 and 4, hi-hats) at a tempo picked per song and locked to the song's clock,
+     so they freeze on pause and stay in step after a seek. */
+  const EQB = [...$('mcmEq').children], EQV = new Float32Array(EQN).fill(.15);
+  const EQCALM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let eqSong = '', eqBpm = 120, eqOff = 0, eqT = 0, eqAt = 0;
+  function eqHash(str){ let h = 2166136261; for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+  function eqFrame(now){
+    requestAnimationFrame(eqFrame);
+    const on = $('mcmEq').classList.contains('on');
+    const song = $('npTitle').textContent + '|' + $('npArtist').textContent;
+    if(song !== eqSong){ eqSong = song; const h = eqHash(song); eqBpm = 92 + (h % 37); eqOff = ((h >>> 8) % 1000) / 1000 }
+    if(now - eqAt > 250){ eqAt = now; let c = null; try{ c = player && player.getCurrentTime ? player.getCurrentTime() : null }catch(e){} if(c != null) eqT = c; eqT0 = now }
+    const t = eqT + (on ? (now - eqT0) / 1000 : 0);
+    const beats = t * eqBpm / 60 + eqOff, b = beats % 1, bar = Math.floor(beats) % 4, e8 = (beats * 2) % 1;
+    const kick = Math.exp(-b * 6), snare = (bar === 1 || bar === 3) ? Math.exp(-b * 7) : 0, hat = Math.exp(-e8 * 10);
+    for(let i = 0; i < EQN; i++){
+      const f = i / (EQN - 1), lo = Math.max(0, 1 - f * 2.4), mid = Math.max(0, 1 - Math.abs(f - .45) * 3.2), hi = Math.max(0, (f - .55) * 2.2);
+      const wob = .5 + .5 * Math.sin(t * (2.1 + (i * 7 % 5) * .9) + i * 1.7);
+      let target = on && !EQCALM ? .1 + 1.05 * kick * lo + .85 * snare * mid + .65 * hat * hi + .2 * wob * (.4 + mid) : (EQCALM && on ? .55 : .15);
+      target = Math.min(1, target);
+      EQV[i] += (target - EQV[i]) * (target > EQV[i] ? .55 : .14);
+      EQB[i].style.transform = 'scaleY(' + EQV[i].toFixed(3) + ')';
+    }
+  }
+  let eqT0 = 0; requestAnimationFrame(eqFrame);
   const S = (window.SERIES_LIST||{})[window.SERIES_KEY] || {};
   $('mcmSer').textContent = '· '+(S.name || window.SERIES_NAME || '');
   $('mcmSlots').textContent = GAMES.length+(GAMES.length===1?' SLOT':' SLOTS');
-  $('mcmAll').textContent = 'Hold X for all '+GAMES.length;
-  $('mcmAll').addEventListener('click', () => gpOpen());
+  $('mcmAll').textContent = 'Shuffle a game';
+  $('mcmAll').addEventListener('click', () => { const opts = GAMES.filter(g => g.id !== cur && (YTV[g.id]||[]).length); if(!opts.length) return; if(!started){ started = true; $('start').hidden = true; ctx() } tune(opts[Math.floor(Math.random()*opts.length)].id) });
   const SLK = Object.keys(window.SERIES_LIST||{}).filter(k => k !== window.SERIES_KEY && window.SERIES_LIVE && SERIES_LIVE(k));
   $('mcmChips').innerHTML = SLK.slice(0, 6).map(k => '<a class="mcm-chip" href="/'+k+'/"><i>'+(SERIES_LIST[k].icon||'')+'</i>'+esc(SERIES_LIST[k].name)+'</a>').join('') + (SLK.length > 6 ? '<a class="mcm-chip more" href="/">+ '+(SLK.length-6)+' more</a>' : '');
   let mcmGid = undefined;
   function mcmGrid(){
     if(mcmGid === cur) return; mcmGid = cur;
-    const n = GAMES.length, at = Math.max(0, GAMES.findIndex(g => g.id === cur)), show = Math.min(8, n);
-    let start = Math.max(0, Math.min(n - show, at - 4));
-    const list = GAMES.slice(start, start + show);
+    const list = GAMES;
     $('mcmGrid').innerHTML = list.map(g => '<button type="button" class="mcm-slot'+(g.id===cur?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'" aria-label="'+esc(g.name)+(g.id===cur?', playing':'')+'"><b>'+esc(yLabel(g))+'</b><span>'+esc(g.name)+(g.id===cur?' · on':'')+'</span></button>').join('');
+    const on = $('mcmGrid').querySelector('.mcm-slot.on');
+    if(on){ const gr = $('mcmGrid'); gr.scrollTop = Math.max(0, on.offsetTop - gr.offsetTop - (gr.clientHeight - on.offsetHeight) / 2) }
     const g = byId[cur];
     $('mcmInfo').textContent = g ? ((YTV[g.id]||[]).length ? (YTV[g.id]||[]).length+' songs · live, mid-song' : 'Live, mid-song') : 'Pick a game to tune in';
   }
