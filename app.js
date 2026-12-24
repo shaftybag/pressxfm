@@ -486,6 +486,17 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { const k = e.key.toLowerCase(); if(k==='q') closeOv(true); if(k==='x') gpXUp() });
 $('start').addEventListener('click', kickoff);
+/* Coming from another PressX page (home page, series bar, another station): skip the start screen and go
+   straight to music. If the browser blocks sound anyway, the start screen comes back for one tap. */
+try{
+  const fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
+  if(fromHere && $('start') && !$('start').hidden){
+    setTimeout(() => {
+      if(started) return; kickoff();
+      setTimeout(() => { if(!playing && started && mode === 'yt'){ started = false; $('start').hidden = false } }, 3500);
+    }, 600);
+  }
+}catch(e){}
 
 if('mediaSession' in navigator){
   try{
@@ -1280,11 +1291,33 @@ if($('mcm')){
     if(mcmGid === cur) return; mcmGid = cur;
     const list = GAMES;
     $('mcmGrid').innerHTML = list.map(g => '<button type="button" class="mcm-slot'+(g.id===cur?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'" aria-label="'+esc(g.name)+(g.id===cur?', playing':'')+'"><b>'+esc(yLabel(g))+'</b><span>'+esc(g.name)+(g.id===cur?' · on':'')+'</span></button>').join('');
+    mcmCovers();
     const on = $('mcmGrid').querySelector('.mcm-slot.on');
     if(on){ const gr = $('mcmGrid'); gr.scrollTop = Math.max(0, on.offsetTop - gr.offsetTop - (gr.clientHeight - on.offsetHeight) / 2) }
     const g = byId[cur];
     $('mcmInfo').textContent = g ? ((YTV[g.id]||[]).length ? (YTV[g.id]||[]).length+' songs · live, mid-song' : 'Live, mid-song') : 'Pick a game to tune in';
   }
+  /* Station photos: put a picture at img/covers/<game code>.jpg (or .png / .webp) and it fills that game's tile.
+     Without one, the tile falls back to a cover found online (if any), then to the year. */
+  const COV = {}, COVX = ['jpg','png','webp','jpeg'];
+  function covTry(id, i, done){
+    if(i >= COVX.length){ const a = ART.get(id); done(a && a.url || null); return }
+    const im = new Image(); im.onload = () => done(im.src); im.onerror = () => covTry(id, i+1, done); im.src = '/img/covers/'+id+'.'+COVX[i];
+  }
+  function covPaint(id){
+    const b = $('mcmGrid').querySelector('.mcm-slot[data-g="'+id+'"]'); if(!b) return;
+    const u = COV[id] || (ART.get(id) && ART.get(id).url);
+    b.classList.toggle('has-cov', !!u);
+    b.style.setProperty('--cov', u ? 'url("'+u+'")' : 'none');
+    $('mcmGrid').classList.toggle('covs', !!$('mcmGrid').querySelector('.has-cov'));
+  }
+  function mcmCovers(){
+    GAMES.forEach(g => {
+      if(g.id in COV){ covPaint(g.id); return }
+      COV[g.id] = null; covTry(g.id, 0, u => { COV[g.id] = u; covPaint(g.id) });
+    });
+  }
+  setInterval(() => GAMES.forEach(g => { if(!COV[g.id] && ART.get(g.id)) covPaint(g.id) }), 3000);
   $('mcmGrid').addEventListener('click', e => { const b = e.target.closest('.mcm-slot'); if(b){ if(!started){ started = true; $('start').hidden = true; ctx() } tune(b.dataset.g) } });
   function mcmPaint(){
     const g = cur && byId[cur];

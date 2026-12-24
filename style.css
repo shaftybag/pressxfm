@@ -871,3 +871,17 @@ body.hub{min-height:100vh;background-attachment:scroll!important;background-size
 .mcm-slot{min-height:68px;padding:9px 11px;border-radius:14px;gap:6px}
 .mcm-slot b{font-size:19px}
 .mcm-slot span{font-size:11.5px;-webkit-line-clamp:1}
+
+/* station photos on the tiles */
+.mcm-slot{position:relative;overflow:hidden;isolation:isolate}
+.mcm-slot.has-cov{min-height:0;aspect-ratio:3/4;justify-content:flex-end;padding:8px 9px;border-color:rgba(255,255,255,.14)}
+.mcm-slot.has-cov::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--cov) center/cover no-repeat;transition:transform .25s}
+.mcm-slot.has-cov::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(8,10,24,0) 45%,rgba(8,10,24,.88))}
+.mcm-slot.has-cov b{display:none}
+.mcm-slot.has-cov span{color:#fff;font-size:11px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.mcm-slot.has-cov:hover::before{transform:scale(1.06)}
+.mcm-slot.has-cov.on{border-color:#fff}
+.mcm-grid.covs .mcm-slot{min-height:0;aspect-ratio:3/4;justify-content:flex-end}
+.mcm-grid.covs .mcm-slot:not(.has-cov) b{margin-bottom:auto}
+.mcm-grid.covs{grid-auto-rows:136px}
+.mcm-grid.covs .mcm-slot,.mcm-slot.has-cov{aspect-ratio:auto;height:100%}
