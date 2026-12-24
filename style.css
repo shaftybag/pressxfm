@@ -901,3 +901,10 @@ html.autostart #start{display:none!important}
 /* animated background video */
 #bgv .bganim{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0a0f1f;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
 #bgv .bganim.in{opacity:.6}
+/* keep the whole picture/animation on the left, behind the song title, so it isn't hidden by the games card */
+@media (min-width:1001px){
+  #bgv.has-img .bgimg::after{background-position:left center;left:clamp(0px,3vw,60px)}
+  #bgv .bganim{object-position:left center;left:clamp(0px,3vw,60px)}
+  #bgv.has-img .bgimg.in{opacity:.7}
+  #bgv .bganim.in{opacity:.75}
+}
