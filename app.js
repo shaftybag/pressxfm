@@ -1229,6 +1229,15 @@ function gpBuild(){
   $('gpName').textContent = (S.name || window.SERIES_NAME || '') + ' Radio';
   $('gpSub').textContent = GAMES.length+' stations · '+(S.range || window.SERIES_RANGE || '');
   $('gpGrid').innerHTML = GAMES.map(g=>'<button class="gp-i" data-g="'+g.id+'" role="option" aria-label="'+esc(g.name)+'"><span class="gp-b">'+badge(g,'gp'+g.id+'-')+'</span><span class="gp-n">'+esc(g.name)+'</span></button>').join('');
+  GAMES.forEach(g => gpCov(g.id, u => { const b = $('gpGrid').querySelector('.gp-i[data-g="'+g.id+'"]'); if(!b || !u) return; b.classList.add('has-cov'); b.querySelector('.gp-b').style.backgroundImage = 'url("'+u+'")' }));
+}
+/* the same cover pictures as the game tiles (img/covers/<code>.jpg/.png/.webp) replace the badges in the picker */
+const GPCOV = {};
+function gpCov(id, done){
+  if(!(id in GPCOV)) GPCOV[id] = new Promise(res => { const xs = ['jpg','png','webp','jpeg']; let i = 0;
+    const next = () => { if(i >= xs.length){ const a = ART.get(id); res(a && a.url || null); return } const im = new Image(); im.onload = () => res(im.src); im.onerror = () => { i++; next() }; im.src = '/img/covers/'+id+'.'+xs[i] };
+    next() });
+  GPCOV[id].then(done);
 }
 function gpPaint(){
   $('gpGrid').querySelectorAll('.gp-i').forEach(b=>{ const id = b.dataset.g; b.classList.toggle('hl', id===GP.hl); b.classList.toggle('on', id===cur || (CU.open && id===CU.gid)); b.setAttribute('aria-selected', id===GP.hl) });
