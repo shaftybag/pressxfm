@@ -908,3 +908,7 @@ html.autostart #start{display:none!important}
   #bgv.has-img .bgimg.in{opacity:.7}
   #bgv .bganim.in{opacity:.75}
 }
+@media (min-width:1001px){
+  #bgv.has-img .bgimg::after{background-position:28% center;left:0}
+  #bgv .bganim{object-position:28% center;left:0}
+}
