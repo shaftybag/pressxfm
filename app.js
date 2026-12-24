@@ -217,7 +217,7 @@ function theme(){
 }
 async function tune(gid, quiet){
   const seq = ++tuneSeq;
-  cur = gid; ls('fifa-radio-station', gid); theme(); render();
+  cur = gid; ls('fifa-radio-station', gid); theme(); setBg(gid); render();
   if(!quiet) crackle();
   const g = byId[gid];
   if(!tracksOf(gid).length){
@@ -431,11 +431,45 @@ addEventListener('pointerup', () => { clearTimeout(holdT); if(holding){ holding 
 addEventListener('pointercancel', () => { clearTimeout(holdT); if(holding){ holding = false; closeOv(false) } });
 
 /* ---------- keys ---------- */
+/* your own background pictures, as a slideshow for each game:
+   img/bg-<station code>-1.jpg, -2.jpg ... up to -10 (or .png / .webp). img/bg-<station code>.jpg works for a single picture.
+   img/bg-<series>-1.jpg ... is used for any game that has none of its own. While pictures show, the video shrinks to a small player. */
+const BG = {}, BGEXT = ['jpg','png','webp','jpeg'], BGMAX = 10, BGSHOW = 8000;
+function bgLoad(url){ return new Promise(res => { const im = new Image(); im.onload = () => res(url); im.onerror = () => res(null); im.src = url }) }
+async function bgOne(base){ for(const x of BGEXT){ const u = await bgLoad(base+'.'+x); if(u) return u } return null }
+async function bgSet(name){
+  const out = [], solo = await bgOne('/img/bg-'+name); if(solo) out.push(solo);
+  for(let n=1; n<=BGMAX; n++){ const u = await bgOne('/img/bg-'+name+'-'+n); if(!u) break; out.push(u) }
+  return out;
+}
+async function bgFind(gid){
+  if(BG[gid]) return BG[gid];
+  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
+  return BG[gid];
+}
+let bgSeq = 0, bgTimer = 0, bgList = [], bgAt = 0, bgFront = 0;
+function bgShow(url){
+  const els = [$('bgImg'), $('bgImg2')], nxt = els[1-bgFront], old = els[bgFront];
+  nxt.style.backgroundImage = 'url("'+url+'")'; nxt.classList.remove('in','kb'); void nxt.offsetWidth;
+  nxt.classList.add('in','kb'); old.classList.remove('in'); bgFront = 1-bgFront;
+}
+async function setBg(gid){
+  const seq = ++bgSeq; clearInterval(bgTimer);
+  const list = gid ? await bgFind(gid) : [];
+  if(seq !== bgSeq) return;
+  bgList = list; $('bgv').classList.toggle('has-img', list.length > 0);
+  if(!list.length){ $('bgImg').classList.remove('in'); $('bgImg2').classList.remove('in'); return }
+  bgAt = Math.floor(Math.random()*list.length); bgShow(list[bgAt]);
+  if(list.length > 1) bgTimer = setInterval(() => {
+    if(document.hidden) return;
+    bgAt = (bgAt + 1) % bgList.length; bgShow(bgList[bgAt]);
+  }, BGSHOW);
+}
 function kickoff(){
   if(started) return; started = true; $('start').hidden = true; ctx();
   const last = ls('fifa-radio-station');
   if(last && byId[last] && has(last)) tune(last);
-  else if(!LIB.size && !Object.keys(YTL).length) say('Add YouTube links or your music below to get started');
+  else { const opts = GAMES.filter(g => has(g.id)); if(opts.length) tune(opts[Math.floor(Math.random()*opts.length)].id); else say('Press X to pick a game') }
 }
 addEventListener('keydown', e => {
   if(!started){ kickoff(); e.preventDefault(); return }
@@ -629,6 +663,7 @@ $('dkRail').addEventListener('wheel', e=>{ if(Math.abs(e.deltaY) > Math.abs(e.de
 $('dkPlay').addEventListener('click', ()=>togglePlay());
 $('dkPrev').addEventListener('click', ()=>step(-1));
 $('dkNext').addEventListener('click', ()=>step(1));
+for(const id of ['bgImg','bgImg2']){ const bi = document.createElement('div'); bi.id = id; bi.className = 'bgimg'; $('bgv').appendChild(bi) }
 $('bgv').appendChild($('vidBox'));
 $('hmid').appendChild($('tlw'));
 /* keep the timeline and the bottom icons moving together */
@@ -1201,6 +1236,47 @@ if($('gp')){
   $('gpGrid').addEventListener('click', e=>{ const b = e.target.closest('.gp-i'); if(b) gpPick(b.dataset.g) });
   $('gpX').addEventListener('click', gpClose);
   $('gp').addEventListener('click', e=>{ if(e.target === $('gp')) gpClose() });
+}
+
+/* ---------- Memory Card home screen: now playing on the left, this series' games as save slots on the right ---------- */
+if($('mcm')){
+  const EQN = 22;
+  $('mcmEq').innerHTML = Array.from({length:EQN}, (_,i) => '<span style="--h:'+(35+((i*37)%60))+'%;--d:'+((i%5)*.15)+'s"></span>').join('');
+  const S = (window.SERIES_LIST||{})[window.SERIES_KEY] || {};
+  $('mcmSer').textContent = '· '+(S.name || window.SERIES_NAME || '');
+  $('mcmSlots').textContent = GAMES.length+(GAMES.length===1?' SLOT':' SLOTS');
+  $('mcmAll').textContent = 'Hold X for all '+GAMES.length;
+  $('mcmAll').addEventListener('click', () => gpOpen());
+  const SLK = Object.keys(window.SERIES_LIST||{}).filter(k => k !== window.SERIES_KEY && window.SERIES_LIVE && SERIES_LIVE(k));
+  $('mcmChips').innerHTML = SLK.slice(0, 6).map(k => '<a class="mcm-chip" href="/'+k+'/"><i>'+(SERIES_LIST[k].icon||'')+'</i>'+esc(SERIES_LIST[k].name)+'</a>').join('') + (SLK.length > 6 ? '<a class="mcm-chip more" href="/">+ '+(SLK.length-6)+' more</a>' : '');
+  let mcmGid = undefined;
+  function mcmGrid(){
+    if(mcmGid === cur) return; mcmGid = cur;
+    const n = GAMES.length, at = Math.max(0, GAMES.findIndex(g => g.id === cur)), show = Math.min(8, n);
+    let start = Math.max(0, Math.min(n - show, at - 4));
+    const list = GAMES.slice(start, start + show);
+    $('mcmGrid').innerHTML = list.map(g => '<button type="button" class="mcm-slot'+(g.id===cur?' on':'')+'" data-g="'+g.id+'" style="--c:'+g.col+'" aria-label="'+esc(g.name)+(g.id===cur?', playing':'')+'"><b>'+esc(yLabel(g))+'</b><span>'+esc(g.name)+(g.id===cur?' · on':'')+'</span></button>').join('');
+    const g = byId[cur];
+    $('mcmInfo').textContent = g ? ((YTV[g.id]||[]).length ? (YTV[g.id]||[]).length+' songs · live, mid-song' : 'Live, mid-song') : 'Pick a game to tune in';
+  }
+  $('mcmGrid').addEventListener('click', e => { const b = e.target.closest('.mcm-slot'); if(b){ if(!started){ started = true; $('start').hidden = true; ctx() } tune(b.dataset.g) } });
+  function mcmPaint(){
+    const g = cur && byId[cur];
+    const t = $('npTitle').textContent, a = $('npArtist').textContent;
+    const on = !!g && t && t !== 'Nothing playing';
+    $('mcmEye').textContent = g ? (playing ? 'Live now · ' : 'Paused · ')+g.name : (started ? 'Press X to pick a game' : 'Press X to start');
+    $('mcmDot').className = g && playing ? 'live' : '';
+    if($('mcmTitle').textContent !== (on ? t : 'PressX FM')) $('mcmTitle').textContent = on ? t : 'PressX FM';
+    $('mcmArtist').textContent = on ? a : 'Every '+(S.name || '')+' soundtrack, live';
+    $('mcmCur').textContent = $('npCur').textContent; $('mcmDur').textContent = $('npDur').textContent;
+    $('mcmBar').style.width = $('npBar').style.width || '0';
+    $('mcmEq').classList.toggle('on', !!g && playing);
+    let nx = null; try{ const vl = cur && multi(cur); if(vl && mode==='yt') nx = vl[(ytIdx+1) % vl.length] }catch(e){}
+    $('mcmNextBox').hidden = !nx;
+    if(nx){ $('mcmNextA').textContent = nx.artist || nx.title; $('mcmNextT').textContent = nx.artist ? nx.title : '' }
+    mcmGrid();
+  }
+  setInterval(mcmPaint, 500); mcmPaint();
 }
 
 }

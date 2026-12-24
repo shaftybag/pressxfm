@@ -11,9 +11,9 @@
 <link rel="dns-prefetch" href="https://googlevideo.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,200;0,300;0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,200;0,300;0,600;0,700;0,800;1,700;1,800;1,900&family=Barlow:wght@400;500;600;700&family=Inter:wght@200;300;400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="/img/pressx.png">
+<link rel="icon" href="/pressx.png">
 </head>
 <body>
 
@@ -42,6 +42,22 @@
 <section class="soonbox" id="soonbox" hidden><h1 id="soonH"></h1><p>This station is coming soon, with every soundtrack, live, just like FIFA Radio.</p><div class="soonbtns"><a class="hub-btn" href="/fifa/">Listen to FIFA Radio</a><a class="hub-btn ghost" href="/">All stations</a></div></section>
 <section class="hero">
   <div id="bgv"></div>
+  <div class="mcm" id="mcm">
+    <section class="mcm-now" aria-live="polite">
+      <div class="mcm-eye"><i id="mcmDot"></i><span id="mcmEye">Press X to start</span></div>
+      <h1 class="mcm-title" id="mcmTitle">PressX FM</h1>
+      <div class="mcm-artist" id="mcmArtist">Every sports game soundtrack, live</div>
+      <div class="mcm-prog"><span id="mcmCur">0:00</span><div class="mcm-bar"><i id="mcmBar"></i></div><span id="mcmDur">0:00</span></div>
+      <div class="mcm-eq" id="mcmEq" aria-hidden="true"></div>
+      <div class="mcm-next" id="mcmNextBox" hidden><span class="mcm-k">Up next</span><b id="mcmNextA"></b><span id="mcmNextT"></span></div>
+    </section>
+    <section class="mcm-card" aria-label="Games">
+      <div class="mcm-ch"><div class="mcm-h"><b>Save data</b> <span id="mcmSer"></span></div><div class="mcm-slots" id="mcmSlots"></div></div>
+      <div class="mcm-grid" id="mcmGrid"></div>
+      <div class="mcm-cf"><span id="mcmInfo"></span><button type="button" class="mcm-all" id="mcmAll"></button></div>
+      <div class="mcm-other"><div class="mcm-k">Other memory cards</div><div class="mcm-chips" id="mcmChips"></div></div>
+    </section>
+  </div>
   <div class="hmid" id="hmid"></div>
   <div class="hcap" id="hcap" style="display:none"><h1>PressX FM</h1><p>Pick a game below to tune in</p></div>
   <div class="wrap">
