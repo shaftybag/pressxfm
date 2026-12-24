@@ -434,7 +434,7 @@ addEventListener('pointercancel', () => { clearTimeout(holdT); if(holding){ hold
 /* your own background pictures, as a slideshow for each game:
    img/bg-<station code>-1.jpg, -2.jpg ... up to -10 (or .png / .webp). img/bg-<station code>.jpg works for a single picture.
    img/bg-<series>-1.jpg ... is used for any game that has none of its own. While pictures show, the video shrinks to a small player. */
-const BG = {}, BGEXT = ['jpg','png','webp','jpeg'], BGMAX = 10, BGSHOW = 8000;
+const BG = {}, BGEXT = ['jpg','png','webp','jpeg','gif'], BGMAX = 10, BGSHOW = 8000;
 function bgLoad(url){ return new Promise(res => { const im = new Image(); im.onload = () => res(url); im.onerror = () => res(null); im.src = url }) }
 async function bgOne(base){ for(const x of BGEXT){ const u = await bgLoad(base+'.'+x); if(u) return u } return null }
 async function bgSet(name){
@@ -444,7 +444,7 @@ async function bgSet(name){
 }
 async function bgFind(gid){
   if(BG[gid]) return BG[gid];
-  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
+  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await bgOne('/img/covers/'+gid); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
   return BG[gid];
 }
 let bgSeq = 0, bgTimer = 0, bgList = [], bgAt = 0, bgFront = 0;
@@ -453,8 +453,29 @@ function bgShow(url){
   nxt.style.backgroundImage = 'url("'+url+'")'; nxt.classList.remove('in','kb'); void nxt.offsetWidth;
   nxt.classList.add('in','kb'); old.classList.remove('in'); bgFront = 1-bgFront;
 }
+/* Animated backgrounds: a looping video at img/anim/<game code>.mp4 (or .webm) plays behind everything,
+   silent, in place of the pictures. */
+const ANIM = {};
+function animFind(gid){
+  if(!(gid in ANIM)) ANIM[gid] = (async () => {
+    for(const x of ['mp4','webm']){ try{ const r = await fetch('/img/anim/'+gid+'.'+x, {method:'HEAD'}); if(r.ok && !/text\/html/.test(r.headers.get('content-type')||'')) return '/img/anim/'+gid+'.'+x }catch(e){} }
+    return null;
+  })();
+  return ANIM[gid];
+}
+function animShow(url){
+  const v = $('bgAnim'); if(!v) return;
+  if(!url){ v.classList.remove('in'); v.pause(); v.removeAttribute('src'); v.load(); return }
+  if(v.getAttribute('src') !== url){ v.src = url; }
+  v.muted = true; const p = v.play(); if(p && p.catch) p.catch(()=>{});
+  v.classList.add('in');
+}
 async function setBg(gid){
   const seq = ++bgSeq; clearInterval(bgTimer);
+  const anim = gid ? await animFind(gid) : null;
+  if(seq !== bgSeq) return;
+  if(anim){ animShow(anim); bgList = []; $('bgImg').classList.remove('in'); $('bgImg2').classList.remove('in'); $('bgv').classList.add('has-img'); return }
+  animShow(null);
   const list = gid ? await bgFind(gid) : [];
   if(seq !== bgSeq) return;
   bgList = list; $('bgv').classList.toggle('has-img', list.length > 0);
@@ -491,11 +512,12 @@ $('start').addEventListener('click', kickoff);
 try{
   const fromHere = document.referrer && new URL(document.referrer).origin === location.origin;
   if(fromHere && $('start') && !$('start').hidden){
+    $('start').hidden = true;
     setTimeout(() => {
       if(started) return; kickoff();
-      setTimeout(() => { if(!playing && started && mode === 'yt'){ started = false; $('start').hidden = false } }, 3500);
-    }, 600);
-  }
+      setTimeout(() => { if(!playing && started && mode === 'yt'){ started = false; document.documentElement.classList.remove('autostart'); $('start').hidden = false } }, 3500);
+    }, 0);
+  } else document.documentElement.classList.remove('autostart');
 }catch(e){}
 
 if('mediaSession' in navigator){
@@ -675,6 +697,7 @@ $('dkPlay').addEventListener('click', ()=>togglePlay());
 $('dkPrev').addEventListener('click', ()=>step(-1));
 $('dkNext').addEventListener('click', ()=>step(1));
 for(const id of ['bgImg','bgImg2']){ const bi = document.createElement('div'); bi.id = id; bi.className = 'bgimg'; $('bgv').appendChild(bi) }
+{ const av = document.createElement('video'); av.id = 'bgAnim'; av.className = 'bganim'; av.muted = true; av.loop = true; av.playsInline = true; av.setAttribute('playsinline',''); av.setAttribute('aria-hidden','true'); $('bgv').appendChild(av) }
 $('bgv').appendChild($('vidBox'));
 $('hmid').appendChild($('tlw'));
 /* keep the timeline and the bottom icons moving together */
