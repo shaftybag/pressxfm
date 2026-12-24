@@ -224,9 +224,9 @@ const CACHE = {};  // one cached answer per station page
 
 async function getToken() {
   if (token && Date.now() < tokenExp) return token;
-  const id = process.env.TWITCH_CLIENT_ID, secret = process.env.TWITCH_CLIENT_SECRET;
+  const id = String(process.env.TWITCH_CLIENT_ID).trim(), secret = String(process.env.TWITCH_CLIENT_SECRET).trim();
   const r = await fetch(`https://id.twitch.tv/oauth2/token?client_id=${encodeURIComponent(id)}&client_secret=${encodeURIComponent(secret)}&grant_type=client_credentials`, { method: 'POST' });
-  if (!r.ok) throw new Error('Twitch token request failed: ' + r.status);
+  if (!r.ok) throw new Error('Twitch token request failed: ' + r.status + ' ' + (await r.text()).slice(0, 200));
   const j = await r.json();
   token = j.access_token; tokenExp = Date.now() + (j.expires_in - 300) * 1000;
   return token;
@@ -235,7 +235,7 @@ async function getToken() {
 async function igdb(body) {
   const r = await fetch('https://api.igdb.com/v4/games', {
     method: 'POST',
-    headers: { 'Client-ID': process.env.TWITCH_CLIENT_ID, Authorization: 'Bearer ' + await getToken(), Accept: 'application/json' },
+    headers: { 'Client-ID': String(process.env.TWITCH_CLIENT_ID).trim(), Authorization: 'Bearer ' + await getToken(), Accept: 'application/json' },
     body,
   });
   if (r.status === 429) { await sleep(600); return igdb(body); }
