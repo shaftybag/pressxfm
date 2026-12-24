@@ -922,3 +922,27 @@ html.autostart #start{display:none!important}
 .mcm-slot.has-cov.on{box-shadow:0 0 0 3px #fff,0 12px 30px color-mix(in srgb,var(--c) 40%,transparent)}
 /* removed sections: the station tile rail ("41 stations") and "Station pictures" */
 #stations,.picsec{display:none!important}
+
+/* My Mixtape: sort bar, sortable column headers, drag to reorder */
+.cu-sort{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 10px 12px;font-size:12px}
+.cu-sort>span{color:var(--dim);text-transform:uppercase;letter-spacing:.06em;margin-right:4px}
+.cu-sort button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:var(--soft);border-radius:99px;padding:5px 11px;font:600 12px Inter,sans-serif;cursor:pointer}
+.cu-sort button:hover{background:rgba(255,255,255,.1);color:#fff}
+.cu-sort button.on{background:#fff;color:#0b0f1f;border-color:#fff}
+.cu-sort em{font-style:normal;color:var(--dim);margin-left:6px}
+.cu-colb{all:unset;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit}
+.cu-mixing .cu-colb{cursor:pointer}
+.cu-mixing .cu-colb:hover{color:#fff}
+#cuColD{text-align:right}
+.cu-n{position:relative}
+.cu-grip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:grab;opacity:0;touch-action:none;font-style:normal;color:var(--soft)}
+.cu-grip::before{content:"⠿";font-size:18px;line-height:1}
+.cu-r:hover .cu-grip{opacity:1}
+.cu-r:hover .cu-grip+.cu-ni{opacity:0}
+@media (hover:none){.cu-grip{opacity:1;position:static;width:100%}.cu-grip+.cu-ni{display:none}}
+.cu-list.is-dragging{user-select:none;cursor:grabbing}
+.cu-list.is-dragging .cu-grip{cursor:grabbing}
+.cu-r.dragging{opacity:.45;background:rgba(255,255,255,.08)}
+.cu-r.drop-b{box-shadow:inset 0 2px 0 #fff}
+.cu-r.drop-a{box-shadow:inset 0 -2px 0 #fff}
+.cu-ni{pointer-events:none}.cu-grip{z-index:1}

@@ -455,7 +455,7 @@ async function bgSet(name){
 }
 async function bgFind(gid){
   if(BG[gid]) return BG[gid];
-  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await coverFind(gid); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
+  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await coverFind(gid) || (ART.get(gid) && ART.get(gid).remote && ART.get(gid).url); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
   return BG[gid];
 }
 let bgSeq = 0, bgTimer = 0, bgList = [], bgAt = 0, bgFront = 0;
@@ -1034,11 +1034,11 @@ dbDo('readonly', st => st.getAll(), 'art').then(list => {
   if(list && list.length){ list.forEach(a=>{ if(a.blob && byId[a.id]) ART.set(a.id, {blob:a.blob, url:URL.createObjectURL(a.blob)}) }); render() }
 });
 /* cover art from IGDB (only works on the live site, where /api/covers exists) */
-fetch('/api/covers').then(r => r.ok ? r.json() : null).then(j => {
+fetch('/api/covers?ids='+encodeURIComponent(GAMES.map(g => g.id).join(','))).then(r => r.ok ? r.json() : null).then(j => {
   if(!j || !j.covers) return;
   let n = 0;
   for(const [id, url] of Object.entries(j.covers)){ if(!byId[id] || !url) continue; REMOTE[id] = url; if(!ART.has(id) || ART.get(id).remote){ ART.set(id, {url, remote:true}); n++ } }
-  if(n){ render(); ownSync() }
+  if(n){ render(); ownSync(); for(const k of Object.keys(BG)) delete BG[k]; if(cur) setBg(cur) }
 }).catch(()=>{});
 dbDo('readonly', st => st.getAll()).then(recs => {
   if(recs && recs.length){ recs.forEach(r=>{ if(r.file) LIB.set(r.id, r) }); render(); }
@@ -1064,6 +1064,33 @@ document.addEventListener('keydown', e=>{ if(e.key === 'Escape' && !$('songsMod'
 /* ---------- Custom mode: pick any song, skip, seek, and save favorites to My Mixtape ---------- */
 const CU = {open:false, tab:'station', gid:null, list:[], i:-1, shuffle:ls('pressx-shuffle')==='1', repeat:ls('pressx-repeat')==='1', src:'', drag:false};
 let LIKES = []; try{ LIKES = JSON.parse(ls('pressx-likes') || '[]').filter(l => l && l.id) }catch(e){ LIKES = [] }
+{ const now = Date.now(); LIKES.forEach((l, i) => { if(!l.added) l.added = now - i * 1000 }) }  // older saves: keep their order as "recently added"
+/* My Mixtape sorting: custom (drag to reorder), recently added, game, year, title, time */
+CU.ms = ls('pressx-mixsort') || 'custom'; CU.md = +(ls('pressx-mixdir') || 1);
+const MIXSORTS = [['custom','My order'],['recent','Recently added'],['game','Game'],['year','Year'],['title','Title'],['time','Time']];
+const gIdx = id => GAMES.findIndex(g => g.id === id);
+function mixList(){
+  const base = myLikes(), pos = new Map(base.map((s, i) => [s, i])), d = CU.md;
+  const tie = (a, b) => pos.get(a) - pos.get(b);
+  const cmp = {
+    custom: null,
+    recent: (a, b) => d * ((b.added||0) - (a.added||0)) || tie(a, b),
+    game:   (a, b) => d * byId[a.g].name.localeCompare(byId[b.g].name, undefined, {numeric:true}) || tie(a, b),
+    year:   (a, b) => d * (((byId[a.g].year||0) - (byId[b.g].year||0)) || (gIdx(a.g) - gIdx(b.g))) || tie(a, b),
+    title:  (a, b) => d * String(a.title).localeCompare(String(b.title), undefined, {sensitivity:'base'}) || tie(a, b),
+    time:   (a, b) => d * ((a.dur||0) - (b.dur||0)) || tie(a, b),
+  }[CU.ms];
+  return cmp ? base.slice().sort(cmp) : base;
+}
+function mixSort(k){
+  if(CU.ms === k && k !== 'custom') CU.md = -CU.md; else { CU.ms = k; CU.md = 1 }
+  ls('pressx-mixsort', CU.ms); ls('pressx-mixdir', String(CU.md)); cuRender();
+}
+function mixMove(from, to){   // drag result: the order on screen becomes "My order"
+  const view = mixList(); const [m] = view.splice(from, 1); view.splice(to, 0, m);
+  const shown = new Set(view); LIKES = view.concat(LIKES.filter(l => !shown.has(l)));
+  CU.ms = 'custom'; CU.md = 1; ls('pressx-mixsort', 'custom'); ls('pressx-mixdir', '1'); saveLikes(); cuRender();
+}
 const cuOk = gid => !!(byId[gid] && YTV[gid] && YTV[gid].length);
 const songsOf = gid => (YTV[gid] || []).map(s => ({id:s.id, dur:s.dur, title:s.title, artist:s.artist, g:gid}));
 const myLikes = () => LIKES.filter(l => byId[l.g]);
@@ -1077,7 +1104,7 @@ function cuShuffle(list, first){
 function saveLikes(){ ls('pressx-likes', JSON.stringify(LIKES)); const n = myLikes().length; $('cuMixN').textContent = n || '' }
 function toggleLike(s){
   const k = LIKES.findIndex(l => l.id === s.id && l.g === s.g);
-  if(k >= 0) LIKES.splice(k, 1); else LIKES.unshift({id:s.id, g:s.g, title:s.title, artist:s.artist, dur:s.dur});
+  if(k >= 0) LIKES.splice(k, 1); else LIKES.unshift({id:s.id, g:s.g, title:s.title, artist:s.artist, dur:s.dur, added:Date.now()});
   saveLikes(); cuRender();
 }
 const HEART = on => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.3 3 5 6.4 5c2 0 3.3 1.1 4 2.3.3.5.9.5 1.2 0C12.3 6.1 13.6 5 15.6 5 19 5 20.8 8.3 19.2 11.4 17 15.6 12 20 12 20z" '+(on?'fill="currentColor"':'fill="none" stroke="currentColor" stroke-width="1.8"')+'/></svg>';
@@ -1127,7 +1154,7 @@ function cuPrev(){
   cuNext(-1);
 }
 function cuToggle(){
-  if(mode !== 'custom'){ const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); if(l.length) cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab); return }
+  if(mode !== 'custom'){ const l = CU.tab==='mix' ? mixList() : songsOf(CU.gid); if(l.length) cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab); return }
   try{ if(playing) player.pauseVideo(); else player.playVideo() }catch(e){}
 }
 function cuState(e){
@@ -1141,7 +1168,7 @@ function cuState(e){
 function cuRow(s, i, showGame){
   const now = isNow(s);
   return '<li class="cu-r'+(now?' now':'')+'" data-i="'+i+'">'
-    + '<span class="cu-n">'+(now ? '<i class="cu-eq'+(playing?' on':'')+'"><b></b><b></b><b></b></i>' : (i+1))+'</span>'
+    + '<span class="cu-n">'+(showGame ? '<i class="cu-grip" title="Drag to reorder" aria-hidden="true"></i>' : '')+'<span class="cu-ni">'+(now ? '<i class="cu-eq'+(playing?' on':'')+'"><b></b><b></b><b></b></i>' : (i+1))+'</span></span>'
     + '<span class="cu-tt"><b>'+esc(s.title)+'</b><small>'+esc(s.artist || '')+(showGame ? ' · '+esc(byId[s.g].name) : '')+'</small></span>'
     + '<span class="cu-d">'+fmt(s.dur)+'</span>'
     + '<button class="cu-like'+(liked(s)?' on':'')+'" data-like="'+i+'" aria-label="'+(liked(s)?'Remove from My Mixtape':'Add to My Mixtape')+'" aria-pressed="'+liked(s)+'">'+HEART(liked(s))+'</button>'
@@ -1156,7 +1183,11 @@ function cuRender(){
   const sel = $('cuPick');
   if(!sel.options.length) sel.innerHTML = GAMES.filter(g=>cuOk(g.id)).map(g=>'<option value="'+g.id+'">'+esc(g.name)+'</option>').join('');
   if(CU.gid) sel.value = CU.gid;
-  const list = mix ? myLikes() : songsOf(CU.gid);
+  const list = mix ? mixList() : songsOf(CU.gid);
+  $('cuSort').hidden = !mix || !list.length; $('cu').classList.toggle('cu-mixing', mix);
+  const arrow = k => CU.ms === k && k !== 'custom' ? (CU.md > 0 ? ' ↑' : ' ↓') : '';
+  if(mix) $('cuSort').innerHTML = '<span>Sort</span>' + MIXSORTS.map(([k, t]) => '<button type="button" data-sort="'+k+'" class="'+(CU.ms===k?'on':'')+'" aria-pressed="'+(CU.ms===k)+'">'+t+arrow(k)+'</button>').join('') + (CU.ms==='custom' ? '<em>Drag ⠿ to reorder</em>' : '');
+  $('cuColT').textContent = 'Title' + (mix ? arrow('title') : ''); $('cuColD').textContent = 'Time' + (mix ? arrow('time') : '');
   if(mix){
     $('cuArt').innerHTML = '<span class="cu-mixart">'+HEART(true)+'</span>';
     $('cuKick').textContent = 'Your playlist';
@@ -1203,11 +1234,44 @@ $('swCustom').addEventListener('click', () => { if(!CU.open) cuOpen() });
 $('swLive').addEventListener('click', () => { if(CU.open) cuClose() });
 $('cuTabSt').addEventListener('click', () => { CU.tab = 'station'; cuRender() });
 $('cuTabMix').addEventListener('click', () => { CU.tab = 'mix'; cuRender() });
+$('cuSort').addEventListener('click', e => { const b = e.target.closest('[data-sort]'); if(b) mixSort(b.dataset.sort) });
+$('cuColT').addEventListener('click', () => { if(CU.tab === 'mix') mixSort('title') });
+$('cuColD').addEventListener('click', () => { if(CU.tab === 'mix') mixSort('time') });
+/* drag a song by its grip to reorder My Mixtape (mouse and touch) */
+(() => {
+  let dr = null;
+  const L = $('cuList');
+  const clear = () => L.querySelectorAll('.drop-a,.drop-b').forEach(x => x.classList.remove('drop-a','drop-b'));
+  L.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.cu-grip'); if(!g || CU.tab !== 'mix') return;
+    const li = g.closest('.cu-r'); e.preventDefault();
+    dr = {from: +li.dataset.i, li, to: +li.dataset.i, id: e.pointerId};
+    li.classList.add('dragging'); L.classList.add('is-dragging'); g.setPointerCapture(e.pointerId);
+  });
+  L.addEventListener('pointermove', e => {
+    if(!dr || e.pointerId !== dr.id) return;
+    const r = L.getBoundingClientRect();
+    if(e.clientY < r.top + 40) L.scrollTop -= 12; else if(e.clientY > r.bottom - 40) L.scrollTop += 12;
+    const el = document.elementFromPoint(r.left + 40, Math.max(r.top + 1, Math.min(r.bottom - 1, e.clientY)));
+    const row = el && el.closest('.cu-r'); if(!row || row.parentNode !== L) return;
+    clear(); const b = row.getBoundingClientRect(), after = e.clientY > b.top + b.height / 2, i = +row.dataset.i;
+    row.classList.add(after ? 'drop-a' : 'drop-b');
+    let to = after ? i + 1 : i; if(to > dr.from) to--; dr.to = to;
+  });
+  const end = e => {
+    if(!dr || e.pointerId !== dr.id) return;
+    const d = dr; dr = null; clear(); d.li.classList.remove('dragging'); L.classList.remove('is-dragging');
+    CU.justDragged = true; setTimeout(() => CU.justDragged = false, 0);
+    if(d.to !== d.from) mixMove(d.from, d.to);
+  };
+  L.addEventListener('pointerup', end); L.addEventListener('pointercancel', end);
+})();
 $('cuPick').addEventListener('change', e => { CU.gid = e.target.value; cuRender(); $('cuList').scrollTop = 0 });
-$('cuPlayAll').addEventListener('click', () => { const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab) });
-$('cuShufAll').addEventListener('click', () => { CU.shuffle = true; ls('pressx-shuffle','1'); const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid); cuPlay(cuShuffle(l), 0, CU.tab) });
+$('cuPlayAll').addEventListener('click', () => { const l = CU.tab==='mix' ? mixList() : songsOf(CU.gid); cuPlay(CU.shuffle ? cuShuffle(l) : l, 0, CU.tab) });
+$('cuShufAll').addEventListener('click', () => { CU.shuffle = true; ls('pressx-shuffle','1'); const l = CU.tab==='mix' ? mixList() : songsOf(CU.gid); cuPlay(cuShuffle(l), 0, CU.tab) });
 $('cuList').addEventListener('click', e => {
-  const l = CU.tab==='mix' ? myLikes() : songsOf(CU.gid);
+  if(CU.justDragged){ CU.justDragged = false; return }
+  const l = CU.tab==='mix' ? mixList() : songsOf(CU.gid);
   const lb = e.target.closest('[data-like]'); if(lb){ toggleLike(l[+lb.dataset.like]); cuBar(); return }
   const r = e.target.closest('.cu-r'); if(!r) return;
   const i = +r.dataset.i, s = l[i];
