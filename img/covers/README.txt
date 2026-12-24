@@ -20,7 +20,6 @@ FIFA
   f96       FIFA 96
   f97       FIFA 97
   f98       Road to World Cup 98
-  wc98      World Cup 98
   f99       FIFA 99
   f00       FIFA 2000
   f01       FIFA 2001
