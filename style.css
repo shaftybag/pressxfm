@@ -973,3 +973,15 @@ html.autostart #start{display:none!important}
 @media (prefers-reduced-motion:reduce){.pressx img,.splash-logo{animation:none}}
 .start .go{display:inline-flex;align-items:center;gap:10px}
 .start .go img{width:34px;height:34px;filter:drop-shadow(0 0 8px rgba(0,170,255,.5))}
+
+.hub-card.t-nfs{--c:#ff6a00}
+body.series-nfs{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#ff6a00 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-burnout{--c:#ff3b1f}
+body.series-burnout{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#ff3b1f 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-nbastreet{--c:#e8742a}
+body.series-nbastreet{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#e8742a 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-nflstreet{--c:#c8392b}
+body.series-nflstreet{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#c8392b 35%,transparent),transparent 70%),#07070a}

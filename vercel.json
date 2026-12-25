@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv)", "destination": "/radio.html" },
-    { "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv)/", "destination": "/radio.html" }
+    { "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed|burnout|nba-street|nfl-street)", "destination": "/radio.html" },
+    { "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed)/", "destination": "/radio.html" }
   ]
 }
