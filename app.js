@@ -272,7 +272,7 @@ function show(t, a){
   $('cArt').innerHTML = g ? badge(g, 'c') : '';
   $('stName').textContent = g ? g.name : 'PressX FM';
   const n = g ? tracksOf(g.id).length : 0;
-  $('era').textContent = g ? (SLOGANS[g.id] || ERAS[g.era]) : 'Every soundtrack from '+(window.SERIES_RANGE||'FIFA 96 to FC 27')+', live.';
+  $('era').textContent = g ? (SLOGANS[g.id] || ERAS[g.era]) : 'Soundtracks from '+(window.SERIES_RANGE||'FIFA 96 to FC 27')+', live.';
   $('npTitle').textContent = t; $('npArtist').textContent = a || ' ';
   $('npArt').innerHTML = g ? badge(g, 'n') : '';
   $('sb').hidden = !g;
@@ -1428,7 +1428,7 @@ if($('mcm')){
     $('mcmEye').textContent = g ? (playing ? 'Live now · ' : 'Paused · ')+g.name : (started ? 'Press X to pick a game' : 'Press X to start');
     $('mcmDot').className = g && playing ? 'live' : '';
     if($('mcmTitle').textContent !== (on ? t : 'PressX FM')) $('mcmTitle').textContent = on ? t : 'PressX FM';
-    $('mcmArtist').textContent = on ? a : 'Every '+(S.name || '')+' soundtrack, live';
+    $('mcmArtist').textContent = on ? a : (S.name || 'Sports game')+' soundtracks. Always on air.';
     $('mcmCur').textContent = $('npCur').textContent; $('mcmDur').textContent = $('npDur').textContent;
     $('mcmBar').style.width = $('npBar').style.width || '0';
     $('mcmEq').classList.toggle('on', !!g && playing);
