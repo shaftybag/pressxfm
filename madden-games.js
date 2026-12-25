@@ -1,6 +1,7 @@
 // Madden station: which games appear, in what order, and their badge colors.
 // Each entry is [id, name, short label, year]. Song lists live in madden-data.js.
 window.GAME_LIST = [
+  ["m02", "Madden NFL 2002", "02", 2002],
   ["m03", "Madden NFL 2003", "03", 2003],
   ["m04", "Madden NFL 2004", "04", 2004],
   ["m05", "Madden NFL 2005", "05", 2005],
