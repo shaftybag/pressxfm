@@ -1015,3 +1015,9 @@ body.series-f1{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,
 
 .hub-card.t-golf{--c:#2e9e4f}
 body.series-golf{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#2e9e4f 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-cruisn{--c:#ff2d95}
+body.series-cruisn{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#ff2d95 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-waverace{--c:#1fb6ff}
+body.series-waverace{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#1fb6ff 35%,transparent),transparent 70%),#07070a}
