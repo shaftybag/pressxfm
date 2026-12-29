@@ -1024,3 +1024,6 @@ body.series-waverace{background:radial-gradient(70% 60% at 50% 100%,color-mix(in
 
 .hub-card.t-n64{--c:#e4000f}
 body.series-n64{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#e4000f 35%,transparent),transparent 70%),#07070a}
+
+.hub-card.t-xbox{--c:#52b043}
+body.series-xbox{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#52b043 35%,transparent),transparent 70%),#07070a}
