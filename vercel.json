@@ -1,12 +1,24 @@
 {
   "rewrites": [
     {
-      "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed|burnout|nba-street|nfl-street|wwe|ufc|nhl-2k|nascar|ssx|mlb-2k|rocket-league|dirt|f1|golf|cruisn|wave-race)",
+      "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed|burnout|nba-street|nfl-street|wwe|ufc|nhl-2k|nascar|ssx|mlb-2k|rocket-league|dirt|f1|golf|n64)",
       "destination": "/radio.html"
     },
     {
-      "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed|burnout|nba-street|nfl-street|wwe|ufc|nhl-2k|nascar|ssx|mlb-2k|rocket-league|dirt|f1|golf|cruisn|wave-race)/",
+      "source": "/:station(fifa|fifa-street|pes|madden|ncaa-football|nba-2k|nba-live|march-madness|nhl|mvp-baseball|ncaa-baseball|mlb-the-show|fight-night|tony-hawk|atv|need-for-speed|burnout|nba-street|nfl-street|wwe|ufc|nhl-2k|nascar|ssx|mlb-2k|rocket-league|dirt|f1|golf|n64)/",
       "destination": "/radio.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/cruisn",
+      "destination": "/n64",
+      "permanent": false
+    },
+    {
+      "source": "/wave-race",
+      "destination": "/n64",
+      "permanent": false
     }
   ]
 }
