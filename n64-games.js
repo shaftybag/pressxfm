@@ -1,6 +1,7 @@
 // N64 station: which games appear, in what order, and their badge labels.
 // Each entry is [id, name, short label, year]. Song lists live in n64-data.js.
 window.GAME_LIST = [
+  ["sb01", "1080° Snowboarding", "1080°", 1998],
   ["cr03", "Cruis'n Exotica", "Exotica", 1999],
   ["cr01", "Cruis'n USA", "Cruis'n USA", 1994],
   ["cr02", "Cruis'n World", "Cruis'n World", 1996],
