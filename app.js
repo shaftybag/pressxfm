@@ -1039,7 +1039,36 @@ fetch('/api/covers?ids='+encodeURIComponent(GAMES.map(g => g.id).join(','))).the
   let n = 0;
   for(const [id, url] of Object.entries(j.covers)){ if(!byId[id] || !url) continue; REMOTE[id] = url; if(!ART.has(id) || ART.get(id).remote){ ART.set(id, {url, remote:true}); n++ } }
   if(n){ render(); ownSync(); for(const k of Object.keys(BG)) delete BG[k]; if(cur) setBg(cur) }
-}).catch(()=>{});
+}).catch(()=>{}).then(wikiCovers);
+
+/* backup covers: any game IGDB didn't cover gets its box art from Wikipedia */
+const WIKI_ALIAS = {sx12:'SSX (2012 video game)', rl01:'Rocket League', tw01:'Tiger Woods PGA Tour 2004',
+  nf04:'Need for Speed: Most Wanted (2005 video game)', nf13:'Need for Speed: Most Wanted (2012 video game)',
+  nf10:'Need for Speed: Hot Pursuit (2010 video game)', nf15:'Need for Speed (2015 video game)', dt02:'Colin McRae: Dirt 2', dt05:'Dirt 5'};
+async function wikiCovers(){
+  const todo = GAMES.filter(g => !ART.has(g.id));
+  if(!todo.length) return;
+  const ask = async list => {
+    const out = {};
+    for(let i=0; i<list.length; i+=40){
+      const part = list.slice(i, i+40);
+      try{
+        const j = await (await fetch('https://en.wikipedia.org/w/api.php?action=query&prop=pageimages&pilicense=any&piprop=thumbnail&pithumbsize=600&redirects=1&format=json&origin=*&titles='+encodeURIComponent(part.map(x=>x[1]).join('|')))).json();
+        const q = j.query || {}, map = {};
+        (q.normalized||[]).concat(q.redirects||[]).forEach(r => map[r.from] = r.to);
+        const img = {}; Object.values(q.pages||{}).forEach(p => { if(p.thumbnail) img[p.title] = p.thumbnail.source });
+        part.forEach(([id, t]) => { let k = t; for(let n=0; n<3 && map[k]; n++) k = map[k]; if(img[k]) out[id] = img[k] });
+      }catch(e){}
+    }
+    return out;
+  };
+  let found = await ask(todo.map(g => [g.id, WIKI_ALIAS[g.id] || g.name]));
+  const miss = todo.filter(g => !found[g.id]);
+  if(miss.length) Object.assign(found, await ask(miss.map(g => [g.id, g.name+' (video game)'])));
+  let n = 0;
+  for(const [id, url] of Object.entries(found)){ if(ART.has(id)) continue; REMOTE[id] = url; ART.set(id, {url, remote:true}); n++ }
+  if(n){ render(); ownSync(); for(const k of Object.keys(BG)) delete BG[k]; if(cur) setBg(cur) }
+}
 dbDo('readonly', st => st.getAll()).then(recs => {
   if(recs && recs.length){ recs.forEach(r=>{ if(r.file) LIB.set(r.id, r) }); render(); }
 });
