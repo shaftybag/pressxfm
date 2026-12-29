@@ -123,6 +123,42 @@ Ts_qMR-igOg|3:09|Kenta Nagata - Battle Arenas
 JKmh_6lU0bw|1:13|Kenta Nagata - VS & Battle Results
 TjrMW3F7lTY|1:19|Kenta Nagata - Award Ceremony
 0f8ckObOZCY|2:47|Kenta Nagata - Staff Roll`,
+  mp01: `DjqVUsqktrg|0:36|Mario Party - Theme
+qjOh185dknQ|1:32|Mario Party - Playing the Game
+kGKNcfFenT0|1:52|Mario Party - DK's Jungle Adventure
+khbyLQO5M3Y|1:36|Mario Party - Peach's Birthday Cake
+0QIOGFmCaLA|2:19|Mario Party - Yoshi's Tropical Island
+EUgyr9YsDK4|1:48|Mario Party - Wario's Battle Canyon
+8knXF6b9oes|1:26|Mario Party - Luigi's Engine Room
+ooWrAWIbbIU|1:41|Mario Party - Mario's Rainbow Castle
+2euhBccW4Ck|1:52|Mario Party - Bowser's Magma Mountain
+MfVpTLF3PCA|2:16|Mario Party - Eternal Star
+PV0b-cqcoYk|1:29|Mario Party - Mini-Game Stadium
+BuTETRD2bRg|0:36|Mario Party - Mushroom Bank
+4w2eE-lMYGE|1:38|Mario Party - Let's Go Lightly
+i0LRFBkktdA|1:04|Mario Party - Faster Than All
+8jxOGWugsks|1:05|Mario Party - Ending`,
+  mp02: `0-OFVUKwLYQ|3:57|Mario Party 2 - Story Intro
+gg3xJSiNFMY|0:44|Mario Party 2 - Let's Have Some Fun
+CNgH3LxtKW8|2:37|Mario Party 2 - Pirate Land
+l9cfpn81pyA|2:32|Mario Party 2 - Western Land
+gyuzAHoRxFc|2:18|Mario Party 2 - Space Land
+xfeWimMtDHM|2:42|Mario Party 2 - Mystery Land
+fRZq6lX1Exk|1:53|Mario Party 2 - Horror Land
+XKH3vyeOopM|2:13|Mario Party 2 - Bowser Land
+UX8r-bkoYso|1:05|Mario Party 2 - Going Somewhere
+g3oNkz3Ifx4|1:23|Mario Party 2 - This Way That
+7XzwZokGwmg|1:30|Mario Party 2 - Ending`,
+  mp03: `ahkW83k0RFU|2:25|Mario Party 3 - Intro and Title
+5DbFwtbFtYM|1:40|Mario Party 3 - Chilly Waters
+EdkonPnwOgc|2:00|Mario Party 3 - Deep Bloober Sea
+OZzW68BrBkU|2:06|Mario Party 3 - Spiny Desert
+niO-mGC_S0M|2:44|Mario Party 3 - Woody Woods
+qTlwMmz8BBE|2:09|Mario Party 3 - Creepy Cavern
+_cRyYCcpa0U|2:03|Mario Party 3 - Waluigi's Island
+8tnG7FML1tc|1:52|Mario Party 3 - The Winner Is... Me (Backtrack)
+lF8Jbd33FFY|1:03|Mario Party 3 - Game Guy Mini-Game
+PUCW20wSPHE|2:15|Mario Party 3 - Ending`,
   mt01: `JovYzCAVUys|4:28|Motoi Sakuraba - Menu Theme
 L2drtjwPXgo|1:54|Motoi Sakuraba - Status
 FRa9cNjh4Ao|3:38|Motoi Sakuraba - Exhibition
@@ -226,4 +262,4 @@ enqMiaVLJKg|2:43|Koji Kondo - Boss Battle
 wddkoGDZCoU|2:25|Koji Kondo - Ganondorf Battle
 L4RnfipMibA|3:29|Koji Kondo - Inside Ganon's Castle`
 };
-const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}, "sm01": {"y": "June 23, 1996 (Japan), September 29, 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Mario's first 3D adventure", "120 Power Stars in Princess Peach's Castle", "N64 launch title"], "m": null}, "mk01": {"y": "December 14, 1996 (Japan), February 10, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Four-player split screen", "First Mario Kart with 3D tracks", "Spiny Shell debut"], "m": null}, "ge01": {"y": "August 25, 1997", "p": "Nintendo 64", "c": [], "n": ["Rare's James Bond shooter", "Legendary four-player split-screen multiplayer", "Based on the 1995 film"], "m": null}, "zo01": {"y": "November 21, 1998 (Japan), November 23, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Link's first 3D adventure", "Z-targeting combat", "Ocarina songs play a key role"], "m": null}, "dk01": {"y": "November 21, 1997 (Japan), November 24, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Race karts, hovercraft and planes", "Adventure mode on Timber's Island", "Score by David Wise"], "m": null}, "d601": {"y": "November 22, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["Five playable Kongs", "Came bundled with the Expansion Pak", "Famous DK Rap intro"], "m": null}, "pd01": {"y": "May 22, 2000", "p": "Nintendo 64", "c": [], "n": ["Rare's spiritual successor to GoldenEye", "Joanna Dark vs. dataDyne", "Combat Simulator with bots"], "m": null}, "mt01": {"y": "July 21, 2000 (Japan), August 28, 2000 (US)", "p": "Nintendo 64", "c": [], "n": ["Waluigi's debut", "Developed by Camelot", "Ring Shot and Piranha Challenge modes"], "m": null}, "sb01": {"y": "February 28, 1998 (Japan), April 1, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Real snowboard brands like Lamar and Tahoe", "Trick Attack and Half Pipe modes", "Music by Kenta Nagata"], "m": null}};
+const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}, "sm01": {"y": "June 23, 1996 (Japan), September 29, 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Mario's first 3D adventure", "120 Power Stars in Princess Peach's Castle", "N64 launch title"], "m": null}, "mk01": {"y": "December 14, 1996 (Japan), February 10, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Four-player split screen", "First Mario Kart with 3D tracks", "Spiny Shell debut"], "m": null}, "ge01": {"y": "August 25, 1997", "p": "Nintendo 64", "c": [], "n": ["Rare's James Bond shooter", "Legendary four-player split-screen multiplayer", "Based on the 1995 film"], "m": null}, "zo01": {"y": "November 21, 1998 (Japan), November 23, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Link's first 3D adventure", "Z-targeting combat", "Ocarina songs play a key role"], "m": null}, "dk01": {"y": "November 21, 1997 (Japan), November 24, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Race karts, hovercraft and planes", "Adventure mode on Timber's Island", "Score by David Wise"], "m": null}, "d601": {"y": "November 22, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["Five playable Kongs", "Came bundled with the Expansion Pak", "Famous DK Rap intro"], "m": null}, "pd01": {"y": "May 22, 2000", "p": "Nintendo 64", "c": [], "n": ["Rare's spiritual successor to GoldenEye", "Joanna Dark vs. dataDyne", "Combat Simulator with bots"], "m": null}, "mt01": {"y": "July 21, 2000 (Japan), August 28, 2000 (US)", "p": "Nintendo 64", "c": [], "n": ["Waluigi's debut", "Developed by Camelot", "Ring Shot and Piranha Challenge modes"], "m": null}, "sb01": {"y": "February 28, 1998 (Japan), April 1, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Real snowboard brands like Lamar and Tahoe", "Trick Attack and Half Pipe modes", "Music by Kenta Nagata"], "m": null}, "mp01": {"y": "December 18, 1998 (Japan), February 8, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["The first Mario Party", "Eight boards including Eternal Star", "Developed by Hudson Soft"], "m": null}, "mp02": {"y": "December 17, 1999 (Japan), January 24, 2000 (US)", "p": "Nintendo 64", "c": [], "n": ["Themed lands with costumes for each board", "Items introduced", "Mini-Game Coaster mode"], "m": null}, "mp03": {"y": "December 7, 2000 (Japan), May 7, 2001 (US)", "p": "Nintendo 64", "c": [], "n": ["Daisy and Waluigi join", "Duel boards", "Last Mario Party on N64"], "m": null}};
