@@ -1021,3 +1021,8 @@ body.series-cruisn{background:radial-gradient(70% 60% at 50% 100%,color-mix(in s
 
 .hub-card.t-waverace{--c:#1fb6ff}
 body.series-waverace{background:radial-gradient(70% 60% at 50% 100%,color-mix(in srgb,#1fb6ff 35%,transparent),transparent 70%),#07070a}
+/* N64 games (Cruis'n, Wave Race 64): wide cartridge-style tiles that show the whole cover */
+body.series-cruisn .mcm-slot.has-cov,body.series-waverace .mcm-slot.has-cov{grid-column:span 2;background:#05060a}
+body.series-cruisn .mcm-grid.covs,body.series-waverace .mcm-grid.covs{grid-auto-rows:170px}
+body.series-cruisn .mcm-slot.has-cov::before,body.series-waverace .mcm-slot.has-cov::before{background:var(--cov) center/contain no-repeat}
+@media (max-width:560px){body.series-cruisn .mcm-slot.has-cov,body.series-waverace .mcm-slot.has-cov{grid-column:1/-1}}
