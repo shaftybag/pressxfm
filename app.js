@@ -453,9 +453,12 @@ async function bgSet(name){
   for(let n=1; n<=BGMAX; n++){ const u = await bgOne('/img/bg-'+name+'-'+n); if(!u) break; out.push(u) }
   return out;
 }
+/* hand-picked background slideshows (fade in and out behind the radio) */
+const IG = id => 'https://images.igdb.com/igdb/image/upload/t_1080p/'+id+'.webp';
+const BG_URLS = {wr01:['tvnskhodfdpr6mwcsjhl','wgvbi9yrbpybw6k41v2e','ukksc78xwi99x1nlykey','rrxnoswzgmhqicgz9izd','yhvgkdgjsc7gtzvpoxd5','hsqp6vnuv9xbnsxsssft'].map(IG)};
 async function bgFind(gid){
   if(BG[gid]) return BG[gid];
-  BG[gid] = (async () => { const own = await bgSet(gid); if(own.length) return own; const cov = await coverFind(gid) || (ART.get(gid) && ART.get(gid).remote && ART.get(gid).url); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
+  BG[gid] = (async () => { const own = BG_URLS[gid] || await bgSet(gid); if(own.length) return own; const cov = await coverFind(gid) || (ART.get(gid) && ART.get(gid).remote && ART.get(gid).url); if(cov) return [cov]; const sk = window.SERIES_KEY; if(!sk) return []; if(!BG['@'+sk]) BG['@'+sk] = bgSet(sk); return BG['@'+sk] })();
   return BG[gid];
 }
 let bgSeq = 0, bgTimer = 0, bgList = [], bgAt = 0, bgFront = 0;
@@ -1033,11 +1036,14 @@ render(); show('Nothing playing', 'Pick a station to tune in'); ownSync();
 dbDo('readonly', st => st.getAll(), 'art').then(list => {
   if(list && list.length){ list.forEach(a=>{ if(a.blob && byId[a.id]) ART.set(a.id, {blob:a.blob, url:URL.createObjectURL(a.blob)}) }); render() }
 });
+/* hand-picked covers: these always win over the automatic ones */
+const COVER_URL = {wr01:'https://images.igdb.com/igdb/image/upload/t_720p/coa9f0.webp', cr02:'https://images.igdb.com/igdb/image/upload/t_720p/co86a1.webp', cr01:'https://images.igdb.com/igdb/image/upload/t_720p/co87bs.webp', cr03:'https://images.igdb.com/igdb/image/upload/t_720p/co86a6.webp'};
+for(const [id, url] of Object.entries(COVER_URL)){ if(byId[id] && !ART.has(id)){ REMOTE[id] = url; ART.set(id, {url, remote:true, fixed:true}) } }
 /* cover art from IGDB (only works on the live site, where /api/covers exists) */
 fetch('/api/covers?ids='+encodeURIComponent(GAMES.map(g => g.id).join(','))).then(r => r.ok ? r.json() : null).then(j => {
   if(!j || !j.covers) return;
   let n = 0;
-  for(const [id, url] of Object.entries(j.covers)){ if(!byId[id] || !url) continue; REMOTE[id] = url; if(!ART.has(id) || ART.get(id).remote){ ART.set(id, {url, remote:true}); n++ } }
+  for(const [id, url] of Object.entries(j.covers)){ if(!byId[id] || !url || COVER_URL[id]) continue; REMOTE[id] = url; if(!ART.has(id) || ART.get(id).remote){ ART.set(id, {url, remote:true}); n++ } }
   if(n){ render(); ownSync(); for(const k of Object.keys(BG)) delete BG[k]; if(cur) setBg(cur) }
 }).catch(()=>{}).then(wikiCovers);
 
