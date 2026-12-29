@@ -49,6 +49,127 @@ hyqbCDSB26U|1:26|Kazumi Totaka - Milky Lake
 9bKe0Rzasow|1:10|Kazumi Totaka - Port Pirates
 7lEG-c6lv0k|1:23|Kazumi Totaka - Castle City
 31wWeLmJFXc|0:41|Kazumi Totaka - Machine Select
-Da7256QXC-8|1:04|Kazumi Totaka - Ending`
+Da7256QXC-8|1:04|Kazumi Totaka - Ending`,
+  sm01: `k_pd3LuP-NA|3:30|Koji Kondo - Title Theme
+yc2MqXURmU0|0:45|Koji Kondo - File Select
+HIA-F4FVTt4|2:34|Koji Kondo - Inside the Castle Walls
+2TcTc4YmS9c|2:43|Koji Kondo - Bob-omb Battlefield
+xcOF86ygtIU|2:48|Koji Kondo - Slider
+QhO9ve9RBNU|3:06|Koji Kondo - Dire, Dire Docks
+emeB83Q6P1I|3:14|Koji Kondo - Lethal Lava Land
+6iZ_buAz55g|3:32|Koji Kondo - Snow Mountain
+H2nQyWJriqE|3:05|Koji Kondo - Haunted House
+Pzrfp297i_Y|1:00|Koji Kondo - Merry-Go-Round
+o-FKcDO6gbM|5:16|Koji Kondo - Cave Dungeon
+3hrmwFaHTaY|2:40|Koji Kondo - Koopa's Road
+q2X1DYVSfRI|2:28|Koji Kondo - Koopa's Theme
+SCrCmlrmHqg|2:57|Koji Kondo - Ultimate Koopa
+gwUGwL8jfJE|1:13|Koji Kondo - Powerful Mario
+X2mrmCvZMeg|1:07|Koji Kondo - Metallic Mario
+pdFIERTa6ss|2:41|Koji Kondo - Piranha Plant's Lullaby
+lSaECTvTslI|2:06|Koji Kondo - Course Clear
+5r5IPvrxMGs|1:17|Koji Kondo - Ending Theme
+wxASFSD0TXc|4:36|Koji Kondo - Staff Roll`,
+  mk01: `fVixUpu8V3U|1:00|Kenta Nagata - Title Screen
+BvfwblyUX_w|1:05|Kenta Nagata - Select Screen
+kAEbY1t7qnA|2:49|Kenta Nagata - Raceways & Wario Stadium
+WGFAPl2uu28|2:07|Kenta Nagata - Koopa Troopa Beach
+KE5v8hAlfO0|2:06|Kenta Nagata - Moo Moo Farm & Yoshi Valley
+d89TbeknMjQ|3:12|Kenta Nagata - Choco Mountain
+7gwdPCs9Q8w|3:00|Kenta Nagata - Toad's Turnpike
+fW-hUbIQbo0|2:23|Kenta Nagata - Frappe Snowland & Sherbet Land
+4CaB1p2ofeQ|2:51|Kenta Nagata - Bowser's Castle
+xXc94g3Z2g8|1:51|Kenta Nagata - Banshee Boardwalk
+BukCo9ebcSc|5:03|Kenta Nagata - Rainbow Road
+PT0cc8Mj6L4|1:27|Kenta Nagata - DK's Jungle Parkway
+KHKzR32XTx0|2:38|Kenta Nagata - Kalimari Desert
+Ts_qMR-igOg|3:09|Kenta Nagata - Battle Arenas
+JKmh_6lU0bw|1:13|Kenta Nagata - VS & Battle Results
+TjrMW3F7lTY|1:19|Kenta Nagata - Award Ceremony
+0f8ckObOZCY|2:47|Kenta Nagata - Staff Roll`,
+  ge01: `F7dXoNUPE74|2:36|GoldenEye 007 - Dam
+_oMCy3IZAQE|2:14|GoldenEye 007 - Facility
+TlY-C8ssPt8|2:44|GoldenEye 007 - Runway
+U-dS5u37ofU|3:36|GoldenEye 007 - Surface
+0P6ORMCpZDU|2:42|GoldenEye 007 - Bunker
+ci2n2H_UMv4|2:25|GoldenEye 007 - Silo
+aGH4gTnTsNQ|2:16|GoldenEye 007 - Frigate
+8AKKG5MriCU|2:18|GoldenEye 007 - Statue
+N04B2fTj7FA|2:17|GoldenEye 007 - Archives
+75cXMLsuO8A|2:59|GoldenEye 007 - Streets
+b0PZqy4ewk8|2:22|GoldenEye 007 - Depot
+9P_gbZOcjj8|2:48|GoldenEye 007 - Train
+Hi5AyJGBVYw|2:27|GoldenEye 007 - Control Center
+vUO33-nrRhE|3:18|GoldenEye 007 - Caverns
+x6hsdWGF0no|2:14|GoldenEye 007 - Cradle
+bCgLK2KxI9I|2:53|GoldenEye 007 - Aztec
+8rwJejNZeTQ|2:55|GoldenEye 007 - Egyptian
+0iYxNxGa-pk|2:11|GoldenEye 007 - Credits`,
+  zo01: `F02PsjYUcsk|1:19|Koji Kondo - Title Theme
+aQ6Fq-LfDZQ|1:53|Koji Kondo - Kokiri Forest
+s3YA4-mDkPk|5:17|Koji Kondo - Hyrule Field
+_svz2j0aJLo|1:17|Koji Kondo - Lost Woods
+EPhfbtjqWM8|1:42|Koji Kondo - Zelda's Lullaby
+ab5henUp2Ec|3:21|Koji Kondo - Kakariko Village
+0hEYvdMoF2g|2:56|Koji Kondo - Gerudo Valley
+0BDad24djOY|2:06|Koji Kondo - Lon Lon Ranch
+Maw3A8zUJyM|1:29|Koji Kondo - Zora's Domain
+UP61I8hY9NI|2:06|Koji Kondo - Goron City
+n66LMxSH3ZM|2:39|Koji Kondo - Temple of Time
+N3OZoErzJg0|1:39|Koji Kondo - Windmill Hut
+PrUClx4a7Y0|1:43|Koji Kondo - Market
+gNX2iHlGuQg|5:35|Koji Kondo - Great Fairy's Fountain
+BOzKT8POnso|1:26|Koji Kondo - Inside the Deku Tree
+Elzk-awn3QQ|3:22|Koji Kondo - Dodongo's Cavern
+c_G7Haf1aOI|3:45|Koji Kondo - Forest Temple
+rJZZnoi0GVk|3:31|Koji Kondo - Fire Temple
+wzf3Z8ijLpc|5:23|Koji Kondo - Water Temple
+B4JTOabD4jA|3:05|Koji Kondo - Shadow Temple
+-3YdjIom9r4|4:53|Koji Kondo - Spirit Temple
+KInZMgeD1ec|1:23|Koji Kondo - Ice Cavern
+vlTD2N1NJno|3:16|Koji Kondo - Hyrule Castle Courtyard
+UopEw5TNOSQ|2:13|Koji Kondo - Shop
+enqMiaVLJKg|2:43|Koji Kondo - Boss Battle
+4gTZ4eBNy9k|1:03|Koji Kondo - Sheik's Theme
+wddkoGDZCoU|2:25|Koji Kondo - Ganondorf Battle
+L4RnfipMibA|3:29|Koji Kondo - Inside Ganon's Castle`,
+  dk01: `vkhU0wV2XNk|1:09|David Wise - Title Theme
+u6WekNPhu8Q|2:27|David Wise - Ancient Lake
+gnjzyH5qZSU|2:48|David Wise - Fossil Canyon
+oAn7AYXoRmU|2:23|David Wise - Jungle Falls
+mm8Lxt0gyUU|3:13|David Wise - Hot Top Volcano
+DKVRmlbRvss|3:34|David Wise - Whale Bay
+8O0Coa_V15s|3:04|David Wise - Crescent Island
+JeMyiHfz-xM|2:35|David Wise - Pirate Lagoon
+06XY9B-Y94I|2:58|David Wise - Treasure Caves
+hKQBlGo4F5E|3:20|David Wise - Everfrost Peak
+m6d6yeuRx6s|2:52|David Wise - Walrus Cove
+DJHjQv0hc9k|3:39|David Wise - Snowball Valley
+7siNuZ_Cnzo|3:30|David Wise - Frosty Village
+8IVb4AGE-M8|3:14|David Wise - Boulder Canyon
+rGRmQEDLU6A|2:43|David Wise - Greenwood Village
+7uvftYiJyAc|2:58|David Wise - Windmill Plains
+NtDwbgPNAX8|1:27|David Wise - Haunted Woods
+lc-AZL5T1vQ|1:53|David Wise - Spacedust Alley
+Q8DGFuM9Z3A|2:22|David Wise - Darkmoon Caverns
+17E2PiMw1Bw|2:39|David Wise - Spaceport Alpha
+iFgbvWhgsS8|3:30|David Wise - Star City
+qjSzq1fRwJk|2:34|David Wise - Wizpig Challenge`,
+  d601: `npuuTBlEb1U|3:58|Grant Kirkhope - DK Rap
+KZTmowJluXM|3:54|Grant Kirkhope - DK Isles
+2_Jl3F2e4B0|4:21|Grant Kirkhope - Jungle Japes
+gyp-AELnlzU|4:56|Grant Kirkhope - Angry Aztec
+B3vBKW7nybU|4:28|Grant Kirkhope - Frantic Factory
+YyThS40wOYA|5:57|Grant Kirkhope - Gloomy Galleon
+4xlr9ko7B3s|5:35|Grant Kirkhope - Fungi Forest
+T5d1WR70f34|4:24|Grant Kirkhope - Crystal Caves
+BH7QwvrGAhQ|6:32|Grant Kirkhope - Creepy Castle
+kTGvJ8GFzVM|5:07|Grant Kirkhope - Hideout Helm
+WhfEyGU0HcA|6:47|Grant Kirkhope - King K. Rool
+p0uz7g3ymmY|2:01|Grant Kirkhope - Cranky's Lab
+1QYqk48sD8E|1:54|Grant Kirkhope - Funky's Store
+F66VpejBS-I|2:21|Grant Kirkhope - Candy's Music Shop
+FztV1YVe7l0|3:01|Grant Kirkhope - Snide's HQ
+eiZc6VLC5FI|2:50|Grant Kirkhope - Troff 'n' Scoff`
 };
-const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}};
+const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}, "sm01": {"y": "June 23, 1996 (Japan), September 29, 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Mario's first 3D adventure", "120 Power Stars in Princess Peach's Castle", "N64 launch title"], "m": null}, "mk01": {"y": "December 14, 1996 (Japan), February 10, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Four-player split screen", "First Mario Kart with 3D tracks", "Spiny Shell debut"], "m": null}, "ge01": {"y": "August 25, 1997", "p": "Nintendo 64", "c": [], "n": ["Rare's James Bond shooter", "Legendary four-player split-screen multiplayer", "Based on the 1995 film"], "m": null}, "zo01": {"y": "November 21, 1998 (Japan), November 23, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Link's first 3D adventure", "Z-targeting combat", "Ocarina songs play a key role"], "m": null}, "dk01": {"y": "November 21, 1997 (Japan), November 24, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Race karts, hovercraft and planes", "Adventure mode on Timber's Island", "Score by David Wise"], "m": null}, "d601": {"y": "November 22, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["Five playable Kongs", "Came bundled with the Expansion Pak", "Famous DK Rap intro"], "m": null}};
