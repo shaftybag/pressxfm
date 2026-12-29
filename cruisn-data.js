@@ -19,6 +19,20 @@ EJCCTXPIaRM|3:34|Cruis'n World - Islander
 6Zw-7oR0BHg|4:13|Cruis'n World - Grunge Factor
 kgUDmUEsj20|2:03|Cruis'n World - Jungle Bump
 CzseeFgG91c|1:33|Cruis'n World - Good Times
--fIirbTp-yw|2:01|Cruis'n World - Result Screen`
+-fIirbTp-yw|2:01|Cruis'n World - Result Screen`,
+  cr03: `iGD3fWW5ooM|1:43|Cruis'n Exotica - Main Theme
+0OYo5inNyGU|2:39|Cruis'n Exotica - Get Funky
+u-ce0ctHcTY|2:14|Cruis'n Exotica - Mad World
+YzP1fVkHt8U|2:32|Cruis'n Exotica - Funky Sea
+C5zwl1GBanQ|2:21|Cruis'n Exotica - Rio Rider
+tGimc92vn78|2:06|Cruis'n Exotica - Speed Loop
+oPU4bxXaiN4|2:06|Cruis'n Exotica - Silk Piston
+ZzY6VluoKU8|2:25|Cruis'n Exotica - Booty Shaker
+4buCl7vqcGI|2:19|Cruis'n Exotica - Fierce Rave
+5Ytf9tgFt84|2:04|Cruis'n Exotica - Caribbean
+pDNehOn5xEI|2:07|Cruis'n Exotica - Exotica
+1M7_c8rmBiw|2:34|Cruis'n Exotica - Atlantis
+Gm3-PNMbdMk|2:01|Cruis'n Exotica - Tibet
+-imkqUheTnk|0:47|Cruis'n Exotica - Results Screen`
 };
-const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}};
+const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}};
