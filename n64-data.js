@@ -107,6 +107,25 @@ Ts_qMR-igOg|3:09|Kenta Nagata - Battle Arenas
 JKmh_6lU0bw|1:13|Kenta Nagata - VS & Battle Results
 TjrMW3F7lTY|1:19|Kenta Nagata - Award Ceremony
 0f8ckObOZCY|2:47|Kenta Nagata - Staff Roll`,
+  mt01: `JovYzCAVUys|4:28|Motoi Sakuraba - Menu Theme
+L2drtjwPXgo|1:54|Motoi Sakuraba - Status
+FRa9cNjh4Ao|3:38|Motoi Sakuraba - Exhibition
+Z6oP_hAbYA8|3:22|Motoi Sakuraba - Tournament
+ql6bqF2JRXs|4:05|Motoi Sakuraba - Tournament Round 1
+vXtfzmcOjZ4|4:30|Motoi Sakuraba - Tournament Round 2
+v9IpIapeffE|3:56|Motoi Sakuraba - Game Point - Break Point
+I-ueuA64chU|2:07|Motoi Sakuraba - Set Point - Match Point
+PzThedWigPc|3:23|Motoi Sakuraba - Tie Break
+FhhknfVzMzw|1:23|Motoi Sakuraba - Tournament Result
+iA9lk0wuXrQ|3:18|Motoi Sakuraba - Special Game
+eYrPu4mPNNs|3:04|Motoi Sakuraba - Ring Shot
+jEm-bojcJfs|2:30|Motoi Sakuraba - Mario Brothers Court
+v3eueI9Y-PE|2:49|Motoi Sakuraba - Baby Mario & Yoshi Court
+zszLbB4HY_E|1:59|Motoi Sakuraba - Wario & Waluigi Court
+c2WkCXivyj0|1:24|Motoi Sakuraba - Donkey Kong Court
+2tRHhjGBe_Q|1:51|Motoi Sakuraba - Piranha Challenge
+-ihWFaw2ASk|3:16|Motoi Sakuraba - Koopa Stage
+hM56z3F4rKw|5:48|Motoi Sakuraba - Ending`,
   pd01: `h-cZWItNDw8|2:03|Perfect Dark - Main Theme
 6kLZP5LpAf8|5:01|Perfect Dark - Carrington Institute
 ZLDJhm4Arzk|5:12|Perfect Dark - dataDyne Central: Defection
@@ -191,4 +210,4 @@ enqMiaVLJKg|2:43|Koji Kondo - Boss Battle
 wddkoGDZCoU|2:25|Koji Kondo - Ganondorf Battle
 L4RnfipMibA|3:29|Koji Kondo - Inside Ganon's Castle`
 };
-const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}, "sm01": {"y": "June 23, 1996 (Japan), September 29, 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Mario's first 3D adventure", "120 Power Stars in Princess Peach's Castle", "N64 launch title"], "m": null}, "mk01": {"y": "December 14, 1996 (Japan), February 10, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Four-player split screen", "First Mario Kart with 3D tracks", "Spiny Shell debut"], "m": null}, "ge01": {"y": "August 25, 1997", "p": "Nintendo 64", "c": [], "n": ["Rare's James Bond shooter", "Legendary four-player split-screen multiplayer", "Based on the 1995 film"], "m": null}, "zo01": {"y": "November 21, 1998 (Japan), November 23, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Link's first 3D adventure", "Z-targeting combat", "Ocarina songs play a key role"], "m": null}, "dk01": {"y": "November 21, 1997 (Japan), November 24, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Race karts, hovercraft and planes", "Adventure mode on Timber's Island", "Score by David Wise"], "m": null}, "d601": {"y": "November 22, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["Five playable Kongs", "Came bundled with the Expansion Pak", "Famous DK Rap intro"], "m": null}, "pd01": {"y": "May 22, 2000", "p": "Nintendo 64", "c": [], "n": ["Rare's spiritual successor to GoldenEye", "Joanna Dark vs. dataDyne", "Combat Simulator with bots"], "m": null}};
+const ABOUT = {"cr01": {"y": "1994 (arcade), December 1996 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Coast-to-coast race from San Francisco to Washington, D.C.", "Midway arcade racer", "N64 launch-era port"], "m": null}, "cr02": {"y": "1996 (arcade), September 1998 (N64)", "p": "Arcade, Nintendo 64", "c": [], "n": ["Races across 14 countries", "Stunts added mid-race", "Championship mode on N64"], "m": null}, "cr03": {"y": "1999 (arcade), October 2000 (N64)", "p": "Arcade, Nintendo 64, Game Boy Color", "c": [], "n": ["Exotic locales including Tibet, Atlantis and Mars", "Last game in the original Cruis'n trilogy", "Kid-sized and novelty cars"], "m": null}, "wr01": {"y": "September 27, 1996 (Japan), November 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Realistic water physics", "Score by Kazumi Totaka", "Stunt mode"], "m": null}, "sm01": {"y": "June 23, 1996 (Japan), September 29, 1996 (US)", "p": "Nintendo 64", "c": [], "n": ["Mario's first 3D adventure", "120 Power Stars in Princess Peach's Castle", "N64 launch title"], "m": null}, "mk01": {"y": "December 14, 1996 (Japan), February 10, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Four-player split screen", "First Mario Kart with 3D tracks", "Spiny Shell debut"], "m": null}, "ge01": {"y": "August 25, 1997", "p": "Nintendo 64", "c": [], "n": ["Rare's James Bond shooter", "Legendary four-player split-screen multiplayer", "Based on the 1995 film"], "m": null}, "zo01": {"y": "November 21, 1998 (Japan), November 23, 1998 (US)", "p": "Nintendo 64", "c": [], "n": ["Link's first 3D adventure", "Z-targeting combat", "Ocarina songs play a key role"], "m": null}, "dk01": {"y": "November 21, 1997 (Japan), November 24, 1997 (US)", "p": "Nintendo 64", "c": [], "n": ["Race karts, hovercraft and planes", "Adventure mode on Timber's Island", "Score by David Wise"], "m": null}, "d601": {"y": "November 22, 1999 (US)", "p": "Nintendo 64", "c": [], "n": ["Five playable Kongs", "Came bundled with the Expansion Pak", "Famous DK Rap intro"], "m": null}, "pd01": {"y": "May 22, 2000", "p": "Nintendo 64", "c": [], "n": ["Rare's spiritual successor to GoldenEye", "Joanna Dark vs. dataDyne", "Combat Simulator with bots"], "m": null}, "mt01": {"y": "July 21, 2000 (Japan), August 28, 2000 (US)", "p": "Nintendo 64", "c": [], "n": ["Waluigi's debut", "Developed by Camelot", "Ring Shot and Piranha Challenge modes"], "m": null}};

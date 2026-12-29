@@ -8,6 +8,7 @@ window.GAME_LIST = [
   ["d601", "Donkey Kong 64", "DK64", 1999],
   ["ge01", "GoldenEye 007", "GoldenEye", 1997],
   ["mk01", "Mario Kart 64", "Mario Kart", 1996],
+  ["mt01", "Mario Tennis", "Mario Tennis", 2000],
   ["pd01", "Perfect Dark", "Perfect Dark", 2000],
   ["sm01", "Super Mario 64", "Mario 64", 1996],
   ["wr01", "Wave Race 64", "Wave Race", 1996],
